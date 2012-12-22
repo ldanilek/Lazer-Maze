@@ -24,6 +24,11 @@
 		9B5960291683E49B0005CCBC /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B5960011683E49B0005CCBC /* Foundation.framework */; };
 		9B5960311683E49B0005CCBC /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 9B59602F1683E49B0005CCBC /* InfoPlist.strings */; };
 		9B5960341683E49B0005CCBC /* Lazer_MazeTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B5960331683E49B0005CCBC /* Lazer_MazeTests.m */; };
+		9B59603F1683E6780005CCBC /* LMObject.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B59603E1683E6780005CCBC /* LMObject.m */; };
+		9B5960421683EB6C0005CCBC /* LMWallSegment.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B5960411683EB6C0005CCBC /* LMWallSegment.m */; };
+		9B5960451683EBCA0005CCBC /* LMLazer.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B5960441683EBCA0005CCBC /* LMLazer.m */; };
+		9B5960481683ED630005CCBC /* LMGame.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B5960471683ED630005CCBC /* LMGame.m */; };
+		9B59604C1683F5140005CCBC /* LMView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B59604B1683F5140005CCBC /* LMView.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -60,6 +65,16 @@
 		9B5960301683E49B0005CCBC /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		9B5960321683E49B0005CCBC /* Lazer_MazeTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Lazer_MazeTests.h; sourceTree = "<group>"; };
 		9B5960331683E49B0005CCBC /* Lazer_MazeTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Lazer_MazeTests.m; sourceTree = "<group>"; };
+		9B59603D1683E6780005CCBC /* LMObject.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMObject.h; sourceTree = "<group>"; };
+		9B59603E1683E6780005CCBC /* LMObject.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMObject.m; sourceTree = "<group>"; };
+		9B5960401683EB6C0005CCBC /* LMWallSegment.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMWallSegment.h; sourceTree = "<group>"; };
+		9B5960411683EB6C0005CCBC /* LMWallSegment.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMWallSegment.m; sourceTree = "<group>"; };
+		9B5960431683EBCA0005CCBC /* LMLazer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMLazer.h; sourceTree = "<group>"; };
+		9B5960441683EBCA0005CCBC /* LMLazer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMLazer.m; sourceTree = "<group>"; };
+		9B5960461683ED630005CCBC /* LMGame.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMGame.h; sourceTree = "<group>"; };
+		9B5960471683ED630005CCBC /* LMGame.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMGame.m; sourceTree = "<group>"; };
+		9B59604A1683F5140005CCBC /* LMView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMView.h; sourceTree = "<group>"; };
+		9B59604B1683F5140005CCBC /* LMView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMView.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -125,6 +140,9 @@
 				9B59601A1683E49B0005CCBC /* MainStoryboard_iPad.storyboard */,
 				9B59601D1683E49B0005CCBC /* LMViewController.h */,
 				9B59601E1683E49B0005CCBC /* LMViewController.m */,
+				9B59604A1683F5140005CCBC /* LMView.h */,
+				9B59604B1683F5140005CCBC /* LMView.m */,
+				9B5960491683F00C0005CCBC /* Model */,
 				9B5960061683E49B0005CCBC /* Supporting Files */,
 			);
 			path = "Lazer Maze";
@@ -161,6 +179,21 @@
 				9B59602F1683E49B0005CCBC /* InfoPlist.strings */,
 			);
 			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		9B5960491683F00C0005CCBC /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				9B5960461683ED630005CCBC /* LMGame.h */,
+				9B5960471683ED630005CCBC /* LMGame.m */,
+				9B59603D1683E6780005CCBC /* LMObject.h */,
+				9B59603E1683E6780005CCBC /* LMObject.m */,
+				9B5960401683EB6C0005CCBC /* LMWallSegment.h */,
+				9B5960411683EB6C0005CCBC /* LMWallSegment.m */,
+				9B5960431683EBCA0005CCBC /* LMLazer.h */,
+				9B5960441683EBCA0005CCBC /* LMLazer.m */,
+			);
+			name = Model;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -278,6 +311,11 @@
 				9B59600C1683E49B0005CCBC /* main.m in Sources */,
 				9B5960101683E49B0005CCBC /* LMAppDelegate.m in Sources */,
 				9B59601F1683E49B0005CCBC /* LMViewController.m in Sources */,
+				9B59603F1683E6780005CCBC /* LMObject.m in Sources */,
+				9B5960421683EB6C0005CCBC /* LMWallSegment.m in Sources */,
+				9B5960451683EBCA0005CCBC /* LMLazer.m in Sources */,
+				9B5960481683ED630005CCBC /* LMGame.m in Sources */,
+				9B59604C1683F5140005CCBC /* LMView.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
