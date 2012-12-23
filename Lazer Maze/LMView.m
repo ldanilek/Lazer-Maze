@@ -19,6 +19,14 @@
     return self;
 }
 
+- (id)initWithCoder:(NSCoder *)aDecoder {
+    if (self=[super initWithCoder:aDecoder]) {
+        NSTimer *timer = [NSTimer scheduledTimerWithTimeInterval:.1 target:self selector:@selector(setNeedsDisplay) userInfo:nil repeats:YES];
+        [timer fire];
+    }
+    return self;
+}
+
 - (void)setObjects:(NSSet *)objects {
     _objects=objects;
     [self setNeedsDisplay];

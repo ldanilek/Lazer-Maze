@@ -10,4 +10,6 @@
 
 @interface LMViewController : UIViewController
 
+- (IBAction)tapOnView:(UITapGestureRecognizer *)sender;
+
 @end

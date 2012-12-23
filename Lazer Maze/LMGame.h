@@ -12,6 +12,7 @@
 #import "LMObject.h"
 #import "LMWallSegment.h"
 #import "LMLazer.h"
+#import "LMMirror.h"
 
 @interface LMGame : NSObject
 
@@ -19,5 +20,6 @@
 
 @property (strong, nonatomic) NSSet *walls;
 @property (strong, nonatomic) NSSet *lazers;
+@property (strong, nonatomic) NSSet *mirrors;
 
 @end

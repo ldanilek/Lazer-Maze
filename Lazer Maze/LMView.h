@@ -19,6 +19,6 @@
 
 @property (strong, nonatomic) NSSet *objects;//displayable objects
 
-@property (weak, nonatomic) id <InterpreterProtocol> interpreter;
+@property (weak, nonatomic) IBOutlet id <InterpreterProtocol> interpreter;
 
 @end

@@ -10,6 +10,7 @@
 #import "LMGame.h"
 #import "LMObject.h"
 #import "LMView.h"
+#import "LMMirror.h"
 
 typedef struct {
     CGPoint start;
@@ -29,11 +30,39 @@ static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
 @interface LMViewController () <InterpreterProtocol>
 
 @property (strong, nonatomic) LMGame *game;
-@property (weak, nonatomic) LMView *gameView;
+@property (weak, nonatomic) IBOutlet LMView *gameView;
+@property (weak, nonatomic) IBOutlet UIView *infoView;
 
 @end
 
 @implementation LMViewController
+
+- (LMLocation)locationOfPoint:(CGPoint)point {
+    LMLocation location;
+    CGFloat unitWidth = self.gameView.bounds.size.width/WIDTH;
+    CGFloat unitHeight = self.gameView.bounds.size.height/HEIGHT;
+    location.horizontalIndex=point.x/unitWidth;
+    location.verticalIndex=point.y/unitHeight;
+    return location;
+}
+
+- (void)displayInfoForObject:(LMObject *)objectTapped {
+    self.infoView=nil;
+}
+
+- (IBAction)tapOnView:(UITapGestureRecognizer *)tap {
+    UIView *view = tap.view;
+    CGPoint point = [tap locationInView:view];
+    LMLocation location = [self locationOfPoint:point];
+    LMObject *objectTapped;
+    for (LMLazer *lazer in [self.game lazers]) {
+        if (lazer.location.horizontalIndex==location.horizontalIndex&&lazer.location.verticalIndex==location.verticalIndex) {
+            objectTapped=lazer;
+        }
+    }
+    
+    [self displayInfoForObject:objectTapped];
+}
 
 - (LMGame *)game {
     if (!_game) {
@@ -114,10 +143,68 @@ static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
     return color;
 }
 
+static CGPoint intersectionOfVerticalSegmentAndOther(CGPoint a, CGPoint b, CGPoint c, CGPoint d) {
+    CGFloat x = a.x;
+    CGFloat minX = MIN(c.x, d.x);
+    CGFloat maxX = MAX(c.x, d.x);
+    BOOL xInDomain = (x>=minX)&&(x<=maxX);
+    if (!xInDomain) return CGPointZero;
+    CGFloat minY = MIN(a.y, b.y);
+    CGFloat maxY = MAX(a.y, b.y);
+    CGFloat(^f)(CGFloat) = ^(CGFloat x) {
+        double slope = (d.y-c.y)/(d.x-c.x);
+        //y-c.y=slope(x-c.x)
+        //intercept = c.y-slope*c.x
+        double intercept = c.y-slope*c.x;
+        return (CGFloat)(slope*x+intercept);
+    };
+    CGFloat y = f(x);
+    BOOL yInRange = (y>=minY)&&(y<=maxY);
+    if (!yInRange) return CGPointZero;
+    return CGPointMake(x, y);
+}
+
+static CGPoint intersectionOfSegments(CGPoint a, CGPoint b, CGPoint c, CGPoint d) {//a-b intersect c-d
+    if (a.x==b.x) {//segment1 is vertical
+        if (c.x==d.x) return CGPointZero;//both vertical, parallel
+        return intersectionOfVerticalSegmentAndOther(a, b, c, d);
+    }
+    if (c.x==d.x) {
+        return intersectionOfVerticalSegmentAndOther(c, d, a, b);
+    }
+    double slope1 = (a.y-b.y)/(a.x-b.x);
+    //y-a.y=slope1(x-a.x)
+    //b=a.y-slope1*a.x
+    double intercept1 = a.y-slope1*a.x;
+    double slope2 = (c.y-d.y)/(c.x-d.x);
+    if (slope1==slope2) return CGPointZero;//parallel
+    //y-c.y=slope2(x-c.x)
+    //b=c.y-slope2*c.x
+    double intercept2 = c.y-slope2*c.x;
+    //y=slope1*x+intercept1
+    //y=slope2*x+intercept2
+    //slope1*x+intercept1=slope2*x+intercept2
+    //x(slope1-slope2)=intercept2-intercept1
+    //x=(intercept2-intercept1)/(slope1-slope2)
+    CGFloat x = (intercept2-intercept1)/(slope1-slope2);
+    
+    CGFloat minX1 = MIN(a.x, b.x);
+    CGFloat maxX1 = MAX(a.x, b.x);
+    if (x<minX1||x>maxX1) return CGPointZero;
+    CGFloat minX2 = MIN(c.x, d.x);
+    CGFloat maxX2 = MAX(c.x, d.x);
+    if (x<minX2||x>maxX2) return CGPointZero;
+    //y=slope1*x+intercept1
+    CGFloat y = slope1*x+intercept1;
+    return CGPointMake(x, y);
+}
+
+#define MIRROR_LENGTH 20.0
+
 - (CGPoint)object:(LMObject *)object touchedByBeam:(LMGBeamSegment)beam {
+    CGFloat unitWidth = self.gameView.bounds.size.width/WIDTH;
+    CGFloat unitHeight = self.gameView.bounds.size.height/HEIGHT;
     if ([object isKindOfClass:[LMWallSegment class]]) {
-        CGFloat unitWidth = self.gameView.bounds.size.width/WIDTH;
-        CGFloat unitHeight = self.gameView.bounds.size.height/HEIGHT;
         CGFloat x = unitWidth*object.location.horizontalIndex;
         CGFloat y = unitHeight*object.location.verticalIndex;
         if (object.orientation==OrientationBottom) y+=unitHeight;
@@ -130,48 +217,23 @@ static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
         CGPoint end = CGPointMake(x, y);
         CGPoint beamStart = beam.start;
         CGPoint beamEnd = beam.end;
-        BOOL vertical = start.x==end.x;
-        if (vertical) {//vertical wall
-            CGFloat min = start.y;
-            CGFloat max = end.y;
-            CGFloat x = start.x;
-            CGFloat beamMinX = MIN(beamEnd.x, beamStart.x);
-            CGFloat beamMaxX = MAX(beamEnd.x, beamStart.x);
-            BOOL xDomainIntersection = x>=beamMinX && x<=beamMaxX;
-            if (!xDomainIntersection) {
-                return CGPointZero;
-            }
-            double(^y)(double) = ^(double x) {
-                //y-y1=m(x-x1)
-                double slope = (beamEnd.y-beamStart.y)/(beamEnd.x-beamStart.x);
-                double intercept = beamStart.y-beamStart.x*slope;
-                return slope*x+intercept;
-            };
-            CGFloat intercept = y(x);
-            if (intercept>=min && intercept<=max) {
-                return CGPointMake(x, intercept);
-            }
-        } else {
-            CGFloat min = start.x;
-            CGFloat max = end.x;
-            CGFloat y = start.y;
-            CGFloat beamMinY = MIN(beamEnd.y, beamStart.y);
-            CGFloat beamMaxY = MAX(beamEnd.y, beamStart.y);
-            BOOL yRangeIntersection = y>=beamMinY && y<=beamMaxY;
-            if (!yRangeIntersection) {
-                return CGPointZero;
-            }
-            double(^x)(double) = ^(double y) {
-                //x-x1=(1/m)(y-y1)
-                double invSlope = (beamEnd.x-beamStart.x)/(beamEnd.y-beamStart.y);
-                double intercept = beamStart.x - invSlope*beamStart.y;
-                return invSlope*y + intercept;
-            };
-            CGFloat intercept = x(y);
-            if (intercept>=min && intercept<=max) {
-                return CGPointMake(intercept, y);;
-            }
-        }
+        
+        return intersectionOfSegments(start, end, beamStart, beamEnd);
+    }
+    if ([object isKindOfClass:[LMMirror class]]) {
+        LMMirror *mirror = (LMMirror *)object;
+        CGPoint centerOfMirror = CGPointMake(unitWidth*(object.location.horizontalIndex+.5), unitHeight*(object.location.verticalIndex+.5));
+        
+        double angle = mirror.angle;
+        double xDifference = MIRROR_LENGTH/2*cos(angle);
+        double yDifference = MIRROR_LENGTH/2*sin(angle);
+        CGPoint start = CGPointMake(centerOfMirror.x+xDifference, centerOfMirror.y+yDifference);
+        CGPoint end = CGPointMake(centerOfMirror.x-xDifference, centerOfMirror.y-yDifference);
+        
+        CGPoint beamStart = beam.start;
+        CGPoint beamEnd = beam.end;
+        
+        return intersectionOfSegments(start, end, beamStart, beamEnd);
     }
     if ([object isKindOfClass:[LMLazer class]]) {
         return CGPointZero;
@@ -237,23 +299,24 @@ static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
         
         if (objectTouched) {
             endPoint=point;
-            for (int n=0; n<2; n++) {
-                if (beamPower>=0) {
-                    CGPoint beforeMove = endPoint;
-                    endPoint.y+=10*sinf(angle);
-                    endPoint.x+=10*cosf(angle);
-                    double distance = sqrt(pow(endPoint.x-beforeMove.x,2)+pow(endPoint.y-beforeMove.y, 2));
-                    double powerReduction = distance*.3;
-                    [path addLineToPoint:endPoint];
-                    beamPower-=powerReduction;
-                    point=endPoint;
-                }
-                //get away from wall
+            if (beamPower>=0) {
+                CGPoint beforeMove = endPoint;
+                endPoint.y+=sinf(angle);
+                endPoint.x+=cosf(angle);
+                double distance = sqrt(pow(endPoint.x-beforeMove.x,2)+pow(endPoint.y-beforeMove.y, 2));
+                double powerReduction = distance*.3;
+                [path addLineToPoint:endPoint];
+                beamPower-=powerReduction;
+                point=endPoint;
             }
         }
     
     }
     return path;
+}
+
+static CGPoint centerOfRect(CGRect rect) {
+    return CGPointMake(rect.origin.x+rect.size.width/2, rect.origin.y+rect.size.height/2);
 }
 
 - (UIBezierPath *)pathForObject:(id)object {
@@ -293,25 +356,41 @@ static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
             center.x=unitWidth*(lazer.location.horizontalIndex+.5);
             center.y=unitHeight*(lazer.location.verticalIndex+.5);
             CGFloat radius = MIN(unitWidth, unitHeight)*.34;
-            path=[UIBezierPath bezierPathWithArcCenter:center radius:radius startAngle:0 endAngle:2*M_PI clockwise:YES];
+            path=[UIBezierPath bezierPathWithArcCenter:CGPointZero radius:radius startAngle:0 endAngle:2*M_PI clockwise:YES];
             
-            CGRect rect;
-            if (lazer.orientation==OrientationBottom||lazer.orientation==OrientationTop) {
-                rect.size.height=LAZER_PROTRUSION+radius;
-                rect.size.width = LAZER_THICKNESS;
-                rect.origin.y=center.y;
-                rect.origin.x=center.x-LAZER_THICKNESS/2.0;
-                if (lazer.orientation==OrientationTop) rect.origin.y-=rect.size.height;
-            } else {
-                rect.size.height = LAZER_THICKNESS;
-                rect.size.width=LAZER_PROTRUSION+radius;
-                rect.origin.x=center.x;
-                rect.origin.y=center.y-LAZER_THICKNESS/2.0;
-                if (lazer.orientation==OrientationLeft) rect.origin.x-=rect.size.width;
-            }
+            CGRect rect;//on the right, transform from there
+            rect.size.height = LAZER_THICKNESS;
+            rect.size.width=LAZER_PROTRUSION+radius;
+            rect.origin.x=0;
+            rect.origin.y=LAZER_THICKNESS/-2.0;
+            
             [path appendPath:[UIBezierPath bezierPathWithRect:rect]];
             
+            CGAffineTransform transform = CGAffineTransformMakeRotation(lazer.angle);
+            [path applyTransform:transform];
+            transform = CGAffineTransformMakeTranslation(center.x, center.y);
+            [path applyTransform:transform];
+            
             [path appendPath:[self beamPathForLazer:lazer center:center startAngle:lazer.angle]];
+            
+            //lazer.angle+=.02;
+        } else if ([object isMemberOfClass:[LMMirror class]]) {
+            LMMirror *mirror = object;
+            CGFloat centerX=unitWidth*(mirror.location.horizontalIndex+.5);
+            CGFloat centerY=unitHeight*(mirror.location.verticalIndex+.5);
+            path = [UIBezierPath bezierPath];
+            [path moveToPoint:CGPointMake(-.5*MIRROR_LENGTH, 0)];
+            [path addLineToPoint:CGPointMake(.5*MIRROR_LENGTH, 0)];
+            CGAffineTransform rotation;
+            if (mirror.orientation==OrientationDiagonalBottomToTop) {
+                rotation = CGAffineTransformMakeRotation(mirror.angle);
+            } else {
+                rotation = CGAffineTransformMakeRotation(mirror.angle);
+            }
+            [path applyTransform:rotation];
+            [path applyTransform:CGAffineTransformMakeTranslation(centerX, centerY)];
+            
+            mirror.angle+=.01;
         }
     }
     return path;

@@ -29,6 +29,7 @@
 		9B5960451683EBCA0005CCBC /* LMLazer.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B5960441683EBCA0005CCBC /* LMLazer.m */; };
 		9B5960481683ED630005CCBC /* LMGame.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B5960471683ED630005CCBC /* LMGame.m */; };
 		9B59604C1683F5140005CCBC /* LMView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B59604B1683F5140005CCBC /* LMView.m */; };
+		9B5E70741686444B005332F2 /* LMMirror.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B5E70731686444B005332F2 /* LMMirror.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -75,6 +76,8 @@
 		9B5960471683ED630005CCBC /* LMGame.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMGame.m; sourceTree = "<group>"; };
 		9B59604A1683F5140005CCBC /* LMView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMView.h; sourceTree = "<group>"; };
 		9B59604B1683F5140005CCBC /* LMView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMView.m; sourceTree = "<group>"; };
+		9B5E70721686444B005332F2 /* LMMirror.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMMirror.h; sourceTree = "<group>"; };
+		9B5E70731686444B005332F2 /* LMMirror.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMMirror.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -192,6 +195,8 @@
 				9B5960411683EB6C0005CCBC /* LMWallSegment.m */,
 				9B5960431683EBCA0005CCBC /* LMLazer.h */,
 				9B5960441683EBCA0005CCBC /* LMLazer.m */,
+				9B5E70721686444B005332F2 /* LMMirror.h */,
+				9B5E70731686444B005332F2 /* LMMirror.m */,
 			);
 			name = Model;
 			sourceTree = "<group>";
@@ -316,6 +321,7 @@
 				9B5960451683EBCA0005CCBC /* LMLazer.m in Sources */,
 				9B5960481683ED630005CCBC /* LMGame.m in Sources */,
 				9B59604C1683F5140005CCBC /* LMView.m in Sources */,
+				9B5E70741686444B005332F2 /* LMMirror.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -500,6 +506,7 @@
 				9B5960391683E49B0005CCBC /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
 		};
 		9B59603A1683E49B0005CCBC /* Build configuration list for PBXNativeTarget "Lazer MazeTests" */ = {
 			isa = XCConfigurationList;
@@ -508,6 +515,7 @@
 				9B59603C1683E49B0005CCBC /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};

@@ -21,7 +21,9 @@ typedef enum {
     OrientationDown,
     OrientationBottom=OrientationDown,
     OrientationCenter,
-    OrientationUniform,
+    OrientationUniform,//like fog?
+    OrientationDiagonalTopToBottom,//left to right
+    OrientationDiagonalBottomToTop,//left to right
 } LMOrientation;
 
 typedef enum {
