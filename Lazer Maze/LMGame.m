@@ -10,6 +10,25 @@
 
 @implementation LMGame
 
+- (void)destroyObject:(LMObject *)object {
+    NSMutableSet *mutableObjects;
+    if ([object isKindOfClass:[LMMirror class]]) {
+        mutableObjects = [self.mirrors mutableCopy];
+    } else if ([object isKindOfClass:[LMLazer class]]) {
+        mutableObjects = [self.lazers mutableCopy];
+    } else if ([object isKindOfClass:[LMWallSegment class]]) {
+        mutableObjects = [self.walls mutableCopy];
+    }
+    [mutableObjects removeObject:object];
+    if ([object isKindOfClass:[LMMirror class]]) {
+        self.mirrors = [mutableObjects copy];
+    } else if ([object isKindOfClass:[LMLazer class]]) {
+        self.lazers = [mutableObjects copy];
+    } else if ([object isKindOfClass:[LMWallSegment class]]) {
+        self.walls = [mutableObjects copy];
+    }
+}
+
 - (NSSet *)allObjects {
     return [[self.walls setByAddingObjectsFromSet:self.lazers] setByAddingObjectsFromSet:self.mirrors];
 }
@@ -22,7 +41,9 @@
             [mirrors addObject:mirror];
         };
         
-        addMirror(1,1, OrientationDiagonalBottomToTop, ColorYellow);
+        addMirror(1,1, OrientationDiagonalBottomToTop, ColorRed);
+        addMirror(2,0, OrientationDiagonalTopToBottom, ColorYellow);
+        addMirror(3,4, OrientationDiagonalBottomToTop, ColorBlue);
         
         _mirrors=[NSSet setWithArray:[mirrors copy]];
     }
@@ -37,8 +58,8 @@
             [walls addObject:wall];
         };
         
-        addWall(0,0,OrientationBottom);
-        addWall(0,0,OrientationRight);
+        addWall(0,2,OrientationRight);
+        addWall(4,0,OrientationBottom);
         addWall(0,1, OrientationRight);
         addWall(1,1, OrientationTop);
         addWall(0,6, OrientationBottom);
@@ -57,7 +78,7 @@
         };
         
         addLazer(0,0, OrientationRight, ColorYellow);
-        addLazer(0,1, OrientationDown, ColorBlue);
+        addLazer(5,5, OrientationDown, ColorBlue);
         addLazer(5,0, OrientationLeft, ColorRed);
         addLazer(1,4, OrientationUp, ColorYellow);
         

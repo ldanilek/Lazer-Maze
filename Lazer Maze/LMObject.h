@@ -41,6 +41,7 @@ typedef enum {
 @property (nonatomic) LMColor color;
 @property (nonatomic) LMOrientation orientation;
 @property (nonatomic) LMLocation location;
+@property (nonatomic) BOOL shouldDisplay;
 
 - (id)initWithLocationX:(unsigned int)x y:(unsigned int)y atOrientation:(LMOrientation)orientation;
 - (id)initWithLocationX:(unsigned int)x y:(unsigned int)y atOrientation:(LMOrientation)orientation withColor:(LMColor)color;

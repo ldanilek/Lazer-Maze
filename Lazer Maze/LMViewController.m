@@ -8,7 +8,6 @@
 
 #import "LMViewController.h"
 #import "LMGame.h"
-#import "LMObject.h"
 #import "LMView.h"
 #import "LMMirror.h"
 
@@ -32,6 +31,7 @@ static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
 @property (strong, nonatomic) LMGame *game;
 @property (weak, nonatomic) IBOutlet LMView *gameView;
 @property (weak, nonatomic) IBOutlet UIView *infoView;
+@property (weak, nonatomic) IBOutlet UILabel *typeLabel;
 
 @end
 
@@ -47,7 +47,11 @@ static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
 }
 
 - (void)displayInfoForObject:(LMObject *)objectTapped {
-    self.infoView=nil;
+    self.game.selectedObject=objectTapped;
+    NSString *type = NSStringFromClass([objectTapped class]);
+    NSString *color = NSStringFromColor(objectTapped.color);
+    type = [type stringByReplacingOccurrencesOfString:@"LM" withString:[color stringByAppendingString:@" "]];
+    self.typeLabel.text = type;
 }
 
 - (IBAction)tapOnView:(UITapGestureRecognizer *)tap {
@@ -55,9 +59,9 @@ static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
     CGPoint point = [tap locationInView:view];
     LMLocation location = [self locationOfPoint:point];
     LMObject *objectTapped;
-    for (LMLazer *lazer in [self.game lazers]) {
-        if (lazer.location.horizontalIndex==location.horizontalIndex&&lazer.location.verticalIndex==location.verticalIndex) {
-            objectTapped=lazer;
+    for (LMObject *object in [[self.game lazers] setByAddingObjectsFromSet:self.game.mirrors]) {
+        if (object.location.horizontalIndex==location.horizontalIndex&&object.location.verticalIndex==location.verticalIndex) {
+            objectTapped=object;
         }
     }
     
@@ -87,7 +91,6 @@ static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
 - (void)viewDidLoad
 {
     self.view.backgroundColor=[UIColor blackColor];
-    self.gameView.objects=[self.game allObjects];
     [super viewDidLoad];
 	// Do any additional setup after loading the view, typically from a nib.
 }
@@ -199,22 +202,30 @@ static CGPoint intersectionOfSegments(CGPoint a, CGPoint b, CGPoint c, CGPoint d
     return CGPointMake(x, y);
 }
 
-#define MIRROR_LENGTH 20.0
+#define MIRROR_LENGTH 26.0
 
+#define ADDED_WALL_LENGTH_TO_BOUNCE 0
 - (CGPoint)object:(LMObject *)object touchedByBeam:(LMGBeamSegment)beam {
     CGFloat unitWidth = self.gameView.bounds.size.width/WIDTH;
     CGFloat unitHeight = self.gameView.bounds.size.height/HEIGHT;
     if ([object isKindOfClass:[LMWallSegment class]]) {
+        CGPoint start;
+        CGPoint end;
         CGFloat x = unitWidth*object.location.horizontalIndex;
         CGFloat y = unitHeight*object.location.verticalIndex;
-        if (object.orientation==OrientationBottom) y+=unitHeight;
-        if (object.orientation==OrientationRight) x+=unitWidth;
-        CGPoint start = CGPointMake(x, y);
-        x = unitWidth*(object.location.horizontalIndex+1);
-        y = unitHeight*(object.location.verticalIndex+1);
-        if (object.orientation==OrientationTop) y-=unitHeight;
-        if (object.orientation==OrientationLeft) x-=unitWidth;
-        CGPoint end = CGPointMake(x, y);
+        if (object.orientation==OrientationBottom) {
+            start= CGPointMake(x-ADDED_WALL_LENGTH_TO_BOUNCE, y+unitHeight);
+            end = CGPointMake(x+unitWidth+ADDED_WALL_LENGTH_TO_BOUNCE, y+unitHeight);
+        } else if (object.orientation==OrientationTop) {
+            start = CGPointMake(x-ADDED_WALL_LENGTH_TO_BOUNCE, y);
+            end=CGPointMake(x+unitWidth+ADDED_WALL_LENGTH_TO_BOUNCE, y);
+        } else if (object.orientation==OrientationRight) {
+            start = CGPointMake(x+unitWidth, y-ADDED_WALL_LENGTH_TO_BOUNCE);
+            end = CGPointMake(x+unitWidth, y+unitHeight+ADDED_WALL_LENGTH_TO_BOUNCE);
+        } else if (object.orientation==OrientationLeft) {
+            start = CGPointMake(x, y-ADDED_WALL_LENGTH_TO_BOUNCE);
+            end = CGPointMake(x, y+unitHeight+ADDED_WALL_LENGTH_TO_BOUNCE);
+        }
         CGPoint beamStart = beam.start;
         CGPoint beamEnd = beam.end;
         
@@ -253,10 +264,32 @@ static CGPoint intersectionOfSegments(CGPoint a, CGPoint b, CGPoint c, CGPoint d
     return touched;
 }
 
+- (void)destroyObject:(LMObject *)object {
+    [self.game destroyObject:object];
+}
+
+- (void)object:(LMObject *)object wasTouchedByBeamOfColor:(LMColor)color {
+    if ((object.color==ColorWhite)||(object.color==color)) {
+        return;
+    } else {
+        if (color==ColorRed) {//beam does nothing
+            return;
+        } else if (color==ColorYellow) {//beam destroys red stuff
+            if (object.color==ColorRed) {
+                [self destroyObject:object];
+            }
+        } else if (color==ColorBlue) {//destroys red and yellow stuff
+            if (object.color==ColorYellow||object.color==ColorRed) {
+                [self destroyObject:object];
+            }
+        }
+    }
+}
+
 - (UIBezierPath *)beamPathForLazer:(LMLazer *)lazer center:(CGPoint)center startAngle:(CGFloat)startAngle {
     UIBezierPath *path = [UIBezierPath bezierPath];
     [path moveToPoint:center];
-    double beamPower = 0;
+    __block double beamPower = 0;
     switch (lazer.color) {
         case ColorBlue:
             beamPower=100;
@@ -275,21 +308,41 @@ static CGPoint intersectionOfSegments(CGPoint a, CGPoint b, CGPoint c, CGPoint d
             abort();
     }
     CGFloat angle = startAngle;
+    LMColor lazerColor = lazer.color;
     while (beamPower>=0) {
         CGPoint currentPoint = [path currentPoint];
         CGPoint endPoint = currentPoint;
         CGPoint point;
         LMObject *objectTouched;
-        while (!(objectTouched = [self objectTouchedByBeam:beamSegmentMake(currentPoint, endPoint) atPoint:&point])&&beamPower>=0) {
-            CGPoint beforeMove = endPoint;
-            endPoint.y+=10*sinf(angle);
-            endPoint.x+=10*cosf(angle);
-            double distance = sqrt(pow(endPoint.x-beforeMove.x,2)+pow(endPoint.y-beforeMove.y, 2));
+        BOOL(^keepGoing)(LMObject **, CGPoint *, CGPoint, CGPoint) = ^(LMObject **touched, CGPoint *intersection, CGPoint start, CGPoint end) {
+            BOOL stillHavePower = beamPower>=0;
+            LMObject *object = [self objectTouchedByBeam:beamSegmentMake(start, end) atPoint:intersection];
+            //BOOL objectWasTouched = (BOOL)object;//wtf this doesn't work?
+            BOOL objectWasTouched = [object shouldDisplay];
+            BOOL continueBeaming = stillHavePower&&!objectWasTouched;
+            if (objectWasTouched) {
+                LMColor colorOfTouchedObject = object.color;
+                if ((colorOfTouchedObject!=ColorWhite)&&(colorOfTouchedObject!=lazerColor)) {//don't bounce, stop here
+                    beamPower=(-1);
+                }
+                [self object:object wasTouchedByBeamOfColor:lazerColor];
+            }
+            
+            *touched = object;
+            
+            return continueBeaming;
+        };
+        do {
+            double yChange = sinf(angle);
+            double xChange = cosf(angle);
+            endPoint.y+=yChange;
+            endPoint.x+=xChange;
+            double distance = sqrt(pow(xChange,2)+pow(yChange, 2));
             double powerReduction = distance*.3;
             beamPower-=powerReduction;
             point=endPoint;
             if (!CGRectContainsPoint(self.gameView.bounds, point)) break;
-        }
+        } while (keepGoing(&objectTouched, &point, currentPoint, endPoint));
         [path addLineToPoint:point];
         if (!CGRectContainsPoint(self.gameView.bounds, point)) return path;
         
@@ -298,19 +351,10 @@ static CGPoint intersectionOfSegments(CGPoint a, CGPoint b, CGPoint c, CGPoint d
         angle = objectAngle-difference;
         
         if (objectTouched) {
-            endPoint=point;
-            if (beamPower>=0) {
-                CGPoint beforeMove = endPoint;
-                endPoint.y+=sinf(angle);
-                endPoint.x+=cosf(angle);
-                double distance = sqrt(pow(endPoint.x-beforeMove.x,2)+pow(endPoint.y-beforeMove.y, 2));
-                double powerReduction = distance*.3;
-                [path addLineToPoint:endPoint];
-                beamPower-=powerReduction;
-                point=endPoint;
-            }
+            point.y+=sinf(angle)/4;
+            point.x+=cosf(angle)/4;
+            [path addLineToPoint:point];
         }
-    
     }
     return path;
 }
@@ -373,29 +417,32 @@ static CGPoint centerOfRect(CGRect rect) {
             
             [path appendPath:[self beamPathForLazer:lazer center:center startAngle:lazer.angle]];
             
-            //lazer.angle+=.02;
+            lazer.angle+=.01;
         } else if ([object isMemberOfClass:[LMMirror class]]) {
+#define MIRROR_WIDTH 3.0
             LMMirror *mirror = object;
             CGFloat centerX=unitWidth*(mirror.location.horizontalIndex+.5);
             CGFloat centerY=unitHeight*(mirror.location.verticalIndex+.5);
-            path = [UIBezierPath bezierPath];
-            [path moveToPoint:CGPointMake(-.5*MIRROR_LENGTH, 0)];
-            [path addLineToPoint:CGPointMake(.5*MIRROR_LENGTH, 0)];
-            CGAffineTransform rotation;
-            if (mirror.orientation==OrientationDiagonalBottomToTop) {
-                rotation = CGAffineTransformMakeRotation(mirror.angle);
-            } else {
-                rotation = CGAffineTransformMakeRotation(mirror.angle);
-            }
-            [path applyTransform:rotation];
+            CGRect mirrorRect = CGRectMake(-.5*MIRROR_LENGTH, MIRROR_WIDTH/-2, MIRROR_LENGTH, MIRROR_WIDTH);
+            path = [UIBezierPath bezierPathWithRect:mirrorRect];
+            [path applyTransform:CGAffineTransformMakeRotation(mirror.angle)];
             [path applyTransform:CGAffineTransformMakeTranslation(centerX, centerY)];
             
-            mirror.angle+=.01;
+            //mirror.angle+=.015;
         }
     }
     return path;
 }
 
-
+- (NSDictionary *)pathColors {
+    NSSet *objects = [self.game allObjects];
+    NSMutableDictionary *pathColors = [NSMutableDictionary dictionaryWithCapacity:objects.count];
+    for (LMObject *object in objects) {
+        UIBezierPath *path = [self pathForObject:object];
+        UIColor *color = [self colorForObject:object];
+        [pathColors setObject:color forKey:path];
+    }
+    return [pathColors copy];
+}
 
 @end

@@ -10,14 +10,11 @@
 
 @protocol InterpreterProtocol <NSObject>
 
-- (UIColor *)colorForObject:(id)object;
-- (UIBezierPath *)pathForObject:(id)object;
+- (NSDictionary *)pathColors;
 
 @end
 
 @interface LMView : UIView
-
-@property (strong, nonatomic) NSSet *objects;//displayable objects
 
 @property (weak, nonatomic) IBOutlet id <InterpreterProtocol> interpreter;
 

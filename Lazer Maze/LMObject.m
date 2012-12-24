@@ -11,7 +11,7 @@
 @implementation LMObject
 
 - (id)initWithLocationX:(unsigned int)x y:(unsigned int)y atOrientation:(LMOrientation)orientation {
-    if (self=[super init]) {
+    if (self=[self init]) {
         LMLocation location;
         location.horizontalIndex=x;
         location.verticalIndex=y;
@@ -23,13 +23,20 @@
 }
 
 - (id)initWithLocationX:(unsigned int)x y:(unsigned int)y atOrientation:(LMOrientation)orientation withColor:(LMColor)color {
-    if (self=[super init]) {
+    if (self=[self init]) {
         LMLocation location;
         location.horizontalIndex=x;
         location.verticalIndex=y;
         self.location=location;
         self.orientation=orientation;
         self.color=color;
+    }
+    return self;
+}
+
+- (id)init {
+    if (self=[super init]) {
+        self.shouldDisplay=YES;
     }
     return self;
 }

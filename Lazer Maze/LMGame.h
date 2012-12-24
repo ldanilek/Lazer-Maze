@@ -22,4 +22,8 @@
 @property (strong, nonatomic) NSSet *lazers;
 @property (strong, nonatomic) NSSet *mirrors;
 
+@property (strong, nonatomic) LMObject *selectedObject;
+
+- (void)destroyObject:(LMObject *)object;
+
 @end
