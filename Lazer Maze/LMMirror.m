@@ -10,10 +10,13 @@
 
 @implementation LMMirror
 
-@synthesize orientation=_orientation;
+- (double)period {
+    return M_PI;
+}
+
 - (void)setOrientation:(LMOrientation)orientation {
     if (orientation==OrientationDiagonalBottomToTop||orientation==OrientationDiagonalTopToBottom) {
-        _orientation=orientation;
+        super.orientation=orientation;
     }
     if (self.orientation==OrientationDiagonalBottomToTop) {
         self.angle = 3*M_PI/4;
@@ -25,6 +28,17 @@
 
 - (double)reflectingAngle {
     return self.angle;
+}
+
+- (void)setAngle:(double)angle {
+    while (angle>M_PI) {
+        angle-=M_PI;
+    }
+    while (angle<0) {
+        angle+=M_PI;
+    }
+    _angle=roundAngle(angle);
+    [self changed];
 }
 
 @end

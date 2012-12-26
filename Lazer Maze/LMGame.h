@@ -14,16 +14,21 @@
 #import "LMLazer.h"
 #import "LMMirror.h"
 
+#define LMSelectedObjectDidUpdateNotification @"Hey! The Selected Object has changed! Update stuff!"
+//posted with LMGame as object
+
 @interface LMGame : NSObject
 
-- (NSSet *)allObjects;
+@property (strong, nonatomic) NSOrderedSet *allObjects;
 
-@property (strong, nonatomic) NSSet *walls;
-@property (strong, nonatomic) NSSet *lazers;
-@property (strong, nonatomic) NSSet *mirrors;
+@property (strong, nonatomic) NSOrderedSet *walls;
+@property (strong, nonatomic) NSOrderedSet *lazers;
+@property (strong, nonatomic) NSOrderedSet *mirrors;
 
-@property (strong, nonatomic) LMObject *selectedObject;
+@property (strong, nonatomic) LMObject <LMSelectableObject> *selectedObject;
+- (void)changeAngleTo:(double)angle;
 
 - (void)destroyObject:(LMObject *)object;
+- (void)createObject:(LMObject *)object;
 
 @end

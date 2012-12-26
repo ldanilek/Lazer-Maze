@@ -27,13 +27,66 @@
     } else if ([object isKindOfClass:[LMWallSegment class]]) {
         self.walls = [mutableObjects copy];
     }
+    if ([object isEqual:self.selectedObject]) {
+        self.selectedObject=nil;
+    }
 }
 
-- (NSSet *)allObjects {
-    return [[self.walls setByAddingObjectsFromSet:self.lazers] setByAddingObjectsFromSet:self.mirrors];
+- (void)createObject:(LMObject *)object {
+    NSMutableSet *mutableObjects;
+    if ([object isKindOfClass:[LMMirror class]]) {
+        mutableObjects = [self.mirrors mutableCopy];
+    } else if ([object isKindOfClass:[LMLazer class]]) {
+        mutableObjects = [self.lazers mutableCopy];
+    } else if ([object isKindOfClass:[LMWallSegment class]]) {
+        mutableObjects = [self.walls mutableCopy];
+    }
+    [mutableObjects addObject:object];
+    if ([object isKindOfClass:[LMMirror class]]) {
+        self.mirrors = [mutableObjects copy];
+    } else if ([object isKindOfClass:[LMLazer class]]) {
+        self.lazers = [mutableObjects copy];
+    } else if ([object isKindOfClass:[LMWallSegment class]]) {
+        self.walls = [mutableObjects copy];
+    }
 }
 
-- (NSSet *)mirrors {
+- (void)setSelectedObject:(LMObject <LMSelectableObject> *)selectedObject {
+    if (!selectedObject) {
+        _selectedObject=nil;
+        [self selectedObjectChanged];
+    }
+    if ([selectedObject isKindOfClass:[LMObject class]]&&[selectedObject conformsToProtocol:@protocol(LMSelectableObject)]) {
+        _selectedObject=selectedObject;
+        [self selectedObjectChanged];
+    }
+}
+
+- (NSOrderedSet *)allObjects {
+    if (!_allObjects) {
+        _allObjects = [NSOrderedSet orderedSetWithArray:[[[self.walls array] arrayByAddingObjectsFromArray:[self.lazers array]] arrayByAddingObjectsFromArray:[self.mirrors array]]];
+    }
+    return _allObjects;
+}
+
+@synthesize mirrors=_mirrors, lazers=_lazers, walls=_walls, allObjects=_allObjects;
+
+- (void)setMirrors:(NSOrderedSet *)mirrors {
+    self.allObjects=nil;
+    _mirrors=mirrors;
+}
+
+- (void)setLazers:(NSOrderedSet *)lazers {
+    self.allObjects=nil;
+    _lazers=lazers;
+}
+
+- (void)setWalls:(NSOrderedSet *)walls {
+    _walls=walls;
+    self.allObjects=nil;
+}
+
+- (NSOrderedSet *)mirrors {
     if (!_mirrors) {
         NSMutableArray *mirrors = [NSMutableArray array];
         void(^addMirror)(unsigned int, unsigned int, LMOrientation, LMColor) = ^(unsigned int x, unsigned int y, LMOrientation orientation, LMColor color) {
@@ -41,16 +94,16 @@
             [mirrors addObject:mirror];
         };
         
-        addMirror(1,1, OrientationDiagonalBottomToTop, ColorRed);
+        addMirror(1,1, OrientationDiagonalBottomToTop, ColorWhite);
         addMirror(2,0, OrientationDiagonalTopToBottom, ColorYellow);
         addMirror(3,4, OrientationDiagonalBottomToTop, ColorBlue);
         
-        _mirrors=[NSSet setWithArray:[mirrors copy]];
+        _mirrors=[[NSOrderedSet alloc] initWithArray:[mirrors copy]];
     }
     return _mirrors;
 }
 
-- (NSSet *)walls {
+- (NSOrderedSet *)walls {
     if (!_walls) {
         NSMutableArray *walls = [NSMutableArray array];
         void(^addWall)(unsigned int, unsigned int, LMOrientation) = ^(unsigned int x, unsigned int y, LMOrientation orientation) {
@@ -64,12 +117,12 @@
         addWall(1,1, OrientationTop);
         addWall(0,6, OrientationBottom);
         
-        _walls=[NSSet setWithArray:[walls copy]];
+        _walls=[NSOrderedSet orderedSetWithArray:[walls copy]];
     }
     return _walls;
 }
 
-- (NSSet *)lazers {
+- (NSOrderedSet *)lazers {
     if (!_lazers) {
         NSMutableArray *lazers = [NSMutableArray array];
         void(^addLazer)(unsigned int, unsigned int, LMOrientation, LMColor) = ^(unsigned int x, unsigned int y, LMOrientation orientation, LMColor color) {
@@ -82,9 +135,33 @@
         addLazer(5,0, OrientationLeft, ColorRed);
         addLazer(1,4, OrientationUp, ColorYellow);
         
-        _lazers=[NSSet setWithArray:[lazers copy]];
+        _lazers=[NSOrderedSet orderedSetWithArray:[lazers copy]];
     }
     return _lazers;
+}
+
+- (void)selectedObjectChanged {
+    [[NSNotificationCenter defaultCenter] postNotificationName:LMSelectedObjectDidUpdateNotification object:self];
+}
+
+- (void)changeAngleTo:(double)angle {
+    if ([self.selectedObject respondsToSelector:@selector(setAngle:)]) {
+        [(LMLazer *)self.selectedObject setAngle:angle];
+    }
+}
+
+- (void)objectChanged:(NSNotification *)notification {
+    LMObject *object = notification.object;
+    if ([object isEqual:self.selectedObject]) {
+        [self selectedObjectChanged];
+    }
+}
+
+- (id)init {
+    if (self=[super init]) {
+        [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(objectChanged:) name:LMObjectDidChangeNotification object:nil];
+    }
+    return self;
 }
 
 @end

@@ -36,7 +36,11 @@ static NSString * NSStringFromColor(LMColor color) {
             name=@"Black";
             break;
             
-        case ColorGray:
+        case ColorDarkGray:
+            name=@"Gray";
+            break;
+            
+        case ColorLightGray:
             name=@"Gray";
             break;
             
@@ -50,5 +54,8 @@ static NSString * NSStringFromColor(LMColor color) {
 @interface LMViewController : UIViewController
 
 - (IBAction)tapOnView:(UITapGestureRecognizer *)sender;
+
+@property (nonatomic, readonly) CGFloat unitWidth;
+@property (nonatomic, readonly) CGFloat unitHeight;
 
 @end

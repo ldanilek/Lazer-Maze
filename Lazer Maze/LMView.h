@@ -10,12 +10,14 @@
 
 @protocol InterpreterProtocol <NSObject>
 
-- (NSDictionary *)pathColors;
+- (NSArray *)pathColors;
 
 @end
 
 @interface LMView : UIView
 
 @property (weak, nonatomic) IBOutlet id <InterpreterProtocol> interpreter;
+
+- (void)update;
 
 @end

@@ -10,17 +10,15 @@
 
 @implementation LMWallSegment
 
-@synthesize orientation=_orientation, color=_color;
-
 - (void)setColor:(LMColor)color {
-    if (color==ColorWhite) {
-        _color=color;
+    if (color==ColorLightGray||color==ColorDarkGray||color==ColorWhite) {
+        super.color=color;
     }
 }
 
 - (void)setOrientation:(LMOrientation)orientation {
     if (orientation==OrientationBottom||orientation==OrientationTop||OrientationLeft==orientation||OrientationRight==orientation) {
-        _orientation=orientation;
+        super.orientation=orientation;
     }
 }
 
@@ -30,6 +28,18 @@
     } else {
         return M_PI/2;
     }
+}
+
+- (id)initWithLocationX:(unsigned int)x y:(unsigned int)y atOrientation:(LMOrientation)orientation {
+    if (self=[self init]) {
+        LMLocation location;
+        location.horizontalIndex=x;
+        location.verticalIndex=y;
+        self.location=location;
+        self.orientation=orientation;
+        self.color=ColorLightGray;
+    }
+    return self;
 }
 
 @end

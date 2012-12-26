@@ -10,17 +10,19 @@
 
 @implementation LMLazer
 
-@synthesize color=_color, orientation=_orientation;
+- (double)period {
+    return 2*M_PI;
+}
 
 - (void)setColor:(LMColor)color {
     if (color==ColorRed||color==ColorBlue||color==ColorYellow) {
-        _color=color;
+        super.color=color;
     }
 }
 
 - (void)setOrientation:(LMOrientation)orientation {
     if (orientation==OrientationBottom||orientation==OrientationTop||OrientationLeft==orientation||OrientationRight==orientation) {
-        _orientation=orientation;
+        super.orientation=orientation;
     }
     if (orientation==OrientationRight) {
         self.angle=0;
@@ -34,6 +36,17 @@
     if (orientation==OrientationDown) {
         self.angle=M_PI/2;
     }
+}
+
+- (void)setAngle:(double)angle {
+    while (angle>2*M_PI) {
+        angle-=2*M_PI;
+    }
+    while (angle<0) {
+        angle+=2*M_PI;
+    }
+    _angle=roundAngle(angle);
+    [self changed];
 }
 
 @end

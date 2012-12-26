@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		9B08552116893DEB007E6EC1 /* LMObjectPickerView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B08552016893DEB007E6EC1 /* LMObjectPickerView.m */; };
 		9B5960001683E49B0005CCBC /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B595FFF1683E49B0005CCBC /* UIKit.framework */; };
 		9B5960021683E49B0005CCBC /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B5960011683E49B0005CCBC /* Foundation.framework */; };
 		9B5960041683E49B0005CCBC /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B5960031683E49B0005CCBC /* CoreGraphics.framework */; };
@@ -30,6 +31,7 @@
 		9B5960481683ED630005CCBC /* LMGame.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B5960471683ED630005CCBC /* LMGame.m */; };
 		9B59604C1683F5140005CCBC /* LMView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B59604B1683F5140005CCBC /* LMView.m */; };
 		9B5E70741686444B005332F2 /* LMMirror.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B5E70731686444B005332F2 /* LMMirror.m */; };
+		9BB57B131689137C00E0DF57 /* Up.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BB57B121689137C00E0DF57 /* Up.png */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -43,6 +45,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		9B08551F16893DEB007E6EC1 /* LMObjectPickerView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMObjectPickerView.h; sourceTree = "<group>"; };
+		9B08552016893DEB007E6EC1 /* LMObjectPickerView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMObjectPickerView.m; sourceTree = "<group>"; };
 		9B595FFB1683E49B0005CCBC /* Lazer Maze.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Lazer Maze.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		9B595FFF1683E49B0005CCBC /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		9B5960011683E49B0005CCBC /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
@@ -78,6 +82,7 @@
 		9B59604B1683F5140005CCBC /* LMView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMView.m; sourceTree = "<group>"; };
 		9B5E70721686444B005332F2 /* LMMirror.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMMirror.h; sourceTree = "<group>"; };
 		9B5E70731686444B005332F2 /* LMMirror.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMMirror.m; sourceTree = "<group>"; };
+		9BB57B121689137C00E0DF57 /* Up.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Up.png; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -145,6 +150,8 @@
 				9B59601E1683E49B0005CCBC /* LMViewController.m */,
 				9B59604A1683F5140005CCBC /* LMView.h */,
 				9B59604B1683F5140005CCBC /* LMView.m */,
+				9B08551F16893DEB007E6EC1 /* LMObjectPickerView.h */,
+				9B08552016893DEB007E6EC1 /* LMObjectPickerView.m */,
 				9B5960491683F00C0005CCBC /* Model */,
 				9B5960061683E49B0005CCBC /* Supporting Files */,
 			);
@@ -154,6 +161,7 @@
 		9B5960061683E49B0005CCBC /* Supporting Files */ = {
 			isa = PBXGroup;
 			children = (
+				9BB57B121689137C00E0DF57 /* Up.png */,
 				9B5960071683E49B0005CCBC /* Lazer Maze-Info.plist */,
 				9B5960081683E49B0005CCBC /* InfoPlist.strings */,
 				9B59600B1683E49B0005CCBC /* main.m */,
@@ -279,6 +287,7 @@
 				9B5960161683E49B0005CCBC /* Default-568h@2x.png in Resources */,
 				9B5960191683E49B0005CCBC /* MainStoryboard_iPhone.storyboard in Resources */,
 				9B59601C1683E49B0005CCBC /* MainStoryboard_iPad.storyboard in Resources */,
+				9BB57B131689137C00E0DF57 /* Up.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -322,6 +331,7 @@
 				9B5960481683ED630005CCBC /* LMGame.m in Sources */,
 				9B59604C1683F5140005CCBC /* LMView.m in Sources */,
 				9B5E70741686444B005332F2 /* LMMirror.m in Sources */,
+				9B08552116893DEB007E6EC1 /* LMObjectPickerView.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

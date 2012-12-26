@@ -21,24 +21,30 @@
 
 - (id)initWithCoder:(NSCoder *)aDecoder {
     if (self=[super initWithCoder:aDecoder]) {
-        NSTimer *timer = [NSTimer scheduledTimerWithTimeInterval:.05 target:self selector:@selector(setNeedsDisplay) userInfo:nil repeats:YES];
-        [timer fire];
+        //NSTimer *timer = [NSTimer scheduledTimerWithTimeInterval:.05 target:self selector:@selector(setNeedsDisplay) userInfo:nil repeats:YES];
+        //[timer fire];
     }
     return self;
+}
+
+- (void)update {
+    [self setNeedsDisplay];
 }
 
 // Only override drawRect: if you perform custom drawing.
 // An empty implementation adversely affects performance during animation.
 - (void)drawRect:(CGRect)rect
 {
-    NSDictionary *pathColors = [self.interpreter pathColors];
-    for (UIBezierPath *path in pathColors) {
-        UIColor *color = [pathColors objectForKey:path];
+    NSArray *pathColors = [self.interpreter pathColors];
+    NSArray *paths = pathColors[0];
+    NSArray *colors = pathColors[1];
+    for (int n=0; n<paths.count; n++) {
+        UIColor *color = colors[n];
+        UIBezierPath *path = paths[n];
         [color set];
-        //[path fill];
+        [path fill];
         [path stroke];
     }
-    // Drawing code
 }
 
 

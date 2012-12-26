@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="2.0" toolsVersion="2844" systemVersion="12C60" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" initialViewController="2">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="2.0" toolsVersion="2844" systemVersion="12C60" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" initialViewController="2">
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="1930"/>
     </dependencies>
@@ -12,48 +12,153 @@
                         <rect key="frame" x="0.0" y="20" width="320" height="460"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <subviews>
-                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="3wa-QA-uNF" customClass="LMView">
-                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                            <view contentMode="scaleToFill" id="3wa-QA-uNF" customClass="LMView">
+                                <rect key="frame" x="0.0" y="0.0" width="320" height="320"/>
+                                <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
                                 <gestureRecognizers/>
                                 <connections>
                                     <outlet property="interpreter" destination="2" id="6RO-iQ-feL"/>
                                     <outletCollection property="gestureRecognizers" destination="epS-JM-RV6" appends="YES" id="Kg1-z2-YNY"/>
+                                    <outletCollection property="gestureRecognizers" destination="3Sg-WB-Cuj" appends="YES" id="os8-rQ-exd"/>
+                                    <outletCollection property="gestureRecognizers" destination="D9U-eI-Jvh" appends="YES" id="Uwi-Ox-av6"/>
                                 </connections>
                             </view>
-                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="a5O-50-EWp">
+                            <view contentMode="scaleToFill" id="yG6-NO-zcW">
+                                <rect key="frame" x="0.0" y="320" width="320" height="140"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <subviews>
-                                    <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" text="Label" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="d6y-i1-mVY">
-                                        <constraints>
-                                            <constraint firstAttribute="width" constant="140" id="z82-kH-h1Y"/>
-                                        </constraints>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="ebT-iT-d6w">
+                                        <rect key="frame" x="8" y="71" width="67" height="39"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                        <state key="normal" title="Menu">
+                                            <color key="titleColor" red="0.19607843459999999" green="0.30980393290000002" blue="0.52156865600000002" alpha="1" colorSpace="calibratedRGB"/>
+                                            <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                        </state>
+                                        <state key="highlighted">
+                                            <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                        </state>
+                                    </button>
+                                    <view contentMode="scaleToFill" id="1mu-RL-MnA" customClass="LMObjectPickerView">
+                                        <rect key="frame" x="83" y="0.0" width="237" height="140"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <subviews>
+                                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" id="EcD-HD-F0m">
+                                                <rect key="frame" x="5" y="60" width="220" height="44"/>
+                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                <segments>
+                                                    <segment title="Red"/>
+                                                    <segment title="Yellow"/>
+                                                    <segment title="Blue"/>
+                                                    <segment title="White"/>
+                                                </segments>
+                                                <connections>
+                                                    <action selector="selectedColorChanged:" destination="2" eventType="valueChanged" id="9NG-Ie-ufJ"/>
+                                                </connections>
+                                            </segmentedControl>
+                                        </subviews>
+                                        <color key="backgroundColor" white="0.0" alpha="1" colorSpace="calibratedWhite"/>
+                                        <connections>
+                                            <outlet property="delegate" destination="2" id="znC-zP-S3R"/>
+                                        </connections>
+                                    </view>
+                                </subviews>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
+                            </view>
+                            <view contentMode="scaleToFill" horizontalCompressionResistancePriority="1000" verticalCompressionResistancePriority="1000" id="a5O-50-EWp">
+                                <rect key="frame" x="0.0" y="320" width="320" height="140"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <subviews>
+                                    <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" text="Label" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="d6y-i1-mVY">
+                                        <rect key="frame" x="5" y="0.0" width="114" height="32"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                         <color key="textColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                         <nil key="highlightedColor"/>
                                     </label>
+                                    <slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" minValue="0.0" maxValue="6.2831853071795898" id="uWz-u4-8dR">
+                                        <rect key="frame" x="3" y="110" width="310" height="23"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <connections>
+                                            <action selector="angleSliderValueChanged:" destination="2" eventType="valueChanged" id="xN7-0Q-P49"/>
+                                        </connections>
+                                    </slider>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="pZJ-tE-Zx4">
+                                        <rect key="frame" x="234" y="3" width="32" height="41"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                        <state key="normal" image="Up.png" backgroundImage="Up.png">
+                                            <color key="titleColor" red="0.19607843459999999" green="0.30980393290000002" blue="0.52156865600000002" alpha="1" colorSpace="calibratedRGB"/>
+                                            <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                        </state>
+                                        <state key="highlighted">
+                                            <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                        </state>
+                                        <connections>
+                                            <action selector="dPadButtonPressed:" destination="2" eventType="touchUpInside" id="h6A-bg-hvH"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="CIx-fg-ygh">
+                                        <rect key="frame" x="268" y="25" width="32" height="41"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                        <state key="normal" image="Up.png" backgroundImage="Up.png">
+                                            <color key="titleColor" red="0.19607843459999999" green="0.30980393290000002" blue="0.52156865600000002" alpha="1" colorSpace="calibratedRGB"/>
+                                            <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                        </state>
+                                        <state key="highlighted">
+                                            <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                        </state>
+                                        <connections>
+                                            <action selector="dPadButtonPressed:" destination="2" eventType="touchUpInside" id="LGn-Pq-bgt"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="CLB-wE-LIv">
+                                        <rect key="frame" x="234" y="52" width="32" height="41"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                        <state key="normal" image="Up.png" backgroundImage="Up.png">
+                                            <color key="titleColor" red="0.19607843459999999" green="0.30980393290000002" blue="0.52156865600000002" alpha="1" colorSpace="calibratedRGB"/>
+                                            <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                        </state>
+                                        <state key="highlighted">
+                                            <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                        </state>
+                                        <connections>
+                                            <action selector="dPadButtonPressed:" destination="2" eventType="touchUpInside" id="l3d-oJ-Cy7"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="mOr-ur-eEc">
+                                        <rect key="frame" x="200" y="24" width="32" height="41"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                        <state key="normal" image="Up.png" backgroundImage="Up.png">
+                                            <color key="titleColor" red="0.19607843459999999" green="0.30980393290000002" blue="0.52156865600000002" alpha="1" colorSpace="calibratedRGB"/>
+                                            <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                        </state>
+                                        <state key="highlighted">
+                                            <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                        </state>
+                                        <connections>
+                                            <action selector="dPadButtonPressed:" destination="2" eventType="touchUpInside" id="PdX-XM-7tM"/>
+                                        </connections>
+                                    </button>
                                 </subviews>
                                 <color key="backgroundColor" white="0.0" alpha="1" colorSpace="calibratedWhite"/>
-                                <constraints>
-                                    <constraint firstAttribute="bottom" secondItem="d6y-i1-mVY" secondAttribute="bottom" constant="20" symbolic="YES" type="default" id="MdM-2R-h2e"/>
-                                    <constraint firstItem="d6y-i1-mVY" firstAttribute="top" secondItem="a5O-50-EWp" secondAttribute="top" type="default" id="ibF-a2-cS7"/>
-                                    <constraint firstItem="d6y-i1-mVY" firstAttribute="leading" secondItem="a5O-50-EWp" secondAttribute="leading" constant="20" symbolic="YES" type="default" id="n5O-jD-1h0"/>
-                                </constraints>
                             </view>
                         </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
-                        <constraints>
-                            <constraint firstItem="3wa-QA-uNF" firstAttribute="top" secondItem="3" secondAttribute="top" type="default" id="0aU-zq-RT4"/>
-                            <constraint firstItem="a5O-50-EWp" firstAttribute="leading" secondItem="3" secondAttribute="leading" type="default" id="4aZ-9O-9dL"/>
-                            <constraint firstItem="a5O-50-EWp" firstAttribute="trailing" secondItem="3" secondAttribute="trailing" type="default" id="V0m-kW-1Qh"/>
-                            <constraint firstAttribute="bottom" secondItem="3wa-QA-uNF" secondAttribute="bottom" constant="51" id="Zn3-D0-T5T"/>
-                            <constraint firstItem="a5O-50-EWp" firstAttribute="bottom" secondItem="3" secondAttribute="bottom" type="default" id="qSE-Sv-8bc"/>
-                            <constraint firstItem="3wa-QA-uNF" firstAttribute="trailing" secondItem="3" secondAttribute="trailing" type="default" id="t4L-Ki-bRx"/>
-                            <constraint firstItem="3wa-QA-uNF" firstAttribute="leading" secondItem="3" secondAttribute="leading" type="default" id="ybg-dj-GtD"/>
-                        </constraints>
                     </view>
                     <connections>
+                        <outlet property="angleSlider" destination="uWz-u4-8dR" id="Bxp-3c-RBi"/>
+                        <outlet property="downButton" destination="CLB-wE-LIv" id="Ky8-dp-HbY"/>
                         <outlet property="gameView" destination="3wa-QA-uNF" id="rxI-rl-NKy"/>
                         <outlet property="infoView" destination="a5O-50-EWp" id="X35-fG-xPC"/>
+                        <outlet property="leftButton" destination="mOr-ur-eEc" id="lRJ-1F-FFv"/>
+                        <outlet property="objectPickerView" destination="1mu-RL-MnA" id="1Ee-Fp-NRd"/>
+                        <outlet property="rightButton" destination="CIx-fg-ygh" id="1OD-9N-D8t"/>
                         <outlet property="typeLabel" destination="d6y-i1-mVY" id="OHZ-sz-gba"/>
+                        <outlet property="upButton" destination="pZJ-tE-Zx4" id="P0A-77-87q"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="4" sceneMemberID="firstResponder"/>
@@ -63,10 +168,31 @@
                         <outlet property="delegate" destination="2" id="J2R-FZ-4D6"/>
                     </connections>
                 </tapGestureRecognizer>
+                <panGestureRecognizer minimumNumberOfTouches="1" id="3Sg-WB-Cuj">
+                    <connections>
+                        <action selector="panOnGameView:" destination="2" id="QDB-qc-cqM"/>
+                        <outlet property="delegate" destination="2" id="6Zl-l5-92K"/>
+                    </connections>
+                </panGestureRecognizer>
+                <rotationGestureRecognizer id="D9U-eI-Jvh">
+                    <connections>
+                        <action selector="rotationGesture:" destination="2" id="LLR-QP-Z0u"/>
+                        <outlet property="delegate" destination="2" id="h6d-6p-aUQ"/>
+                    </connections>
+                </rotationGestureRecognizer>
             </objects>
         </scene>
     </scenes>
+    <resources>
+        <image name="Up.png" width="124" height="125"/>
+    </resources>
     <classes>
+        <class className="LMObjectPickerView" superclassName="UIView">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/LMObjectPickerView.h"/>
+            <relationships>
+                <relationship kind="outlet" name="delegate"/>
+            </relationships>
+        </class>
         <class className="LMView" superclassName="UIView">
             <source key="sourceIdentifier" type="project" relativePath="./Classes/LMView.h"/>
             <relationships>
@@ -77,13 +203,16 @@
             <source key="sourceIdentifier" type="project" relativePath="./Classes/LMViewController.h"/>
             <relationships>
                 <relationship kind="action" name="tapOnView:" candidateClass="UITapGestureRecognizer"/>
+                <relationship kind="outlet" name="angleSlider" candidateClass="UISlider"/>
+                <relationship kind="outlet" name="downButton" candidateClass="UIButton"/>
                 <relationship kind="outlet" name="gameView" candidateClass="LMView"/>
                 <relationship kind="outlet" name="infoView" candidateClass="UIView"/>
+                <relationship kind="outlet" name="leftButton" candidateClass="UIButton"/>
+                <relationship kind="outlet" name="objectPickerView" candidateClass="LMObjectPickerView"/>
+                <relationship kind="outlet" name="rightButton" candidateClass="UIButton"/>
                 <relationship kind="outlet" name="typeLabel" candidateClass="UILabel"/>
+                <relationship kind="outlet" name="upButton" candidateClass="UIButton"/>
             </relationships>
-        </class>
-        <class className="NSLayoutConstraint" superclassName="NSObject">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/NSLayoutConstraint.h"/>
         </class>
     </classes>
     <simulatedMetricsContainer key="defaultSimulatedMetrics">
