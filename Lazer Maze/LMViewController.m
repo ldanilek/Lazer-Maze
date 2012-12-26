@@ -24,9 +24,6 @@ static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
     return segment;
 }
 
-#define WIDTH 10
-#define HEIGHT 10
-
 @interface LMPoint : NSObject
 
 @property (nonatomic) CGPoint point;
@@ -67,18 +64,26 @@ static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
 
 @implementation LMViewController
 
+- (int)width {
+    return 10;
+}
+
+- (int)height {
+    return 10;
+}
+
 @synthesize unitHeight=_unitHeight, unitWidth=_unitWidth;
 
 - (CGFloat)unitHeight {
     if (!_unitHeight) {
-        _unitHeight = self.gameView.bounds.size.height/HEIGHT;
+        _unitHeight = self.gameView.bounds.size.height/[self height];
     }
     return _unitHeight;
 }
 
 - (CGFloat)unitWidth {
     if (!_unitWidth) {
-        _unitWidth=self.gameView.bounds.size.width/WIDTH;
+        _unitWidth=self.gameView.bounds.size.width/[self width];
     }
     return _unitWidth;
 }
@@ -324,6 +329,15 @@ static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
 {
     self.view.backgroundColor=[UIColor blackColor];
     self.gameView.backgroundColor=[UIColor clearColor];
+    
+    CGFloat totalWidth = self.view.bounds.size.width;
+    double ratioHeightToWidth = ((double)[self height])/[self width];//height/width
+    CGFloat gameViewHeight = totalWidth*ratioHeightToWidth;
+    self.gameView.frame=CGRectMake(0, 0, totalWidth, gameViewHeight);
+    CGFloat totalHeight = self.view.bounds.size.height;
+    self.infoView.frame = CGRectMake(0, gameViewHeight, totalWidth, totalHeight-gameViewHeight);
+    self.objectPickerView.frame = CGRectMake(100, gameViewHeight, totalWidth, totalHeight-gameViewHeight);
+    
     self.infoView.backgroundColor=[UIColor blackColor];
     self.showingInfo=YES;//will hide
     self.typeLabel.text=[NSString string];
@@ -484,6 +498,7 @@ static CGPoint intersectionOfSegments(CGPoint a, CGPoint b, CGPoint c, CGPoint d
 }
 
 #define MIRROR_LENGTH 26.0
+#define IPAD_MIRROR_LENGTH 53.0
 
 - (CGPoint)object:(LMObject *)object touchedByBeam:(LMGBeamSegment)beam {
     CGFloat unitWidth = [self unitWidth];
@@ -516,8 +531,12 @@ static CGPoint intersectionOfSegments(CGPoint a, CGPoint b, CGPoint c, CGPoint d
         CGPoint centerOfMirror = [self centerOfObject:mirror];
         
         double angle = mirror.angle;
-        double xDifference = MIRROR_LENGTH/2*cos(angle);
-        double yDifference = MIRROR_LENGTH/2*sin(angle);
+        double mirrorLength = MIRROR_LENGTH;
+        if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+            mirrorLength=IPAD_MIRROR_LENGTH;
+        }
+        double xDifference = mirrorLength/2*cos(angle);
+        double yDifference = mirrorLength/2*sin(angle);
         CGPoint start = CGPointMake(centerOfMirror.x+xDifference, centerOfMirror.y+yDifference);
         CGPoint end = CGPointMake(centerOfMirror.x-xDifference, centerOfMirror.y-yDifference);
         
@@ -596,21 +615,22 @@ static CGPoint intersectionOfSegments(CGPoint a, CGPoint b, CGPoint c, CGPoint d
     __block double beamPower = 0;
     switch (lazer.color) {
         case ColorBlue:
-            beamPower=100;
+            beamPower=11;
             break;
             
         case ColorYellow:
-            beamPower=75;
+            beamPower=8;
             break;
             
         case ColorRed:
-            beamPower=50;
+            beamPower=5;
             break;
             
         default:
             NSLog(@"No Such Color");
             abort();
     }
+    beamPower*=[self unitWidth];
     CGFloat angle = startAngle;
     LMColor lazerColor = lazer.color;
     while (beamPower>=0) {
@@ -642,7 +662,7 @@ static CGPoint intersectionOfSegments(CGPoint a, CGPoint b, CGPoint c, CGPoint d
             endPoint.y+=yChange;
             endPoint.x+=xChange;
             double distance = sqrt(pow(xChange,2)+pow(yChange, 2));
-            double powerReduction = distance*.3;
+            double powerReduction = distance;
             beamPower-=powerReduction;
             point=endPoint;
             if (!CGRectContainsPoint(self.gameView.bounds, point)) break;
@@ -773,23 +793,38 @@ static CGPoint centerOfRect(CGRect rect) {
     UIBezierPath *path;
     if (type==SelectableLazer) {
 #define LAZER_THICKNESS 6
+#define IPAD_LAZER_THICKNESS 10
 #define LAZER_PROTRUSION 4
+#define IPAD_LAZER_PROTRUSION 10
 #define LAZER_RADIUS .2
         CGFloat radius = MIN(unitWidth, unitHeight)*LAZER_RADIUS;
         path=[UIBezierPath bezierPathWithArcCenter:CGPointZero radius:radius startAngle:0 endAngle:2*M_PI clockwise:YES];
         
         CGRect rect;//on the right, transform from there
-        rect.size.height = LAZER_THICKNESS;
-        rect.size.width=LAZER_PROTRUSION+radius;
-        rect.origin.x=0;
-        rect.origin.y=LAZER_THICKNESS/-2.0;
+        
+        if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPhone) {
+            rect.size.height = LAZER_THICKNESS;
+            rect.size.width=LAZER_PROTRUSION+radius;
+            rect.origin.x=0;
+            rect.origin.y=LAZER_THICKNESS/-2.0;
+        } else {//ipad
+            rect.size.height = IPAD_LAZER_THICKNESS;
+            rect.size.width=IPAD_LAZER_PROTRUSION+radius;
+            rect.origin.x=0;
+            rect.origin.y=IPAD_LAZER_THICKNESS/-2.0;
+        }
+        
         
         [path appendPath:[UIBezierPath bezierPathWithRect:rect]];
         
         
     } else if (type==SelectableMirror) {
 #define MIRROR_WIDTH 3.0
-        CGRect mirrorRect = CGRectMake(-.5*MIRROR_LENGTH, MIRROR_WIDTH/-2, MIRROR_LENGTH, MIRROR_WIDTH);
+        double mirrorLength = MIRROR_LENGTH;
+        if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+            mirrorLength = IPAD_MIRROR_LENGTH;
+        }
+        CGRect mirrorRect = CGRectMake(-.5*mirrorLength, MIRROR_WIDTH/-2, mirrorLength, MIRROR_WIDTH);
         path = [UIBezierPath bezierPathWithRect:mirrorRect];
         [path applyTransform:CGAffineTransformMakeRotation(SELECTABLE_MIRROR_ANGLE)];
         

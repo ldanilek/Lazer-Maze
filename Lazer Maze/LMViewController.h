@@ -53,6 +53,12 @@ static NSString * NSStringFromColor(LMColor color) {
 
 @interface LMViewController : UIViewController
 
+- (IBAction)dPadButtonPressed:(UIButton *)button;
+- (IBAction)angleSliderValueChanged:(UISlider *)sender;
+- (IBAction)panOnGameView:(UIPanGestureRecognizer *)pan;
+- (IBAction)rotationGesture:(UIRotationGestureRecognizer *)rotation;
+- (IBAction)selectedColorChanged:(UISegmentedControl *)segmentedControl;
+
 - (IBAction)tapOnView:(UITapGestureRecognizer *)sender;
 
 @property (nonatomic, readonly) CGFloat unitWidth;

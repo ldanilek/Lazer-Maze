@@ -23,47 +23,40 @@
                                     <outletCollection property="gestureRecognizers" destination="D9U-eI-Jvh" appends="YES" id="Uwi-Ox-av6"/>
                                 </connections>
                             </view>
-                            <view contentMode="scaleToFill" id="yG6-NO-zcW">
-                                <rect key="frame" x="0.0" y="320" width="320" height="140"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="ebT-iT-d6w">
+                                <rect key="frame" x="9" y="409" width="67" height="39"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                <state key="normal" title="Menu">
+                                    <color key="titleColor" red="0.19607843459999999" green="0.30980393290000002" blue="0.52156865600000002" alpha="1" colorSpace="calibratedRGB"/>
+                                    <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <state key="highlighted">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                            </button>
+                            <view contentMode="scaleToFill" id="1mu-RL-MnA" customClass="LMObjectPickerView">
+                                <rect key="frame" x="83" y="320" width="237" height="140"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <subviews>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="ebT-iT-d6w">
-                                        <rect key="frame" x="8" y="71" width="67" height="39"/>
+                                    <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" id="EcD-HD-F0m">
+                                        <rect key="frame" x="5" y="60" width="220" height="44"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
-                                        <state key="normal" title="Menu">
-                                            <color key="titleColor" red="0.19607843459999999" green="0.30980393290000002" blue="0.52156865600000002" alpha="1" colorSpace="calibratedRGB"/>
-                                            <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
-                                        </state>
-                                        <state key="highlighted">
-                                            <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
-                                        </state>
-                                    </button>
-                                    <view contentMode="scaleToFill" id="1mu-RL-MnA" customClass="LMObjectPickerView">
-                                        <rect key="frame" x="83" y="0.0" width="237" height="140"/>
-                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                        <subviews>
-                                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" id="EcD-HD-F0m">
-                                                <rect key="frame" x="5" y="60" width="220" height="44"/>
-                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                                <segments>
-                                                    <segment title="Red"/>
-                                                    <segment title="Yellow"/>
-                                                    <segment title="Blue"/>
-                                                    <segment title="White"/>
-                                                </segments>
-                                                <connections>
-                                                    <action selector="selectedColorChanged:" destination="2" eventType="valueChanged" id="9NG-Ie-ufJ"/>
-                                                </connections>
-                                            </segmentedControl>
-                                        </subviews>
-                                        <color key="backgroundColor" white="0.0" alpha="1" colorSpace="calibratedWhite"/>
+                                        <segments>
+                                            <segment title="Red"/>
+                                            <segment title="Yellow"/>
+                                            <segment title="Blue"/>
+                                            <segment title="White"/>
+                                        </segments>
                                         <connections>
-                                            <outlet property="delegate" destination="2" id="znC-zP-S3R"/>
+                                            <action selector="selectedColorChanged:" destination="2" eventType="valueChanged" id="9NG-Ie-ufJ"/>
                                         </connections>
-                                    </view>
+                                    </segmentedControl>
                                 </subviews>
-                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
+                                <color key="backgroundColor" white="0.0" alpha="1" colorSpace="calibratedWhite"/>
+                                <connections>
+                                    <outlet property="delegate" destination="2" id="znC-zP-S3R"/>
+                                </connections>
                             </view>
                             <view contentMode="scaleToFill" horizontalCompressionResistancePriority="1000" verticalCompressionResistancePriority="1000" id="a5O-50-EWp">
                                 <rect key="frame" x="0.0" y="320" width="320" height="140"/>
@@ -186,35 +179,6 @@
     <resources>
         <image name="Up.png" width="124" height="125"/>
     </resources>
-    <classes>
-        <class className="LMObjectPickerView" superclassName="UIView">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/LMObjectPickerView.h"/>
-            <relationships>
-                <relationship kind="outlet" name="delegate"/>
-            </relationships>
-        </class>
-        <class className="LMView" superclassName="UIView">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/LMView.h"/>
-            <relationships>
-                <relationship kind="outlet" name="interpreter"/>
-            </relationships>
-        </class>
-        <class className="LMViewController" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/LMViewController.h"/>
-            <relationships>
-                <relationship kind="action" name="tapOnView:" candidateClass="UITapGestureRecognizer"/>
-                <relationship kind="outlet" name="angleSlider" candidateClass="UISlider"/>
-                <relationship kind="outlet" name="downButton" candidateClass="UIButton"/>
-                <relationship kind="outlet" name="gameView" candidateClass="LMView"/>
-                <relationship kind="outlet" name="infoView" candidateClass="UIView"/>
-                <relationship kind="outlet" name="leftButton" candidateClass="UIButton"/>
-                <relationship kind="outlet" name="objectPickerView" candidateClass="LMObjectPickerView"/>
-                <relationship kind="outlet" name="rightButton" candidateClass="UIButton"/>
-                <relationship kind="outlet" name="typeLabel" candidateClass="UILabel"/>
-                <relationship kind="outlet" name="upButton" candidateClass="UIButton"/>
-            </relationships>
-        </class>
-    </classes>
     <simulatedMetricsContainer key="defaultSimulatedMetrics">
         <simulatedStatusBarMetrics key="statusBar"/>
         <simulatedOrientationMetrics key="orientation"/>

@@ -398,7 +398,8 @@
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_WARN_EMPTY_BODY = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_IDENTITY = "iPhone Distribution: Christopher Danilek";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution: Christopher Danilek";
 				COPY_PHASE_STRIP = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
@@ -413,6 +414,8 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
 				ONLY_ACTIVE_ARCH = YES;
+				PROVISIONING_PROFILE = "B821647F-C3CE-4EBC-8481-3A3E9AE9333F";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "B821647F-C3CE-4EBC-8481-3A3E9AE9333F";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -427,7 +430,8 @@
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_WARN_EMPTY_BODY = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_IDENTITY = "iPhone Distribution: Christopher Danilek";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution: Christopher Danilek";
 				COPY_PHASE_STRIP = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
@@ -435,6 +439,8 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
 				OTHER_CFLAGS = "-DNS_BLOCK_ASSERTIONS=1";
+				PROVISIONING_PROFILE = "B821647F-C3CE-4EBC-8481-3A3E9AE9333F";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "B821647F-C3CE-4EBC-8481-3A3E9AE9333F";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
@@ -444,10 +450,14 @@
 		9B5960381683E49B0005CCBC /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CODE_SIGN_IDENTITY = "iPhone Distribution: Christopher Danilek";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution: Christopher Danilek";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Lazer Maze/Lazer Maze-Prefix.pch";
 				INFOPLIST_FILE = "Lazer Maze/Lazer Maze-Info.plist";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE = "B821647F-C3CE-4EBC-8481-3A3E9AE9333F";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "B821647F-C3CE-4EBC-8481-3A3E9AE9333F";
 				WRAPPER_EXTENSION = app;
 			};
 			name = Debug;
@@ -455,10 +465,14 @@
 		9B5960391683E49B0005CCBC /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CODE_SIGN_IDENTITY = "iPhone Distribution: Christopher Danilek";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution: Christopher Danilek";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Lazer Maze/Lazer Maze-Prefix.pch";
 				INFOPLIST_FILE = "Lazer Maze/Lazer Maze-Info.plist";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE = "B821647F-C3CE-4EBC-8481-3A3E9AE9333F";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "B821647F-C3CE-4EBC-8481-3A3E9AE9333F";
 				WRAPPER_EXTENSION = app;
 			};
 			name = Release;
