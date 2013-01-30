@@ -20,6 +20,7 @@
 @interface LMGame : NSObject
 
 @property (strong, nonatomic) LMLevel *level;
+@property (nonatomic) int levelIndex;
 
 @property (strong, nonatomic) NSOrderedSet *allObjects;
 

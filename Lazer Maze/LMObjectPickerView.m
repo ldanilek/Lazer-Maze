@@ -11,6 +11,7 @@
 @interface LMObjectPickerView ()
 
 @property (nonatomic) CGPoint center;
+@property (nonatomic) BOOL draggingInGameView;
 
 @end
 
@@ -19,27 +20,27 @@
 - (void)pan:(UIPanGestureRecognizer *)pan {
     if (pan.state==UIGestureRecognizerStateBegan) {
         CGPoint point = self.center;
-        unsigned int index = [self.delegate yIndexForPoint:point];
         unsigned int colorIndex = [self.delegate colorIndexForPoint:point];
         self.selectedColor = [[self colors] objectAtIndex:colorIndex];
-        self.selectedType=(SelectableObjectType)index;
         
         self.center = [pan locationInView:pan.view];
     }
     CGPoint translation = [pan translationInView:pan.view];
     self.center = CGPointMake(translation.x+self.center.x, translation.y+self.center.y);
     if (pan.state==UIGestureRecognizerStateEnded) {
-        self.center=[self.delegate centerForYIndex:self.selectedType colorIndex:[self.colors indexOfObject:self.selectedColor]];
+        self.center=[self.delegate centerForColorIndex:[self.colors indexOfObject:self.selectedColor]];
+        if (self.draggingInGameView) {
+            [self.delegate pan:pan]; // end pan
+        }
+        self.draggingInGameView=NO;
     }
     
-    if (self.selectedType!=SelectableLazer||[self.delegate canMoveLazers]) {
-        if ((self.center.y<0)&&self.selectedType<2) {
-            [self.delegate object:self.selectedType createAtPoint:self.center withColor:self.selectedColor];
-            self.selectedType=100;
-        }
-        if (self.selectedType==100) {
-            [self.delegate pan:pan];
-        }
+    if (self.center.y<0&&!self.draggingInGameView) {
+        [self.delegate createMirrorAtPoint:self.center withColor:self.selectedColor];
+        self.draggingInGameView=YES;
+    }
+    if (self.draggingInGameView) {
+        [self.delegate pan:pan];
     }
     
     [pan setTranslation:CGPointZero inView:pan.view];
@@ -52,7 +53,7 @@
 }
 
 - (void)touchesEnded:(NSSet *)touches withEvent:(UIEvent *)event {
-    self.center = [self.delegate centerForYIndex:self.selectedType colorIndex:[self.colors indexOfObject:self.selectedColor]];
+    self.center = [self.delegate centerForColorIndex:[self.colors indexOfObject:self.selectedColor]];
 }
 
 - (void)setUpPan {
@@ -61,7 +62,7 @@
 }
 
 - (void)load {
-    self.center = [self.delegate centerForYIndex:self.selectedType colorIndex:[self.colors indexOfObject:self.selectedColor]];
+    self.center = [self.delegate centerForColorIndex:[self.colors indexOfObject:self.selectedColor]];
     [self setUpPan];
     [self setNeedsDisplay];
 }
@@ -75,23 +76,16 @@
 - (void)drawRect:(CGRect)rect
 {
     for (UIColor *color in [self colors]) {
-        SelectableObjectType startType = SelectableLazer;
-        if ([color isEqual:[UIColor whiteColor]]||(![self.delegate canMoveLazers])) {
-            startType=SelectableMirror;
+        UIBezierPath *path = [self.delegate pathForMirror];
+        CGPoint point = [self.delegate centerForColorIndex:[self.colors indexOfObject:color]];
+        CGPoint center = point;
+        if ([self.selectedColor isEqual:color]) { //dragging this one
+            center = self.center;
         }
-        for (SelectableObjectType type=startType; type<2; type++) {
-            
-            UIBezierPath *path = [self.delegate pathForType:type];
-            CGPoint point = [self.delegate centerForYIndex:type colorIndex:[self.colors indexOfObject:color]];
-            CGPoint center = point;
-            if (type==self.selectedType&&[self.selectedColor isEqual:color]) {
-                center = self.center;
-            }
-            
-            [path applyTransform:CGAffineTransformMakeTranslation(center.x, center.y)];
-            [color set];
-            [path fill];
-        }
+        
+        [path applyTransform:CGAffineTransformMakeTranslation(center.x, center.y)];
+        [color set];
+        [path fill];
     }
 }
 

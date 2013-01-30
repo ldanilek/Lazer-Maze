@@ -19,6 +19,16 @@
 
 @implementation LMGame
 
+- (void)setLevelIndex:(int)levelIndex {
+    if (levelIndex!=self.level.levelIndex) {
+        self.level = [[LMLevel alloc] initWithLevel:levelIndex];
+    }
+}
+
+- (int)levelIndex {
+    return self.level.levelIndex;
+}
+
 - (void)destroyObject:(LMObject *)object {
     NSMutableSet *mutableObjects;
     if ([object isKindOfClass:[LMMirror class]]) {
@@ -159,6 +169,10 @@
     self.mirrors=nil;
     self.lazers=nil;
     self.buttons=nil;
+}
+
+- (void)dealloc {
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
 @end

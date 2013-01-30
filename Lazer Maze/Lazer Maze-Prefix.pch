@@ -11,4 +11,14 @@
 #ifdef __OBJC__
     #import <UIKit/UIKit.h>
     #import <Foundation/Foundation.h>
+
+
+#define BETA 1 //beta testing. Comment this out or set to 0 when release
+
+#if BETA
+#import "TestFlight.h"
+#define NSLog TFLog
 #endif
+
+#endif
+

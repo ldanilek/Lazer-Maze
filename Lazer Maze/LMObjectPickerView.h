@@ -8,27 +8,19 @@
 
 #import <UIKit/UIKit.h>
 
-typedef enum {
-    SelectableLazer,
-    SelectableMirror,
-} SelectableObjectType;
-
 @protocol LMObjectPickerDelegate <NSObject>
 
-- (UIBezierPath *)pathForType:(SelectableObjectType)type;
-- (CGPoint)centerForYIndex:(unsigned int)index colorIndex:(unsigned int)colorIndex;
+- (UIBezierPath *)pathForMirror;
+- (CGPoint)centerForColorIndex:(unsigned int)colorIndex;
 - (unsigned int)colorIndexForPoint:(CGPoint)point;
-- (unsigned int)yIndexForPoint:(CGPoint)point;
-- (void)object:(SelectableObjectType)type createAtPoint:(CGPoint)centerPoint withColor:(UIColor *)color;
+- (void)createMirrorAtPoint:(CGPoint)centerPoint withColor:(UIColor *)color;
 - (void)pan:(UIPanGestureRecognizer *)pan;
-- (BOOL)canMoveLazers;
 
 @end
 
 @interface LMObjectPickerView : UIView
 
 @property (weak) IBOutlet id <LMObjectPickerDelegate> delegate;
-@property (nonatomic) SelectableObjectType selectedType;
 @property (nonatomic, strong) UIColor *selectedColor;
 
 - (void)load;

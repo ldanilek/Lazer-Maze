@@ -84,25 +84,40 @@ static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
     }];
 }
 
+- (IBAction)reset:(id)sender {
+    [self reset];
+}
+
 - (void)loadLevel:(int)levelNumber {
     self.game.level = [[LMLevel alloc] initWithLevel:levelNumber];
 }
 
 - (void)gameOver {
-    UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"You Won!" message:@"Congratulations, you won!" delegate:self cancelButtonTitle:nil otherButtonTitles:@"Play Again", nil];
+    //the user has won the game!
+    
+    UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"You Won!" message:@"Congratulations, you won!" delegate:self cancelButtonTitle:nil otherButtonTitles:@"Play Again", @"Select Level", nil];
     [alert show];
 }
 
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
+    //user has won
+#if BETA
+    NSString *checkpoint = [NSString stringWithFormat:@"Solved level %d", self.game.level.levelIndex];
+    [TestFlight passCheckpoint:checkpoint];
+#endif
+    
     NSString *buttonPressed = [alertView buttonTitleAtIndex:buttonIndex];
     if ([buttonPressed isEqualToString:@"Play Again"]) {
         [self.game resetGame];
         [self.gameView setNeedsDisplay];
+    } else if ([buttonPressed isEqualToString:@"Select Level"]) {
+        [self goToMenu:nil];
     }
 }
 
-- (BOOL)canMoveLazers {
-    return NO;
+- (void)reset {
+    [self.game resetGame];
+    [self.gameView setNeedsDisplay];
 }
 
 - (int)width {
@@ -110,9 +125,6 @@ static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
 }
 
 - (int)height {
-    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
-        return 11;
-    }
     return 10;
 }
 #define BUTTON_LENGTH 15
@@ -161,7 +173,7 @@ static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
         self.upButton.hidden=(location.verticalIndex==0);
         self.downButton.hidden=(location.verticalIndex==[self height]-1);
         
-        if (![self canMoveLazers]&&[selectedObject isKindOfClass:[LMLazer class]]) {
+        if ([selectedObject isKindOfClass:[LMLazer class]]) {
             self.leftButton.hidden=YES;
             self.rightButton.hidden=YES;
             self.upButton.hidden=YES;
@@ -259,7 +271,7 @@ static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
         LMObject <LMSelectableObject> *objectAtPoint = [self selectableObjectAtLocation:startLocation];
         self.game.selectedObject=objectAtPoint;
         if ([objectAtPoint respondsToSelector:@selector(setCenterPoint:)]) {
-            if ([objectAtPoint isMemberOfClass:[LMLazer class]]&&![self canMoveLazers]) {//don't move it!
+            if ([objectAtPoint isMemberOfClass:[LMLazer class]]) {//don't move it!
                 self.movingObject=NO;
                 return;
             }
@@ -267,7 +279,7 @@ static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
             objectAtPoint.centerPoint=[pan locationInView:self.gameView];
         }
     } else if (pan.state==UIGestureRecognizerStateChanged) {
-        if ([self.game.selectedObject isMemberOfClass:[LMLazer class]]&&![self canMoveLazers]) {//don't move it!
+        if ([self.game.selectedObject isMemberOfClass:[LMLazer class]]) {//don't move it!
             self.movingObject=NO;
             return;
         }
@@ -282,7 +294,7 @@ static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
         }
     } else if (pan.state==UIGestureRecognizerStateEnded) {
         self.movingObject=NO;
-        if ([self.game.selectedObject isMemberOfClass:[LMLazer class]]&&![self canMoveLazers]) {//don't move it!
+        if ([self.game.selectedObject isMemberOfClass:[LMLazer class]]) {//don't move it!
             return;
         }
         if ([self.game.selectedObject respondsToSelector:@selector(centerPoint)]) {
@@ -338,7 +350,9 @@ static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
         void(^hide)(void) = ^(void) {
             self.infoView.frame=frame;
         };
-        [UIView animateWithDuration:INFO_SLIDE_DURATION*animated animations:hide];
+        [UIView animateWithDuration:INFO_SLIDE_DURATION*animated animations:hide completion:^(BOOL finished) {
+            self.infoView.hidden=YES;
+        }];
     }
     
     self.showingInfo=NO;
@@ -346,11 +360,12 @@ static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
 
 - (void)showInfoViewAnimated:(BOOL)animated {
     if (!self.showingInfo) {
+        self.infoView.hidden=NO;
         CGRect frame = self.infoView.frame;
         CGFloat height = frame.size.height;
         frame.origin.y-=height;
         void(^show)(void) = ^(void) {
-            self.infoView.frame=frame;
+            self.infoView.frame = frame;
         };
         [UIView animateWithDuration:INFO_SLIDE_DURATION*animated animations:show];
     }
@@ -364,12 +379,12 @@ static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
 }
 
 - (void)viewDidAppear:(BOOL)animated {
-    [self hideInfoViewAnimated:NO];//doesn't work in willappear, called to often in didlayoutsubviews
+    [self hideInfoViewAnimated:NO];//doesn't work in willappear, called too often in didlayoutsubviews
     [super viewDidAppear:animated];
 }
 
 - (void)viewWillAppear:(BOOL)animated {
-    
+    self.objectPickerView.hidden=YES;
     [super viewWillAppear:animated];
 }
 
@@ -914,7 +929,7 @@ static CGPoint centerOfRect(CGRect rect) {
         } else if ([object isMemberOfClass:[LMLazer class]]) {
             LMLazer *lazer = object;
             CGPoint center = [self centerOfObject:lazer];
-            path = [self pathForType:SelectableLazer];
+            path = [self pathForLazer];
             CGAffineTransform transform = CGAffineTransformMakeRotation(lazer.angle);
             [path applyTransform:transform];
             transform = CGAffineTransformMakeTranslation(center.x, center.y);
@@ -931,7 +946,7 @@ static CGPoint centerOfRect(CGRect rect) {
             
             LMMirror *mirror = object;
             CGPoint center = [self centerOfObject:mirror];
-            path = [self pathForType:SelectableMirror];
+            path = [self pathForMirror];
             [path applyTransform:CGAffineTransformMakeRotation(-1*SELECTABLE_MIRROR_ANGLE)];
             [path applyTransform:CGAffineTransformMakeRotation(mirror.angle)];
             [path applyTransform:CGAffineTransformMakeTranslation(center.x, center.y)];
@@ -1058,63 +1073,55 @@ static CGPoint centerOfRect(CGRect rect) {
 
 #pragma mark - Selectable Object Delegate
 
-
-- (UIBezierPath *)pathForType:(SelectableObjectType)type {
+- (UIBezierPath *)pathForLazer {
     CGFloat unitHeight = [self unitHeight];
     CGFloat unitWidth = [self unitWidth];
-    UIBezierPath *path;
-    if (type==SelectableLazer) {
+    
 #define LAZER_THICKNESS 6
 #define IPAD_LAZER_THICKNESS 10
 #define LAZER_PROTRUSION 4
 #define IPAD_LAZER_PROTRUSION 10
 #define LAZER_RADIUS .2
-        CGFloat radius = MIN(unitWidth, unitHeight)*LAZER_RADIUS;
-        path=[UIBezierPath bezierPathWithArcCenter:CGPointZero radius:radius startAngle:0 endAngle:2*M_PI clockwise:YES];
-        
-        CGRect rect;//on the right, transform from there
-        
-        if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPhone) {
-            rect.size.height = LAZER_THICKNESS;
-            rect.size.width=LAZER_PROTRUSION+radius;
-            rect.origin.x=0;
-            rect.origin.y=LAZER_THICKNESS/-2.0;
-        } else {//ipad
-            rect.size.height = IPAD_LAZER_THICKNESS;
-            rect.size.width=IPAD_LAZER_PROTRUSION+radius;
-            rect.origin.x=0;
-            rect.origin.y=IPAD_LAZER_THICKNESS/-2.0;
-        }
-        
-        
-        [path appendPath:[UIBezierPath bezierPathWithRect:rect]];
-        
-        
-    } else if (type==SelectableMirror) {
-#define MIRROR_WIDTH 3.0
-        double mirrorLength = MIRROR_LENGTH;
-        if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
-            mirrorLength = IPAD_MIRROR_LENGTH;
-        }
-        CGRect mirrorRect = CGRectMake(-.5*mirrorLength, MIRROR_WIDTH/-2, mirrorLength, MIRROR_WIDTH);
-        path = [UIBezierPath bezierPathWithRect:mirrorRect];
-        [path applyTransform:CGAffineTransformMakeRotation(SELECTABLE_MIRROR_ANGLE)];
-        
+    CGFloat radius = MIN(unitWidth, unitHeight)*LAZER_RADIUS;
+    UIBezierPath *path=[UIBezierPath bezierPathWithArcCenter:CGPointZero radius:radius startAngle:0 endAngle:2*M_PI clockwise:YES];
+    
+    CGRect rect;//on the right, transform from there
+    
+    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPhone) {
+        rect.size.height = LAZER_THICKNESS;
+        rect.size.width=LAZER_PROTRUSION+radius;
+        rect.origin.x=0;
+        rect.origin.y=LAZER_THICKNESS/-2.0;
+    } else {//ipad
+        rect.size.height = IPAD_LAZER_THICKNESS;
+        rect.size.width=IPAD_LAZER_PROTRUSION+radius;
+        rect.origin.x=0;
+        rect.origin.y=IPAD_LAZER_THICKNESS/-2.0;
     }
+    
+    [path appendPath:[UIBezierPath bezierPathWithRect:rect]];
+
+    return path;
+}
+
+- (UIBezierPath *)pathForMirror {
+#define MIRROR_WIDTH 3.0
+    double mirrorLength = MIRROR_LENGTH;
+    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+        mirrorLength = IPAD_MIRROR_LENGTH;
+    }
+    CGRect mirrorRect = CGRectMake(-.5*mirrorLength, MIRROR_WIDTH/-2, mirrorLength, MIRROR_WIDTH);
+    UIBezierPath *path = [UIBezierPath bezierPathWithRect:mirrorRect];
+    [path applyTransform:CGAffineTransformMakeRotation(SELECTABLE_MIRROR_ANGLE)];
     
     return path;
 }
 
-- (CGPoint)centerForYIndex:(unsigned int)index colorIndex:(unsigned int)colorIndex {
+- (CGPoint)centerForColorIndex:(unsigned int)colorIndex {
     LMLocation location;
-    location.verticalIndex=index;
+    location.verticalIndex=0;
     location.horizontalIndex=colorIndex;
     return [self centerPointForObjectAtLocation:location];
-}
-
-- (unsigned int)yIndexForPoint:(CGPoint)point {
-    LMLocation location = [self locationOfPoint:point];
-    return location.verticalIndex;
 }
 
 - (unsigned int)colorIndexForPoint:(CGPoint)point {
@@ -1135,27 +1142,16 @@ static CGPoint centerOfRect(CGRect rect) {
     abort();
 }
 
-- (LMObject <LMSelectableObject> *)newObjectAtPoint:(CGPoint)point withType:(SelectableObjectType)type withColor:(LMColor)color {
-    LMObject <LMSelectableObject> *object;
+- (LMObject <LMSelectableObject> *)newMirrorAtPoint:(CGPoint)point withColor:(LMColor)color {
+    
     LMLocation location = [self locationOfPoint:point];
-    switch (type) {
-        case SelectableLazer:
-            object = [[LMLazer alloc] initWithLocationX:location.horizontalIndex y:location.verticalIndex atOrientation:OrientationRight withColor:color];
-            break;
-            
-        case SelectableMirror:
-            object = [[LMMirror alloc] initWithLocationX:location.horizontalIndex y:location.verticalIndex atOrientation:OrientationDiagonalTopToBottom withColor:color];
-            break;
-            
-        default:
-            abort();
-    }
+    LMObject <LMSelectableObject> *object = [[LMMirror alloc] initWithLocationX:location.horizontalIndex y:location.verticalIndex atOrientation:OrientationDiagonalTopToBottom withColor:color];
     return object;
 }
 
-- (void)object:(SelectableObjectType)type createAtPoint:(CGPoint)centerPoint withColor:(UIColor *)color {
+- (void)createMirrorAtPoint:(CGPoint)centerPoint withColor:(UIColor *)color {
     CGPoint center = [self.gameView convertPoint:centerPoint fromView:self.objectPickerView];
-    LMObject <LMSelectableObject> *object = [self newObjectAtPoint:center withType:type withColor:[self colorForColor:color]];
+    LMObject <LMSelectableObject> *object = [self newMirrorAtPoint:center withColor:[self colorForColor:color]];
     object.centerPoint=center;
     [self.game createObject:object];
     self.game.selectedObject=object;

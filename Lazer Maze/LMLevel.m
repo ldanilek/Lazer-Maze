@@ -17,8 +17,6 @@
 
 @interface LMLevel ()
 
-@property (nonatomic) int levelIndex;
-
 @end
 
 @implementation LMLevel
@@ -60,6 +58,37 @@
                 break;
                 
             case 3:
+                //walls restricting blue and yellow lazers
+                addWall(1, 4, OrientationTop);
+                addWall(1, 4, OrientationBottom);
+                addWall(8, 4, OrientationTop);
+                addWall(8, 4, OrientationBottom);
+                addWall(2, 4, OrientationTop);
+                addWall(2, 4, OrientationBottom);
+                addWall(7, 4, OrientationTop);
+                addWall(7, 4, OrientationBottom);
+                addWall(3, 4, OrientationTop);
+                addWall(3, 4, OrientationBottom);
+                addWall(6, 4, OrientationBottom);
+                addWall(6, 4, OrientationTop);
+                //now for box around goals
+                addWall(4, 3, OrientationTop);
+                addWall(5, 3, OrientationTop);
+                addWall(4, 5, OrientationBottom);
+                addWall(5, 5, OrientationBottom);
+                addWall(4, 3, OrientationLeft);
+                addWall(5, 3, OrientationRight);
+                addWall(4, 5, OrientationLeft);
+                addWall(5, 5, OrientationRight);
+                //wall for yellow button
+                addWall(3, 8, OrientationRight);
+                //wall preventing red from hitting yellow button directly
+                addWall(1, 9, OrientationTop);
+                addWall(2, 9, OrientationTop);
+                addWall(3, 9, OrientationTop);
+                //walls blocking blue button from direct hit
+                addWall(0, 0, OrientationRight);
+                addWall(0, 0, OrientationTop);
                 break;
                 
             default:
@@ -97,6 +126,10 @@
                 break;
                 
             case 3:
+                addLazer(0, 4, OrientationRight, ColorBlue);
+                addLazer(9, 4, OrientationDown, ColorYellow);
+                addLazer(0, 9, OrientationUp, ColorRed);
+                addLazer(6, 1, OrientationRight, ColorYellow);
                 break;
                 
             default:
@@ -131,6 +164,8 @@
                 break;
                 
             case 3:
+                addButton(3, 8, OrientationRight, ColorYellow, [NSSet setWithObjects:self.lazers[1], self.lazers[3], nil]);
+                addButton(0, 0, OrientationTop, ColorBlue, [NSSet setWithObject:self.lazers[0]]);
                 break;
                 
             default:
@@ -161,6 +196,8 @@
                 break;
                 
             case 3:
+                addGoal(4, 5, ColorBlue);
+                addGoal(5, 3, ColorYellow);
                 break;
                 
             default:
@@ -190,10 +227,12 @@
                 break;
                 
             case 2:
-                //addMirror(2, 2, OrientationDiagonalTopToBottom, ColorRed);
                 break;
                 
             case 3:
+                addMirror(0, 7, OrientationDiagonalBottomToTop, ColorWhite);
+                addMirror(2, 4, OrientationDiagonalTopToBottom, ColorRed);
+                addMirror(5, 4, OrientationDiagonalBottomToTop, ColorYellow);
                 break;
                 
             default:
