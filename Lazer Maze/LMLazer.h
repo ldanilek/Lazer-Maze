@@ -8,10 +8,12 @@
 
 #import "LMObject.h"
 
-@interface LMLazer : LMObject <LMSelectableObject>
+@interface LMLazer : LMObject <LMSelectableObject, LMLinkableObject>
 
 - (double)period;//max angle
 @property (nonatomic) double angle;
 @property (nonatomic) CGPoint centerPoint;
+- (void)turnOn;
+@property (nonatomic) BOOL on;
 
 @end

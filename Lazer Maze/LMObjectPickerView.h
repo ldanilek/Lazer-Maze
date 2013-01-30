@@ -16,10 +16,12 @@ typedef enum {
 @protocol LMObjectPickerDelegate <NSObject>
 
 - (UIBezierPath *)pathForType:(SelectableObjectType)type;
-- (CGPoint)centerForXIndex:(unsigned int)index;
-- (unsigned int)indexForPoint:(CGPoint)point;
-- (void)object:(SelectableObjectType)type createAtPoint:(CGPoint)centerPoint;
+- (CGPoint)centerForYIndex:(unsigned int)index colorIndex:(unsigned int)colorIndex;
+- (unsigned int)colorIndexForPoint:(CGPoint)point;
+- (unsigned int)yIndexForPoint:(CGPoint)point;
+- (void)object:(SelectableObjectType)type createAtPoint:(CGPoint)centerPoint withColor:(UIColor *)color;
 - (void)pan:(UIPanGestureRecognizer *)pan;
+- (BOOL)canMoveLazers;
 
 @end
 
@@ -27,7 +29,7 @@ typedef enum {
 
 @property (weak) IBOutlet id <LMObjectPickerDelegate> delegate;
 @property (nonatomic) SelectableObjectType selectedType;
-@property (strong, nonatomic) UIColor *color;
+@property (nonatomic, strong) UIColor *selectedColor;
 
 - (void)load;
 

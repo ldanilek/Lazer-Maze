@@ -8,6 +8,15 @@
 
 #import "LMGame.h"
 
+#import "LMObject.h"
+#import "LMWallSegment.h"
+#import "LMLazer.h"
+#import "LMMirror.h"
+#import "LMButton.h"
+#import "LMGoal.h"
+
+#import "LMLevel.h"
+
 @implementation LMGame
 
 - (void)destroyObject:(LMObject *)object {
@@ -64,7 +73,7 @@
 
 - (NSOrderedSet *)allObjects {
     if (!_allObjects) {
-        _allObjects = [NSOrderedSet orderedSetWithArray:[[[self.walls array] arrayByAddingObjectsFromArray:[self.lazers array]] arrayByAddingObjectsFromArray:[self.mirrors array]]];
+        _allObjects = [NSOrderedSet orderedSetWithArray:[[[[[self.walls array] arrayByAddingObjectsFromArray:[self.lazers array]] arrayByAddingObjectsFromArray:[self.mirrors array]] arrayByAddingObjectsFromArray:[self.buttons array]] arrayByAddingObjectsFromArray:[self.goals array]]];
     }
     return _allObjects;
 }
@@ -88,56 +97,37 @@
 
 - (NSOrderedSet *)mirrors {
     if (!_mirrors) {
-        NSMutableArray *mirrors = [NSMutableArray array];
-        void(^addMirror)(unsigned int, unsigned int, LMOrientation, LMColor) = ^(unsigned int x, unsigned int y, LMOrientation orientation, LMColor color) {
-            LMMirror *mirror = [[LMMirror alloc] initWithLocationX:x y:y atOrientation:orientation withColor:color];
-            [mirrors addObject:mirror];
-        };
-        
-        addMirror(1,1, OrientationDiagonalBottomToTop, ColorWhite);
-        addMirror(2,0, OrientationDiagonalTopToBottom, ColorYellow);
-        addMirror(3,4, OrientationDiagonalBottomToTop, ColorBlue);
-        
-        _mirrors=[[NSOrderedSet alloc] initWithArray:[mirrors copy]];
+        _mirrors = [self.level mirrors];
     }
     return _mirrors;
 }
 
 - (NSOrderedSet *)walls {
     if (!_walls) {
-        NSMutableArray *walls = [NSMutableArray array];
-        void(^addWall)(unsigned int, unsigned int, LMOrientation) = ^(unsigned int x, unsigned int y, LMOrientation orientation) {
-            LMWallSegment *wall = [[LMWallSegment alloc] initWithLocationX:x y:y atOrientation:orientation];
-            [walls addObject:wall];
-        };
-        
-        addWall(0,2,OrientationRight);
-        addWall(4,0,OrientationBottom);
-        addWall(0,1, OrientationRight);
-        addWall(1,1, OrientationTop);
-        addWall(0,6, OrientationBottom);
-        
-        _walls=[NSOrderedSet orderedSetWithArray:[walls copy]];
+        _walls = [self.level walls];
     }
     return _walls;
 }
 
 - (NSOrderedSet *)lazers {
     if (!_lazers) {
-        NSMutableArray *lazers = [NSMutableArray array];
-        void(^addLazer)(unsigned int, unsigned int, LMOrientation, LMColor) = ^(unsigned int x, unsigned int y, LMOrientation orientation, LMColor color) {
-            LMLazer *lazer = [[LMLazer alloc] initWithLocationX:x y:y atOrientation:orientation withColor:color];
-            [lazers addObject:lazer];
-        };
-        
-        addLazer(0,0, OrientationRight, ColorYellow);
-        addLazer(5,5, OrientationDown, ColorBlue);
-        addLazer(5,0, OrientationLeft, ColorRed);
-        addLazer(1,4, OrientationUp, ColorYellow);
-        
-        _lazers=[NSOrderedSet orderedSetWithArray:[lazers copy]];
+        _lazers = [self.level lazers];
     }
     return _lazers;
+}
+
+- (NSOrderedSet *)buttons {
+    if (!_buttons) {
+        _buttons = [self.level buttons];
+    }
+    return _buttons;
+}
+
+- (NSOrderedSet *)goals {
+    if (!_goals) {
+        _goals = [self.level goals];
+    }
+    return _goals;
 }
 
 - (void)selectedObjectChanged {
@@ -162,6 +152,13 @@
         [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(objectChanged:) name:LMObjectDidChangeNotification object:nil];
     }
     return self;
+}
+
+- (void)resetGame {//only lazers and mirrors have changed
+    [self.level resetLevel];
+    self.mirrors=nil;
+    self.lazers=nil;
+    self.buttons=nil;
 }
 
 @end

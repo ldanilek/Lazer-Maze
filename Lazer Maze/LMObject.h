@@ -40,6 +40,13 @@ typedef enum {
     ColorClear,
 } LMColor;
 
+@protocol LMLinkableObject <NSObject>
+
+- (void)turnOn;
+- (void)turnOff;
+
+@end
+
 @protocol LMSelectableObject <NSObject>//can be selected and therefore possibly rotated and changed
 @required
 

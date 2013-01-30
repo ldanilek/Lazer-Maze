@@ -11,6 +11,7 @@
 @protocol InterpreterProtocol <NSObject>
 
 - (NSArray *)pathColors;
+- (void)prepareForDrawing;
 
 @end
 

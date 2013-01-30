@@ -10,24 +10,8 @@
 
 @implementation LMView
 
-- (id)initWithFrame:(CGRect)frame
-{
-    self = [super initWithFrame:frame];
-    if (self) {
-        // Initialization code
-    }
-    return self;
-}
-
-- (id)initWithCoder:(NSCoder *)aDecoder {
-    if (self=[super initWithCoder:aDecoder]) {
-        //NSTimer *timer = [NSTimer scheduledTimerWithTimeInterval:.05 target:self selector:@selector(setNeedsDisplay) userInfo:nil repeats:YES];
-        //[timer fire];
-    }
-    return self;
-}
-
 - (void)update {
+    [self.interpreter prepareForDrawing];
     [self setNeedsDisplay];
 }
 

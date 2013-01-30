@@ -57,11 +57,12 @@ static NSString * NSStringFromColor(LMColor color) {
 - (IBAction)angleSliderValueChanged:(UISlider *)sender;
 - (IBAction)panOnGameView:(UIPanGestureRecognizer *)pan;
 - (IBAction)rotationGesture:(UIRotationGestureRecognizer *)rotation;
-- (IBAction)selectedColorChanged:(UISegmentedControl *)segmentedControl;
 
 - (IBAction)tapOnView:(UITapGestureRecognizer *)sender;
 
 @property (nonatomic, readonly) CGFloat unitWidth;
 @property (nonatomic, readonly) CGFloat unitHeight;
+
+- (void)loadLevel:(int)levelNumber;
 
 @end

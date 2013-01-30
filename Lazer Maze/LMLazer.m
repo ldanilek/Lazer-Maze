@@ -10,6 +10,10 @@
 
 @implementation LMLazer
 
+- (void)turnOn {
+    self.on=YES;
+}
+
 - (double)period {
     return 2*M_PI;
 }
@@ -38,6 +42,15 @@
     }
 }
 
+- (void)setOn:(BOOL)on {
+    [self changed];
+    _on=on;
+}
+
+- (void)turnOff {
+    self.on=NO;
+}
+
 - (void)setAngle:(double)angle {
     while (angle>2*M_PI) {
         angle-=2*M_PI;
@@ -47,6 +60,17 @@
     }
     _angle=roundAngle(angle);
     [self changed];
+}
+
+- (id)initWithLocationX:(unsigned int)x y:(unsigned int)y atOrientation:(LMOrientation)orientation withColor:(LMColor)color {
+    if (self=[super initWithLocationX:x y:y atOrientation:orientation withColor:color]) {
+        if (self.color==ColorRed) {
+            self.on=YES;
+        } else {
+            self.on=NO;
+        }
+    }
+    return self;
 }
 
 @end

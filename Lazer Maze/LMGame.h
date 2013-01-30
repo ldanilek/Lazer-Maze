@@ -8,27 +8,33 @@
 
 #import <Foundation/Foundation.h>
 
-//Main Model Object
-#import "LMObject.h"
-#import "LMWallSegment.h"
-#import "LMLazer.h"
-#import "LMMirror.h"
+@class LMObject;
+@protocol LMSelectableObject;
+
+@class LMLevel;
 
 #define LMSelectedObjectDidUpdateNotification @"Hey! The Selected Object has changed! Update stuff!"
 //posted with LMGame as object
 
+//Main Model Object
 @interface LMGame : NSObject
+
+@property (strong, nonatomic) LMLevel *level;
 
 @property (strong, nonatomic) NSOrderedSet *allObjects;
 
 @property (strong, nonatomic) NSOrderedSet *walls;
 @property (strong, nonatomic) NSOrderedSet *lazers;
 @property (strong, nonatomic) NSOrderedSet *mirrors;
+@property (nonatomic, strong) NSOrderedSet *buttons;
+@property (nonatomic, strong) NSOrderedSet *goals;
 
 @property (strong, nonatomic) LMObject <LMSelectableObject> *selectedObject;
 - (void)changeAngleTo:(double)angle;
 
 - (void)destroyObject:(LMObject *)object;
 - (void)createObject:(LMObject *)object;
+
+- (void)resetGame;
 
 @end
