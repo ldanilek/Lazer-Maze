@@ -53,10 +53,11 @@ static NSString * NSStringFromColor(LMColor color) {
 
 @interface LMViewController : UIViewController
 
-- (IBAction)dPadButtonPressed:(UIButton *)button;
-- (IBAction)angleSliderValueChanged:(UISlider *)sender;
 - (IBAction)panOnGameView:(UIPanGestureRecognizer *)pan;
 - (IBAction)rotationGesture:(UIRotationGestureRecognizer *)rotation;
+
+- (IBAction)goToMenu:(id)sender;
+- (IBAction)reset:(id)sender;
 
 - (IBAction)tapOnView:(UITapGestureRecognizer *)sender;
 

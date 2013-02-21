@@ -8,26 +8,59 @@
 
 #import "LMView.h"
 
+@interface LMView ()
+
+@end
+
 @implementation LMView
 
 - (void)update {
-    [self.interpreter prepareForDrawing];
-    [self setNeedsDisplay];
+    if (![self.interpreter gameIsOver]) {
+        [self.interpreter prepareForDrawing];
+        if (!self.changing) {
+            static BOOL hasDrawn = NO;
+            if (!hasDrawn) {
+                hasDrawn = YES;
+                [self setNeedsDisplay];
+            }
+        } else {
+            [self setNeedsDisplay];
+        }
+    }
 }
 
 // Only override drawRect: if you perform custom drawing.
 // An empty implementation adversely affects performance during animation.
 - (void)drawRect:(CGRect)rect
 {
-    NSArray *pathColors = [self.interpreter pathColors];
-    NSArray *paths = pathColors[0];
-    NSArray *colors = pathColors[1];
-    for (int n=0; n<paths.count; n++) {
-        UIColor *color = colors[n];
-        UIBezierPath *path = paths[n];
-        [color set];
-        [path fill];
-        [path stroke];
+    if (!self.changing) { //unchanging
+        
+        NSArray *pathColors = [self.interpreter unchangingPathColors];
+        NSArray *paths = pathColors[0];
+        NSArray *colors = pathColors[1];
+        for (int n=0; n<paths.count; n++) {
+            UIColor *color = colors[n];
+            UIBezierPath *path = paths[n];
+            [color set];
+            [path fill];
+            [path stroke];
+        }
+        
+    //changing
+    } else {
+        
+        NSArray *pathColors = [self.interpreter changingPathColors];
+        
+        NSArray *paths = pathColors[0];
+        NSArray *colors = pathColors[1];
+        for (int n=0; n<paths.count; n++) {
+            UIColor *color = colors[n];
+            UIBezierPath *path = paths[n];
+            [color set];
+            [path fill];
+            UIBezierPath *strokePath = [self.interpreter strokedPathForIndex:n];
+            [strokePath stroke];
+        }
     }
 }
 

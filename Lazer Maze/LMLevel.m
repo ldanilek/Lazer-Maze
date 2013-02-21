@@ -23,10 +23,6 @@
 
 @synthesize walls=_walls, lazers=_lazers, buttons=_buttons, mirrors=_mirrors, goals=_goals;
 
-+ (void)errorUnknownLevel:(int)invalidLevelIndex {
-    [NSException raise:@"LMLevel Unknown Level Exception" format:@"%d is not a valid level index", invalidLevelIndex];
-}
-
 - (NSOrderedSet *)walls {
     if (!_walls) {
         
@@ -36,8 +32,45 @@
             [walls addObject:wall];
         };
         
-        switch (self.levelIndex) {
+        //adds walls all around
+        void(^surroundBorder)(void) = ^(void) {
+            
+            //top and bottom
+            for (int column = 0; column<10; column++) {
+                addWall(column, 0, OrientationTop);
+                addWall(column, 11, OrientationBottom);
+            }
+            for (int row = 0; row<12; row++) {
+                addWall(0, row, OrientationLeft);
+                addWall(9, row, OrientationRight);
+            }
+        };
+        
+        switch (self.levelIndex) { //starts at 1
+                
             case 1:
+                addWall(6,0,OrientationLeft);
+                addWall(6,4, OrientationLeft);
+                break;
+                
+            case 2:
+                addWall(0, 0, OrientationLeft);
+                addWall(0, 0, OrientationTop);
+                addWall(1, 0, OrientationTop);
+                addWall(1, 0, OrientationBottom);
+                addWall(0, 1, OrientationLeft);
+                addWall(0, 1, OrientationRight);
+                addWall(0, 2, OrientationLeft);
+                addWall(0, 2, OrientationRight);
+                addWall(2, 0, OrientationTop);
+                addWall(2, 0, OrientationBottom);
+                addWall(0, 2, OrientationBottom);
+                addWall(2, 0, OrientationRight);
+                
+                break;
+                
+                
+            case 3:
                 addWall(0,2,OrientationRight);
                 addWall(4,0,OrientationBottom);
                 addWall(0,1, OrientationRight);
@@ -47,7 +80,7 @@
                 addWall(4,1, OrientationBottom);
                 break;
                 
-            case 2:
+            case 4:
                 addWall(0,0,OrientationTop);
                 addWall(0,0,OrientationLeft);
                 addWall(1,0, OrientationTop);
@@ -57,7 +90,7 @@
                 addWall(5, 6, OrientationLeft);
                 break;
                 
-            case 3:
+            case 5:
                 //walls restricting blue and yellow lazers
                 addWall(1, 4, OrientationTop);
                 addWall(1, 4, OrientationBottom);
@@ -91,6 +124,39 @@
                 addWall(0, 0, OrientationTop);
                 break;
                 
+            
+                
+            case 6:
+                //walls to enclose outside top left
+                surroundBorder();
+                
+                addWall(0, 0, OrientationBottom);
+                addWall(1, 3, OrientationBottom);
+                addWall(2, 0, OrientationBottom);
+                addWall(2, 3, OrientationLeft);
+                addWall(2, 2, OrientationLeft);
+                addWall(1, 3, OrientationLeft);
+                addWall(1, 2, OrientationLeft);
+                addWall(1, 4, OrientationRight);
+                addWall(0, 4, OrientationBottom);
+                addWall(3, 0, OrientationRight);
+                addWall(2, 1, OrientationRight);
+                addWall(3, 1, OrientationBottom);
+                addWall(3, 1, OrientationRight);
+                
+                //blue hits yellow
+                addWall(0, 11, OrientationTop);
+                addWall(2, 11, OrientationTop);
+                addWall(1, 11, OrientationTop);
+                
+                addWall(9, 11, OrientationTop);
+                addWall(8, 11, OrientationTop);
+                
+                addWall(1, 5, OrientationRight);
+                addWall(1, 5, OrientationBottom);
+                
+                break;
+                
             default:
                 [self.class errorUnknownLevel:self.levelIndex];
                 break;
@@ -111,25 +177,45 @@
         };
         
         switch (self.levelIndex) {
+                
             case 1:
+                addLazer(3, 0, OrientationLeft, ColorRed);
+                addLazer(3, 4, OrientationDown, ColorRed);
+                break;
+                
+            case 2:
+                addLazer(2, 0, OrientationLeft, ColorRed);
+                addLazer(5, 5, OrientationUp, ColorYellow);
+                break;
+                
+            case 3:
                 addLazer(1,0, OrientationLeft, ColorYellow);
                 addLazer(5,5, OrientationRight, ColorBlue);
                 addLazer(4,3, OrientationDown, ColorRed);
                 addLazer(1,4, OrientationRight, ColorYellow);
                 break;
                 
-            case 2:
+            case 4:
                 addLazer(4, 8, OrientationUp, ColorRed);
                 addLazer(3, 7, OrientationRight, ColorYellow);
                 addLazer(9, 2, OrientationLeft, ColorYellow);
                 addLazer(9, 6, OrientationLeft, ColorBlue);
                 break;
                 
-            case 3:
+            case 5:
                 addLazer(0, 4, OrientationRight, ColorBlue);
                 addLazer(9, 4, OrientationDown, ColorYellow);
                 addLazer(0, 9, OrientationUp, ColorRed);
                 addLazer(6, 1, OrientationRight, ColorYellow);
+                break;
+                
+            case 6:
+                addLazer(0, 0, OrientationRight, ColorRed);
+                addLazer(0, 1, OrientationDown, ColorYellow);
+                addLazer(0, 5, OrientationDown, ColorBlue);
+                addLazer(5, 4, OrientationUp, ColorYellow);
+                addLazer(3, 10, OrientationLeft, ColorBlue);
+                addLazer(5, 11, OrientationUp, ColorYellow);
                 break;
                 
             default:
@@ -152,20 +238,36 @@
         };
         
         switch (self.levelIndex) {
+                
             case 1:
+                
+                break;
+                
+            case 2:
+                addButton(0, 2, OrientationBottom, ColorYellow, [NSSet setWithObject:self.lazers[1]]);
+                break;
+                
+            case 3:
                 addButton(0, 2, OrientationRight, ColorYellow, [NSSet setWithObject:self.lazers[0]]);
                 addButton(4, 1, OrientationTop, ColorBlue, [NSSet setWithObject:self.lazers[1]]);
                 addButton(2, 3, OrientationLeft, ColorYellow, [NSSet setWithObject:self.lazers[3]]);
                 break;
                 
-            case 2:
+            case 4:
                 addButton(5, 6, OrientationLeft, ColorYellow, [NSSet setWithObjects:self.lazers[1], self.lazers[2], nil]);
                 addButton(3, 0, OrientationTop, ColorBlue, [NSSet setWithObject:self.lazers[3]]);
                 break;
                 
-            case 3:
+            case 5:
                 addButton(3, 8, OrientationRight, ColorYellow, [NSSet setWithObjects:self.lazers[1], self.lazers[3], nil]);
                 addButton(0, 0, OrientationTop, ColorBlue, [NSSet setWithObject:self.lazers[0]]);
+                break;
+                
+            case 6:
+                addButton(1, 3, OrientationBottom, ColorBlue, [NSSet setWithObject:self.lazers[2]]);
+                addButton(1, 4, OrientationTop, ColorYellow, [NSSet setWithObjects:self.lazers[1], self.lazers[3], nil]);
+                addButton(3, 1, OrientationBottom, ColorBlue, [NSSet setWithObject:self.lazers[4]]);
+                addButton(0, 11, OrientationLeft, ColorYellow, [NSSet setWithObject:self.lazers[5]]);
                 break;
                 
             default:
@@ -186,18 +288,33 @@
         };
         
         switch (self.levelIndex) {
+                
             case 1:
-                addGoal(9, 0, ColorBlue);
+                addGoal(6, 0, ColorBlue);
+                addGoal(6, 4, ColorYellow);
                 break;
                 
             case 2:
+                addGoal(9, 0, ColorRed);
+                break;
+                
+            case 3:
+                addGoal(9, 0, ColorBlue);
+                break;
+                
+            case 4:
                 addGoal(9, 9, ColorYellow);
                 addGoal(5, 6, ColorRed);
                 break;
                 
-            case 3:
+            case 5:
                 addGoal(4, 5, ColorBlue);
                 addGoal(5, 3, ColorYellow);
+                break;
+                
+            case 6:
+                addGoal(9, 11, ColorBlue);
+                addGoal(9, 0, ColorRed);
                 break;
                 
             default:
@@ -219,21 +336,37 @@
         };
         
         switch (self.levelIndex) {
+                
             case 1:
+                
+                break;
+                
+            case 2:
+                addMirror(8, 0, OrientationDiagonalBottomToTop, ColorRed);
+                break;
+                
+            case 3:
                 addMirror(1,1, OrientationDiagonalTopToBottom, ColorYellow);
                 addMirror(2,0, OrientationDiagonalTopToBottom, ColorYellow);
                 addMirror(3,4, OrientationDiagonalBottomToTop, ColorBlue);
                 addMirror(7,5, OrientationDiagonalTopToBottom, ColorBlue);
                 break;
                 
-            case 2:
+            case 4:
                 break;
                 
-            case 3:
+            case 5:
                 addMirror(0, 7, OrientationDiagonalBottomToTop, ColorWhite);
                 addMirror(2, 4, OrientationDiagonalTopToBottom, ColorRed);
                 addMirror(5, 4, OrientationDiagonalBottomToTop, ColorYellow);
                 break;
+                
+            case 6:
+                addMirror(3, 0, OrientationDiagonalTopToBottom, ColorRed);
+                addMirror(5, 3, OrientationDiagonalTopToBottom, ColorBlue);
+                //addMirror(3, 11, OrientationDiagonalTopToBottom, ColorBlue);
+                break;
+            
                 
             default:
                 [self.class errorUnknownLevel:self.levelIndex];
@@ -242,6 +375,14 @@
         _mirrors = [[NSOrderedSet alloc] initWithArray:[mirrors copy]];
     }
     return _mirrors;
+}
+
+
+
+
+
++ (void)errorUnknownLevel:(int)invalidLevelIndex {
+    [NSException raise:@"LMLevel Unknown Level Exception" format:@"%d is not a valid level index", invalidLevelIndex];
 }
 
 - (void)resetLevel {

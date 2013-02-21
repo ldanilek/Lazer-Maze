@@ -23,6 +23,7 @@
 @property (nonatomic) int levelIndex;
 
 @property (strong, nonatomic) NSOrderedSet *allObjects;
+@property (nonatomic, readonly) NSOrderedSet *selectableObjects;
 
 @property (strong, nonatomic) NSOrderedSet *walls;
 @property (strong, nonatomic) NSOrderedSet *lazers;

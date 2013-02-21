@@ -34,4 +34,8 @@
     }
 }
 
+- (void)touchWithBeamOfColor:(LMColor)color {
+    
+}
+
 @end

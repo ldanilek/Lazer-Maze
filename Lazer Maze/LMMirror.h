@@ -10,7 +10,6 @@
 
 @interface LMMirror : LMObject <LMSelectableObject>
 
-- (double)period;
 @property (nonatomic) double angle;
 @property (nonatomic) CGPoint centerPoint;
 

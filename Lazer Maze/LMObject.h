@@ -52,7 +52,7 @@ typedef enum {
 
 
 @optional
-- (double)period;//max angle
+
 - (double)angle;
 - (void)setAngle:(double)angle;
 @property (nonatomic) CGPoint centerPoint;//only if moving
@@ -76,13 +76,12 @@ typedef enum {
 
 @end
 
-
+#define ANGLE_ROUNDING_PROXIMITY .08
 
 static double roundAngle(double angleInRadians) {
     BOOL(^reallyClose)(double) = ^(double number) {
-        double difference = number-angleInRadians;
-        if (difference<0) difference*=-1;
-        return (BOOL)(difference<.15);
+        double difference = ABS(number-angleInRadians);
+        return (BOOL)(difference<ANGLE_ROUNDING_PROXIMITY);
     };
     if (reallyClose(0)) {
         return 0;

@@ -14,10 +14,6 @@
     self.on=YES;
 }
 
-- (double)period {
-    return 2*M_PI;
-}
-
 - (void)setColor:(LMColor)color {
     if (color==ColorRed||color==ColorBlue||color==ColorYellow) {
         super.color=color;

@@ -10,10 +10,10 @@
 
 @interface LMLazer : LMObject <LMSelectableObject, LMLinkableObject>
 
-- (double)period;//max angle
+//like a cookie!
+@property (nonatomic, strong) id beam;
+
 @property (nonatomic) double angle;
-@property (nonatomic) CGPoint centerPoint;
-- (void)turnOn;
-@property (nonatomic) BOOL on;
+@property (nonatomic, getter = isOn) BOOL on;
 
 @end

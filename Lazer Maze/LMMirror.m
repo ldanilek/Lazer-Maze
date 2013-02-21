@@ -10,10 +10,6 @@
 
 @implementation LMMirror
 
-- (double)period {
-    return M_PI;
-}
-
 - (void)setOrientation:(LMOrientation)orientation {
     if (orientation==OrientationDiagonalBottomToTop||orientation==OrientationDiagonalTopToBottom) {
         super.orientation=orientation;

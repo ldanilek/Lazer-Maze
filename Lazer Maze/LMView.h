@@ -10,14 +10,18 @@
 
 @protocol InterpreterProtocol <NSObject>
 
-- (NSArray *)pathColors;
+- (NSArray *)changingPathColors;
+- (NSArray *)unchangingPathColors;
 - (void)prepareForDrawing;
+- (UIBezierPath *)strokedPathForIndex:(int)n; //only if changing (this is the crosshairs and the beams)
+- (BOOL)gameIsOver;
 
 @end
 
 @interface LMView : UIView
 
 @property (weak, nonatomic) IBOutlet id <InterpreterProtocol> interpreter;
+@property (nonatomic) BOOL changing;
 
 - (void)update;
 

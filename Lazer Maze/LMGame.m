@@ -71,11 +71,7 @@
 }
 
 - (void)setSelectedObject:(LMObject <LMSelectableObject> *)selectedObject {
-    if (!selectedObject) {
-        _selectedObject=nil;
-        [self selectedObjectChanged];
-    }
-    if ([selectedObject isKindOfClass:[LMObject class]]&&[selectedObject conformsToProtocol:@protocol(LMSelectableObject)]) {
+    if (!selectedObject || ([selectedObject isKindOfClass:[LMObject class]]&&[selectedObject conformsToProtocol:@protocol(LMSelectableObject)])) {
         _selectedObject=selectedObject;
         [self selectedObjectChanged];
     }
@@ -88,21 +84,32 @@
     return _allObjects;
 }
 
+- (NSOrderedSet *)selectableObjects {
+    NSPredicate *predicate = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
+        return [evaluatedObject conformsToProtocol:@protocol(LMSelectableObject)];
+    }];
+    return [NSOrderedSet orderedSetWithArray:[[self.allObjects array] filteredArrayUsingPredicate:predicate]];
+}
+
+- (void)objectsChanged {
+    self.allObjects=nil;
+}
+
 @synthesize mirrors=_mirrors, lazers=_lazers, walls=_walls, allObjects=_allObjects;
 
 - (void)setMirrors:(NSOrderedSet *)mirrors {
-    self.allObjects=nil;
+    [self objectsChanged];
     _mirrors=mirrors;
 }
 
 - (void)setLazers:(NSOrderedSet *)lazers {
-    self.allObjects=nil;
+    [self objectsChanged];
     _lazers=lazers;
 }
 
 - (void)setWalls:(NSOrderedSet *)walls {
     _walls=walls;
-    self.allObjects=nil;
+    [self objectsChanged];
 }
 
 - (NSOrderedSet *)mirrors {

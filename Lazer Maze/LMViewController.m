@@ -24,21 +24,20 @@
 
 typedef struct {
     CGPoint start;
-    CGPoint end;
-}LMGBeamSegment;
+    CGFloat angle;
+} LMGBeamRay;
 
-static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
-    LMGBeamSegment segment;
-    segment.start=start;
-    segment.end=end;
-    return segment;
+static LMGBeamRay beamRayMake(CGPoint start, CGFloat angle) {
+    LMGBeamRay ray;
+    ray.start=start;
+    ray.angle=angle;
+    return ray;
 }
 
 @interface LMPoint : NSObject
 
 @property (nonatomic) CGPoint point;
 + (LMPoint *)point:(CGPoint)point;
-
 
 @end
 
@@ -56,55 +55,69 @@ static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
 
 @property (strong, nonatomic) LMGame *game;
 @property (weak, nonatomic) IBOutlet LMView *gameView;
+@property (weak, nonatomic) IBOutlet LMView *backgroundGameView; //behind game view, draws constant, unchanging part of game
 @property (weak, nonatomic) IBOutlet UIView *infoView;
 @property (weak, nonatomic) IBOutlet LMObjectPickerView *objectPickerView;
 @property (weak, nonatomic) IBOutlet UILabel *typeLabel;
-@property (weak, nonatomic) IBOutlet UISlider *angleSlider;
-
-@property (weak, nonatomic) IBOutlet UIButton *upButton;
-@property (weak, nonatomic) IBOutlet UIButton *downButton;
-@property (weak, nonatomic) IBOutlet UIButton *leftButton;
-@property (weak, nonatomic) IBOutlet UIButton *rightButton;
 
 @property (nonatomic) BOOL showingInfo;
-@property (nonatomic) BOOL movingObject;
+@property (nonatomic) BOOL moving;
+@property (nonatomic) BOOL rotating;
 
 @property (nonatomic) CGPoint firstTouch;
 
 @property (nonatomic, strong) NSMutableSet *buttonsPressed;
 @property (nonatomic, strong) NSMutableSet *goalsActivated;
 
+@property (nonatomic, weak) UIAlertView *alert;//store so it isn't presented more than once
+
+@property (nonatomic) double crosshairsRadius;
+
 @end
 
 @implementation LMViewController
 
+//takes an event and appends @" level %d", levelIndex
+- (void)checkpoint:(NSString *)event {
+#if BETA
+    NSString *checkpoint = [NSString stringWithFormat:@"%@ level %d", event, self.game.level.levelIndex];
+    [TestFlight passCheckpoint:checkpoint];
+#endif
+}
+
 - (IBAction)goToMenu:(id)sender {
+    if (sender) {
+        [self checkpoint:@"Quit"];
+    }
+    
     [self.presentingViewController dismissViewControllerAnimated:YES completion:^{
         
     }];
 }
 
 - (IBAction)reset:(id)sender {
+    [self checkpoint:@"Reset"];
     [self reset];
 }
 
 - (void)loadLevel:(int)levelNumber {
     self.game.level = [[LMLevel alloc] initWithLevel:levelNumber];
+    [self checkpoint:@"Started"];
 }
 
 - (void)gameOver {
     //the user has won the game!
+    if (!self.alert) { //don't put up more than one alert
+        UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"You Won!" message:@"Congratulations, you won!" delegate:self cancelButtonTitle:nil otherButtonTitles:@"Play Again", @"Select Level", nil];
+        [alert show];
+        self.alert=alert;
+    }
     
-    UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"You Won!" message:@"Congratulations, you won!" delegate:self cancelButtonTitle:nil otherButtonTitles:@"Play Again", @"Select Level", nil];
-    [alert show];
 }
 
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
     //user has won
-#if BETA
-    NSString *checkpoint = [NSString stringWithFormat:@"Solved level %d", self.game.level.levelIndex];
-    [TestFlight passCheckpoint:checkpoint];
-#endif
+    [self checkpoint:@"Solved"];//put this here to ask question. Don't want to ask question when alertView is open.
     
     NSString *buttonPressed = [alertView buttonTitleAtIndex:buttonIndex];
     if ([buttonPressed isEqualToString:@"Play Again"]) {
@@ -125,7 +138,7 @@ static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
 }
 
 - (int)height {
-    return 10;
+    return 12;
 }
 #define BUTTON_LENGTH 15
 #define IPAD_BUTTON_LENGTH 30
@@ -166,53 +179,10 @@ static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
         type = [type stringByReplacingOccurrencesOfString:@"LM" withString:[color stringByAppendingString:@" "]];
         self.typeLabel.text = type;
         
-        LMLocation location = selectedObject.location;
-        //do something to d-pad to signify if at edge
-        self.leftButton.hidden=(location.horizontalIndex==0);
-        self.rightButton.hidden=(location.horizontalIndex==[self width]-1);
-        self.upButton.hidden=(location.verticalIndex==0);
-        self.downButton.hidden=(location.verticalIndex==[self height]-1);
-        
-        if ([selectedObject isKindOfClass:[LMLazer class]]) {
-            self.leftButton.hidden=YES;
-            self.rightButton.hidden=YES;
-            self.upButton.hidden=YES;
-            self.downButton.hidden=YES;
-            //move angle slider up
-        }
-        
-        if ([selectedObject respondsToSelector:@selector(angle)]) {
-            if ([selectedObject respondsToSelector:@selector(period)]) {
-                double period = [selectedObject period];
-                double maxAngleInDegrees = period*180/M_PI;
-                self.angleSlider.maximumValue=maxAngleInDegrees;
-            }
-            
-            self.angleSlider.hidden=NO;
-            double angle = [selectedObject angle];
-            
-            angle*=180/M_PI;
-            
-            self.angleSlider.value=angle;
-            self.angleSlider.userInteractionEnabled=[selectedObject respondsToSelector:@selector(setAngle:)];
-        } else {
-            self.angleSlider.hidden=YES;
-        }
-        
         [self showInfoViewAnimated:YES];
     } else {
         [self hideInfoViewAnimated:YES];
     }
-}
-
-- (IBAction)angleSliderValueChanged:(UISlider *)sender {
-    if ([sender isEqual:self.angleSlider]) {
-        double value = [sender value];
-        value*=M_PI/180;
-        
-        [self.game changeAngleTo:value];
-    }
-    [self.gameView update];
 }
 
 - (IBAction)rotationGesture:(UIRotationGestureRecognizer *)rotation {
@@ -229,11 +199,16 @@ static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
 
 - (LMObject <LMSelectableObject> *)selectableObjectAtLocation:(LMLocation)location {
     LMObject <LMSelectableObject> *objectTapped;
-    for (LMObject <LMSelectableObject> *object in [[[self.game allObjects] set] objectsPassingTest:^BOOL(id obj, BOOL *stop) {
-        return [obj conformsToProtocol:@protocol(LMSelectableObject)];
-    }]) {
+    for (LMObject <LMSelectableObject> *object in [self.game selectableObjects]) {
         if (object.location.horizontalIndex==location.horizontalIndex&&object.location.verticalIndex==location.verticalIndex) {
-            objectTapped=object;
+            if (objectTapped) { //there is another object at this location
+                if ([object respondsToSelector:@selector(setCenterPoint:)]) {//object can be dragged
+                    //this new object is better than the old one, because it can be dragged away to free the old one for selectability.
+                    objectTapped = object;
+                }
+            } else {//if no other object at this location (found so far), set objectTapped
+                objectTapped=object;
+            }
         }
     }
     return objectTapped;
@@ -244,6 +219,7 @@ static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
     CGPoint point = [tap locationInView:view];
     LMLocation location = [self locationOfPoint:point];
     self.game.selectedObject=[self selectableObjectAtLocation:location];
+    [self.gameView setNeedsDisplay];
 }
 
 - (CGPoint)centerPointForObjectAtLocation:(LMLocation)location {
@@ -261,29 +237,70 @@ static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
 }
 
 - (void)pan:(UIPanGestureRecognizer *)pan {
-    self.movingObject=YES;
+    self.moving=YES;
     [self panOnGameView:pan];
 }
 
+static CGFloat CGPointDistance(CGPoint point1, CGPoint point2) {
+    CGFloat(^squared)(CGFloat) = ^(CGFloat sqrt) {
+        return sqrt*sqrt;
+    };
+    return sqrtf(squared(point1.x-point2.x)+squared(point1.y-point2.y));
+}
+
+static double angleFromPointToPoint(CGPoint point1, CGPoint point2) {
+    double xChange = point2.x-point1.x;
+    double yChange = point2.y-point1.y;
+    double angle = atan(ABS(yChange/xChange));
+    if (xChange<0) {
+        if (yChange<0) {
+            //third quadrant
+            angle+=M_PI;
+        } else {
+            //second quadrant
+            angle=M_PI-angle;
+        }
+    } else if (yChange<0) {
+        //fourth quadrant
+        angle=2*M_PI-angle;
+    }
+    return angle;
+}
+
 - (IBAction)panOnGameView:(UIPanGestureRecognizer *)pan {
+    
+    if ([self gameIsOver]) {
+        return;
+    }
+    
+    //started
     if (pan.state==UIGestureRecognizerStateBegan) {
+        //find object at start of pan
         LMLocation startLocation = [self locationOfPoint:self.firstTouch];
         LMObject <LMSelectableObject> *objectAtPoint = [self selectableObjectAtLocation:startLocation];
-        self.game.selectedObject=objectAtPoint;
-        if ([objectAtPoint respondsToSelector:@selector(setCenterPoint:)]) {
-            if ([objectAtPoint isMemberOfClass:[LMLazer class]]) {//don't move it!
-                self.movingObject=NO;
-                return;
-            }
-            self.movingObject=YES;
-            objectAtPoint.centerPoint=[pan locationInView:self.gameView];
+        
+        if ([objectAtPoint respondsToSelector:@selector(setCenterPoint:)]) {//object can be moved
+            self.moving=YES; //moving
+            self.rotating=NO;
+            self.game.selectedObject=objectAtPoint; //this object
+            objectAtPoint.centerPoint=[pan locationInView:self.gameView]; //move to the center of the pan
+            
+        } else if ([objectAtPoint respondsToSelector:@selector(setAngle:)]) {//object can be rotated
+            self.moving=NO;
+            self.rotating=YES;//rotating
+            self.game.selectedObject=objectAtPoint; //this object
+            
+        } else if ([self.game.selectedObject respondsToSelector:@selector(setAngle:)]) { //drag to rotate the selected object
+            self.moving=NO;
+            self.rotating=YES; //rotate
+            
         }
+        
+        
+    //continuing drag
     } else if (pan.state==UIGestureRecognizerStateChanged) {
-        if ([self.game.selectedObject isMemberOfClass:[LMLazer class]]) {//don't move it!
-            self.movingObject=NO;
-            return;
-        }
-        if ([self.game.selectedObject respondsToSelector:@selector(setCenterPoint:)]) {
+        
+        if (self.moving) {
             CGPoint translation = [pan translationInView:pan.view];
             CGPoint currentPoint = self.game.selectedObject.centerPoint;
             CGPoint newPoint = CGPointMake(currentPoint.x+translation.x, currentPoint.y+translation.y);
@@ -291,34 +308,44 @@ static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
                 [self.game destroyObject:self.game.selectedObject];
             }
             self.game.selectedObject.centerPoint=newPoint;
-        }
-    } else if (pan.state==UIGestureRecognizerStateEnded) {
-        self.movingObject=NO;
-        if ([self.game.selectedObject isMemberOfClass:[LMLazer class]]) {//don't move it!
-            return;
-        }
-        if ([self.game.selectedObject respondsToSelector:@selector(centerPoint)]) {
-            self.game.selectedObject.location = [self locationOfPoint:self.game.selectedObject.centerPoint];
+            
+        } else if (self.rotating) {//rotate
+            CGPoint start = self.firstTouch;
+            CGPoint end = [pan locationInView:self.gameView];
+            
+            CGPoint centerOfSelectedObject = [self centerOfObject:self.game.selectedObject];
+            
+            double startAngle = angleFromPointToPoint(centerOfSelectedObject, start);
+            double endAngle = angleFromPointToPoint(centerOfSelectedObject, end);
+            
+            if (isnan(startAngle)||isnan(endAngle)) {//without this code, lazers could actually disappear
+                return;
+            }
+            
+            double angleDifference = endAngle-startAngle;
+            
+            double angleBeforeRotate = self.game.selectedObject.angle;
+            self.game.selectedObject.angle+=angleDifference;
+            if (angleBeforeRotate!=self.game.selectedObject.angle) {//changed angle
+                self.firstTouch=end;
+            }
+            self.crosshairsRadius=CGPointDistance(centerOfSelectedObject, end); //crosshairs should be at point touched
         }
         
+    //done. this may not get called before the end of the game
+    } else if (pan.state==UIGestureRecognizerStateEnded) {
+        if (self.moving) {
+            self.game.selectedObject.location = [self locationOfPoint:self.game.selectedObject.centerPoint];
+        } else if (self.rotating) {
+            self.crosshairsRadius=0;//reset to default
+        }
+        //no more moving or rotating
+        self.moving=NO;
+        self.rotating=NO;
     }
+    //reset translation
     [pan setTranslation:CGPointZero inView:pan.view];
-    [self.gameView update];
-}
-
-- (IBAction)dPadButtonPressed:(UIButton *)button {
-    LMLocation location = self.game.selectedObject.location;
-    if ([button isEqual:self.upButton]) {
-        location.verticalIndex--;
-    } else if ([button isEqual:self.downButton]) {
-        location.verticalIndex++;
-    } else if ([button isEqual:self.rightButton]) {
-        location.horizontalIndex++;
-    } else if ([button isEqual:self.leftButton]) {
-        location.horizontalIndex--;
-    }
-    
-    self.game.selectedObject.location=location;
+    //update the view
     [self.gameView update];
 }
 
@@ -401,7 +428,18 @@ static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
     CGFloat totalWidth = self.view.bounds.size.width;
     double ratioHeightToWidth = ((double)[self height])/[self width];//height/width
     CGFloat gameViewHeight = totalWidth*ratioHeightToWidth;
-    self.gameView.frame=CGRectMake(0, 0, totalWidth, gameViewHeight);
+    CGRect gameViewFrame = CGRectMake(0, 0, totalWidth, gameViewHeight);
+    self.gameView.frame=gameViewFrame;
+    self.gameView.interpreter=self;
+    self.gameView.changing=YES;
+    LMView *backgroundGameView = [[LMView alloc] initWithFrame:gameViewFrame];
+    backgroundGameView.changing=NO;
+    [self.view insertSubview:backgroundGameView belowSubview:self.gameView];
+    self.backgroundGameView=backgroundGameView;
+    self.backgroundGameView.interpreter=self;
+    self.backgroundGameView.backgroundColor=[UIColor clearColor];
+    self.gameView.backgroundColor=[UIColor clearColor];
+    
     CGFloat totalHeight = self.view.bounds.size.height;
     self.infoView.frame = CGRectMake(0, gameViewHeight, totalWidth, totalHeight-gameViewHeight);
     double x = 100;
@@ -411,22 +449,10 @@ static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
     self.infoView.backgroundColor=[UIColor blackColor];
     self.showingInfo=YES;//will hide
     self.typeLabel.text=[NSString string];
-
-    self.angleSlider.maximumValue=360;
-    
-    self.downButton.transform=CGAffineTransformMakeRotation(M_PI);
-    self.leftButton.transform=CGAffineTransformMakeRotation(3*M_PI/2);
-    self.rightButton.transform=CGAffineTransformMakeRotation(M_PI/2);
-    CGFloat centerY = (self.upButton.frame.origin.y+(self.downButton.frame.origin.y+self.downButton.frame.size.height))/2;//line up vertically
-    self.rightButton.center=CGPointMake(self.rightButton.center.x, centerY);
-    ;
-    CGFloat xCenterUp = self.upButton.center.x;
-    CGFloat distanceFromRightButtonToCenter = self.rightButton.center.x-xCenterUp;
-    self.leftButton.center=CGPointMake(xCenterUp-distanceFromRightButtonToCenter, centerY);
-    self.downButton.center=CGPointMake(xCenterUp, self.downButton.center.y);
     
     self.objectPickerView.delegate=self;
     [self.gameView update];
+    [self.backgroundGameView update];
     [self.objectPickerView load];
     
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(displayInfoForSelectedObject) name:LMSelectedObjectDidUpdateNotification object:self.game];
@@ -497,6 +523,10 @@ static LMGBeamSegment beamSegmentMake(CGPoint start, CGPoint end) {
 }
 
 static CGPoint intersectionOfVerticalSegmentAndOther(CGPoint a, CGPoint b, CGPoint c, CGPoint d) {
+    //check if other is vertical
+    if (ABS(c.x-d.x)<.1) {
+        return CGPointZero;
+    }
     CGFloat x = a.x;
     CGFloat minX = MIN(c.x, d.x);
     CGFloat maxX = MAX(c.x, d.x);
@@ -518,11 +548,12 @@ static CGPoint intersectionOfVerticalSegmentAndOther(CGPoint a, CGPoint b, CGPoi
 }
 
 static CGPoint intersectionOfSegments(CGPoint a, CGPoint b, CGPoint c, CGPoint d) {//a-b intersect c-d
-    if (a.x==b.x) {//segment1 is vertical
-        if (c.x==d.x) return CGPointZero;//both vertical, parallel
+    //check for vertical-ness
+    if (ABS(a.x-b.x)<.1) {//segment1 is vertical
+        if (ABS(c.x-d.x)<.1) return CGPointZero;//both vertical, parallel
         return intersectionOfVerticalSegmentAndOther(a, b, c, d);
     }
-    if (c.x==d.x) {
+    if (ABS(c.x-d.x)<.1) {
         return intersectionOfVerticalSegmentAndOther(c, d, a, b);
     }
     double slope1 = (a.y-b.y)/(a.x-b.x);
@@ -562,6 +593,7 @@ static BOOL pointBetweenPoints(CGPoint pointMaybeBetween, CGPoint corner1, CGPoi
     return xInBetween&&yInBetween;
 }
 
+//if two intersections, return the one closest to point1
 static CGPoint intersectionOfSegmentAndCircle(CGPoint point1, CGPoint point2, CGPoint center, CGFloat radius) {
     //http://mathworld.wolfram.com/Circle-LineIntersection.html
     //finds intersection of line and circle centered at (0,0)
@@ -579,7 +611,6 @@ static CGPoint intersectionOfSegmentAndCircle(CGPoint point1, CGPoint point2, CG
     double y2 = point2.y;
     
     double(^squared)(double) = ^(double x) {return x*x;};
-    double(^absoluteValue)(double) = ^(double x) {if (x>=0) return x; return -1*x;};
     double(^sign)(double) = ^(double x) {if (x<0) return -1.0; return 1.0;};
     
     double dx = x2-x1;
@@ -601,7 +632,7 @@ static CGPoint intersectionOfSegmentAndCircle(CGPoint point1, CGPoint point2, CG
     double intersectionx2 = (xBeforePlusMinus-xAddedOrSubtracted)/denominator;
     
     //y-coords
-    double yAddedOrSubtracted = absoluteValue(dy)*sqrtOfDiscriminant;
+    double yAddedOrSubtracted = ABS(dy)*sqrtOfDiscriminant;
     double yBeforePlusMinus = -1*D*dx;
     double intersectiony1 = (yBeforePlusMinus+yAddedOrSubtracted)/denominator;
     double intersectiony2 = (yBeforePlusMinus-yAddedOrSubtracted)/denominator;
@@ -612,10 +643,23 @@ static CGPoint intersectionOfSegmentAndCircle(CGPoint point1, CGPoint point2, CG
     BOOL firstInBounds = pointBetweenPoints(intersection1, point1, point2);
     BOOL secondInBounds = pointBetweenPoints(intersection2, point1, point2);
     
+    if (firstInBounds&&secondInBounds) {
+        CGFloat distanceToFirst = CGPointDistance(point1, intersection1);
+        CGFloat distanceToSecond= CGPointDistance(point1, intersection2);
+        
+        if (distanceToFirst<distanceToSecond) {//intersection1 is closer
+            secondInBounds=NO;//do not use intersection2
+        } else {
+            firstInBounds=NO;
+        }
+    }
+    
     intersection1.x+=center.x;
     intersection1.y+=center.y;
     intersection2.x+=center.x;
     intersection2.y+=center.y;
+    
+    
     
     if (firstInBounds) {
         return intersection1;
@@ -627,7 +671,7 @@ static CGPoint intersectionOfSegmentAndCircle(CGPoint point1, CGPoint point2, CG
 }
 
 - (CGPoint)centerOfObject:(LMObject *)object {
-    if (self.movingObject) {
+    if (self.moving) {
         if ([object isEqual:self.game.selectedObject]) {
             if ([object respondsToSelector:@selector(centerPoint)]) {
                 return self.game.selectedObject.centerPoint;
@@ -644,29 +688,38 @@ static CGPoint intersectionOfSegmentAndCircle(CGPoint point1, CGPoint point2, CG
 #define MIRROR_LENGTH 26.0
 #define IPAD_MIRROR_LENGTH 53.0
 
-- (CGPoint)object:(LMObject *)object touchedByBeam:(LMGBeamSegment)beam {
+#define WALL_EXTENSION 1
+
+- (CGPoint)object:(LMObject *)object touchedByBeam:(LMGBeamRay)beam {
     CGFloat unitWidth = [self unitWidth];
     CGFloat unitHeight = [self unitHeight];
+#define BEAM_LENGTH 1000
+    CGPoint beamStart = beam.start;
+    CGFloat beamAngle = beam.angle;
+    CGPoint beamEnd = beamStart;
+    
+    beamEnd.x+=BEAM_LENGTH*cos(beamAngle);
+    beamEnd.y+=BEAM_LENGTH*sin(beamAngle);
+    
+    
     if ([object isKindOfClass:[LMWallSegment class]]) {
         CGPoint start;
         CGPoint end;
         CGFloat x = unitWidth*object.location.horizontalIndex;
         CGFloat y = unitHeight*object.location.verticalIndex;
         if (object.orientation==OrientationBottom) {
-            start= CGPointMake(x, y+unitHeight);
-            end = CGPointMake(x+unitWidth, y+unitHeight);
+            start= CGPointMake(x-WALL_EXTENSION, y+unitHeight);
+            end = CGPointMake(x+unitWidth+WALL_EXTENSION, y+unitHeight);
         } else if (object.orientation==OrientationTop) {
-            start = CGPointMake(x, y);
-            end=CGPointMake(x+unitWidth, y);
+            start = CGPointMake(x-WALL_EXTENSION, y);
+            end=CGPointMake(x+unitWidth+WALL_EXTENSION, y);
         } else if (object.orientation==OrientationRight) {
-            start = CGPointMake(x+unitWidth, y);
-            end = CGPointMake(x+unitWidth, y+unitHeight);
+            start = CGPointMake(x+unitWidth, y-WALL_EXTENSION);
+            end = CGPointMake(x+unitWidth, y+unitHeight+WALL_EXTENSION);
         } else if (object.orientation==OrientationLeft) {
-            start = CGPointMake(x, y);
-            end = CGPointMake(x, y+unitHeight);
+            start = CGPointMake(x, y-WALL_EXTENSION);
+            end = CGPointMake(x, y+unitHeight+WALL_EXTENSION);
         }
-        CGPoint beamStart = beam.start;
-        CGPoint beamEnd = beam.end;
         
         return intersectionOfSegments(start, end, beamStart, beamEnd);
     }
@@ -683,9 +736,6 @@ static CGPoint intersectionOfSegmentAndCircle(CGPoint point1, CGPoint point2, CG
         double yDifference = mirrorLength/2*sin(angle);
         CGPoint start = CGPointMake(centerOfMirror.x+xDifference, centerOfMirror.y+yDifference);
         CGPoint end = CGPointMake(centerOfMirror.x-xDifference, centerOfMirror.y-yDifference);
-        
-        CGPoint beamStart = beam.start;
-        CGPoint beamEnd = beam.end;
         
         return intersectionOfSegments(start, end, beamStart, beamEnd);
     }
@@ -714,33 +764,67 @@ static CGPoint intersectionOfSegmentAndCircle(CGPoint point1, CGPoint point2, CG
             start = CGPointMake(x+1, y+unitHeight/2-buttonLength/2);
             end = CGPointMake(x+1, y+unitHeight/2+buttonLength/2);
         }
-        return intersectionOfSegments(start, end, beam.start, beam.end);
+        
+        return intersectionOfSegments(start, end, beamStart, beamEnd);
     }
     if ([object isKindOfClass:[LMGoal class]]) {
         LMGoal *goal = (LMGoal *)object;
         CGFloat x = unitWidth*(goal.location.horizontalIndex+.5);
         CGFloat y = unitHeight*(goal.location.verticalIndex+.5);
-        double radius = GOAL_RADIUS;
-        if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
-            radius = IPAD_GOAL_RADIUS;
+        static double radius=0;
+        if (!radius) {
+            radius = GOAL_RADIUS;
+            if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+                radius = IPAD_GOAL_RADIUS;
+            }
         }
         CGPoint center = CGPointMake(x, y);
-        return intersectionOfSegmentAndCircle(beam.start, beam.end, center, radius);
+        return intersectionOfSegmentAndCircle(beamStart, beamEnd, center, radius);
     }
     return CGPointZero;
 }
 
-- (LMObject *)objectTouchedByBeam:(LMGBeamSegment)beam atPoint:(CGPoint *)outputPoint {
-    LMObject *touched;
+#define UNCHECKED_BOUNCE_DISTANCE 1.0
+
+//returns NSSet * of LMObjects and CGPoint * of intersection
+- (NSSet *)objectsTouchedByBeam:(LMGBeamRay)beam atPoint:(CGPoint *)outputPoint {
+    
     NSOrderedSet *allObjects = [self.game allObjects];
+    
+    NSMutableSet *objectsTouched = [NSMutableSet setWithCapacity:allObjects.count];
+    LMObject *touchedClosest;
+    CGPoint pointOfTouch;
+    CGFloat distanceToTouch = 10000000;//big number. for any closer touches, reset this number
+    
     for (LMObject *object in allObjects) {
         CGPoint point = [self object:object touchedByBeam:beam];
         if (point.x||point.y) {
-            touched=object;
-            *outputPoint=point;
+            //touched object
+            //calculate distance between this new object and the beam start
+            CGFloat newDistance = CGPointDistance(point, beam.start);
+            
+            CGFloat difference = distanceToTouch-newDistance;
+            
+            //if the distances are almost equal, add both to the set
+            if (ABS(difference)<UNCHECKED_BOUNCE_DISTANCE) {
+                [objectsTouched addObject:object];
+                [objectsTouched addObject:touchedClosest];
+            } else if (difference>0 && objectsTouched.count) { //reset
+                objectsTouched = [NSMutableSet setWithCapacity:allObjects.count];
+            }
+            
+            //if it's closer than the previous one, this is the better intersection
+            if (difference>0) {
+                distanceToTouch = newDistance;
+                
+                touchedClosest=object;
+                [objectsTouched addObject:object];
+                pointOfTouch=point;
+            }
         }
     }
-    return touched;
+    *outputPoint=pointOfTouch;
+    return objectsTouched;
 }
 
 - (void)destroyObject:(LMObject *)object {
@@ -756,10 +840,12 @@ static CGPoint intersectionOfSegmentAndCircle(CGPoint point1, CGPoint point2, CG
     self.goalsActivated=[NSMutableSet set];
 }
 
+#define GOAL_DELAY 0 //even though this is zero, it helps by running on the next run of the run loop
+
 - (void)goalActivated:(LMGoal *)goal {
     [self.goalsActivated addObject:goal];
     if ([self.game.goals isSubsetOfSet:self.goalsActivated]) {//every goal is activated
-        [self gameOver];
+        [self performSelector:@selector(gameOver) withObject:nil afterDelay:GOAL_DELAY];//finish drawing, etc.
     }
 }
 
@@ -796,10 +882,8 @@ static CGPoint intersectionOfSegmentAndCircle(CGPoint point1, CGPoint point2, CG
         CGPoint point = lmPoint.point;
         [path addLineToPoint:point];
     }
-    for (LMPoint *lmPoint in [points reverseObjectEnumerator]) {
-        CGPoint point = lmPoint.point;
-        [path addLineToPoint:point];
-    }
+    path.lineJoinStyle=kCGLineJoinRound;
+    path.lineCapStyle=kCGLineCapRound;
     return path;
 }
 
@@ -815,11 +899,29 @@ static CGPoint intersectionOfSegmentAndCircle(CGPoint point1, CGPoint point2, CG
     }
 }
 
+//bounce an angle off of many objects at once
+- (double)reflectAngle:(double)angle offObjects:(NSSet *)objects atPoint:(CGPoint)point {
+    //remove duplicates, a and a should not exist together
+    NSMutableSet *angles = [NSMutableSet setWithCapacity:objects.count];
+    for (LMObject *object in objects) {
+        [angles addObject:[NSNumber numberWithDouble:[self reflectingAngleOfObject:object atPoint:point]]];
+    }
+    
+    for (NSNumber *angleNumber in angles) {
+        CGFloat bounceAngle = [angleNumber floatValue];
+        CGFloat difference = angle-bounceAngle;
+        angle = bounceAngle-difference;
+    }
+    
+    return angle;
+}
+
 - (NSArray *)pointListForLazer:(LMLazer *)lazer center:(CGPoint)center startAngle:(CGFloat)startAngle {//returns nsarray of lmpoints
     NSMutableArray *list = [NSMutableArray array];
     [list addObject:[LMPoint point:center]];
-    //[path moveToPoint:center];
-    __block double beamPower = 0;
+    CGPoint rayStart = center;
+    
+    CGFloat beamPower = 0;
     switch (lazer.color) {
         case ColorBlue:
             beamPower=11;
@@ -834,68 +936,139 @@ static CGPoint intersectionOfSegmentAndCircle(CGPoint point1, CGPoint point2, CG
             break;
             
         default:
-            NSLog(@"No Such Color");
+            NSLog(@"No Such Lazer Color");
             abort();
     }
-    beamPower*=[self unitWidth];
+    beamPower*=[self unitWidth]; //in pixel distance
+    
     CGFloat angle = startAngle;
     LMColor lazerColor = lazer.color;
-    while (beamPower>=0) {
-        CGPoint currentPoint = [(LMPoint *)[list lastObject] point];
-        CGPoint endPoint = currentPoint;
-        CGPoint point;
-        LMObject *objectTouched;
-        BOOL(^keepGoing)(LMObject **, CGPoint *, CGPoint, CGPoint) = ^(LMObject **touched, CGPoint *intersection, CGPoint start, CGPoint end) {
-            BOOL stillHavePower = beamPower>=0;
-            LMObject *object = [self objectTouchedByBeam:beamSegmentMake(start, end) atPoint:intersection];
-            //BOOL objectWasTouched = (BOOL)object;//wtf this doesn't work?
-            BOOL objectWasTouched = [object shouldDisplay];
-            BOOL continueBeaming = stillHavePower&&!objectWasTouched;
-            if (objectWasTouched) {
-                LMColor colorOfTouchedObject = object.color;
-                if (![self color:lazerColor bounceOffColor:colorOfTouchedObject]) {//don't bounce, stop here
-                    beamPower=(-1);
-                }
-                [self object:object wasTouchedByBeamOfColor:lazerColor];
-            }
-            
-            *touched = object;
-            
-            return continueBeaming;
-        };
-        do {
-#define MULTIPLIER 1
-            double yChange = MULTIPLIER*sinf(angle);
-            double xChange = MULTIPLIER*cosf(angle);
-            endPoint.y+=yChange;
-            endPoint.x+=xChange;
-            double distance = sqrt(pow(xChange,2)+pow(yChange, 2));
-            double powerReduction = distance;
-            beamPower-=powerReduction;
-            point=endPoint;
-            if (!CGRectContainsPoint(self.gameView.bounds, point)) break;
-        } while (keepGoing(&objectTouched, &point, currentPoint, endPoint));
-        [list addObject:[LMPoint point:point]];
-        if (!CGRectContainsPoint(self.gameView.bounds, point)) return [list copy];
+    
+    //implement ray casting
+    while (beamPower>0) { //still have power. power can be removed by distance and absorbtion
         
-        if (beamPower>=0) {
-            CGFloat objectAngle = [self reflectingAngleOfObject:objectTouched atPoint:point];
-            CGFloat difference = angle-objectAngle;
-            angle = objectAngle-difference;
-            
-            if (objectTouched) {
-                point.y+=sinf(angle)/4;
-                point.x+=cosf(angle)/4;
+        //make a ray
+        LMGBeamRay ray = beamRayMake(rayStart, angle);
+        CGPoint intersection;
+        CGPoint rayEnd = rayStart;
+        CGFloat distance; //distance between rayStart and rayEnd
+        NSSet *objectsTouched = [self objectsTouchedByBeam:ray atPoint:&intersection];
+        LMObject *objectTouched = [objectsTouched anyObject];
+        
+        if (objectTouched) {
+            //find distance between intersection and rayStart
+            CGFloat distanceToIntersection = CGPointDistance(intersection, rayStart);
+            //if this distance is greater than beamPower, go with the end of the beam as determined by beamPower
+            if (distanceToIntersection>beamPower) {
+                //no object was touched (fizzled out first). Stop beam when beamPower is 0
+                distance = beamPower;
                 
-                [list addObject:[LMPoint point:point]];
+                rayEnd.x+=distance*cosf(angle);
+                rayEnd.y+=distance*sinf(angle);
+                
+            } else { //object was touched
+                rayEnd = intersection;
+                
+                //check if should bounce
+                BOOL shouldBounce = YES;
+                for (LMObject *maybeBouncyObject in objectsTouched) { //must bounce off all objects touched
+                    shouldBounce = shouldBounce && [self color:lazerColor bounceOffColor:maybeBouncyObject.color];
+                }
+                if (shouldBounce) {
+                    distance = distanceToIntersection;
+                    //bounce angle off of every object touched
+                    angle = [self reflectAngle:angle offObjects:objectsTouched atPoint:intersection];
+                    
+                } else {
+                    //don't bounce, get absorbed
+                    distance = beamPower;
+                    //absorbtion makes things happen
+                    [self object:objectTouched wasTouchedByBeamOfColor:lazerColor];
+                }
             }
+            
+        } else {
+            //no object was touched. Stop beam when beamPower is 0
+            distance = beamPower;
+            
+            rayEnd.x+=distance*cosf(angle);
+            rayEnd.y+=distance*sinf(angle);
         }
+        
+        //set rayStart and add to array of points
+        [list addObject:[LMPoint point:rayEnd]];
+        rayStart = rayEnd;
+        
+        if (objectTouched && beamPower>0) {
+            rayStart.y+=UNCHECKED_BOUNCE_DISTANCE * sinf(angle);
+            rayStart.x+=UNCHECKED_BOUNCE_DISTANCE * cosf(angle);
+            [list addObject:[LMPoint point:rayStart]];
+        }
+        
+        //decrease beamPower by the length of beam used
+        beamPower -= distance;
     }
     return [list copy];
 }
 
 static CGPoint centerOfRect(CGRect rect) {
     return CGPointMake(rect.origin.x+rect.size.width/2, rect.origin.y+rect.size.height/2);
+}
+
+- (double)crosshairsRadius {
+    if (!_crosshairsRadius||!self.game.selectedObject) { //if not initialized, at zero, or not on screen, set to default
+        if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+            _crosshairsRadius = 50*2;
+        } else {
+            _crosshairsRadius = 20*2;
+        }
+    }
+    return _crosshairsRadius;
+}
+
+- (UIBezierPath *)crosshairsAroundObject:(LMObject *)object { //centered around (0, 0)
+    double radius = self.crosshairsRadius;
+    double length = self.crosshairsRadius/4;
+    UIBezierPath *path = [UIBezierPath bezierPathWithArcCenter:CGPointZero radius:radius startAngle:0 endAngle:2*M_PI clockwise:YES];
+    //crosshairs
+    //left
+    [path moveToPoint:CGPointMake(-1*radius, 0)];
+    [path addLineToPoint:CGPointMake(-1*radius+length, 0)];
+    
+    //crosshair in line with (turned on) lazer should not interfere with beam
+    if (!([object isKindOfClass:[LMLazer class]]&&[(LMLazer *)object isOn])) {
+        //right
+        [path moveToPoint:CGPointMake(radius, 0)];
+        [path addLineToPoint:CGPointMake(radius-length, 0)];
+    }
+    
+    //bottom
+    [path moveToPoint:CGPointMake(0, radius)];
+    [path addLineToPoint:CGPointMake(0, radius-length)];
+    //top
+    [path moveToPoint:CGPointMake(0, -1*radius)];
+    [path addLineToPoint:CGPointMake(0, -1*radius+length)];
+    
+    path.lineWidth=3;
+    
+    return path;
+}
+
+- (UIBezierPath *)strokedPathForObject:(id)object {
+    UIBezierPath *path;
+    if ([object isEqual:self.game.selectedObject]) {
+        path = [self crosshairsAroundObject:object];
+        if ([object respondsToSelector:@selector(angle)]&&[object respondsToSelector:@selector(location)]) {
+            CGAffineTransform transform = CGAffineTransformMakeRotation([object angle]);
+            [path applyTransform:transform];
+            CGPoint center = [self centerOfObject:object];
+            transform = CGAffineTransformMakeTranslation(center.x, center.y);
+            [path applyTransform:transform];
+        }
+    }
+    path.lineJoinStyle=kCGLineJoinRound;
+    path.lineCapStyle=kCGLineCapRound;
+    return path;
 }
 
 - (UIBezierPath *)pathForObject:(id)object {
@@ -926,21 +1099,26 @@ static CGPoint centerOfRect(CGRect rect) {
             
             CGRect rect = CGRectMake(x, y, width, height);
             path=[UIBezierPath bezierPathWithRect:rect];
+            path.lineJoinStyle=kCGLineCapSquare;
         } else if ([object isMemberOfClass:[LMLazer class]]) {
             LMLazer *lazer = object;
             CGPoint center = [self centerOfObject:lazer];
             path = [self pathForLazer];
+            
             CGAffineTransform transform = CGAffineTransformMakeRotation(lazer.angle);
             [path applyTransform:transform];
             transform = CGAffineTransformMakeTranslation(center.x, center.y);
             [path applyTransform:transform];
             
-            if (lazer.on) {
-                [path appendPath:[self beamPathForLazer:lazer center:center startAngle:lazer.angle]];
+            if (lazer.isOn) {
+                UIBezierPath *beam = [self beamPathForLazer:lazer center:center startAngle:lazer.angle];
+                lazer.beam = beam;
+            } else {
+                lazer.beam=nil;
             }
             
-            
-            //lazer.angle+=.01;
+            path.lineJoinStyle=kCGLineCapRound;
+        
         } else if ([object isMemberOfClass:[LMMirror class]]) {
 #define SELECTABLE_MIRROR_ANGLE (M_PI/4)
             
@@ -951,7 +1129,8 @@ static CGPoint centerOfRect(CGRect rect) {
             [path applyTransform:CGAffineTransformMakeRotation(mirror.angle)];
             [path applyTransform:CGAffineTransformMakeTranslation(center.x, center.y)];
             
-            //mirror.angle+=.015;
+            path.lineJoinStyle=kCGLineCapRound;
+            
         } else if ([object isMemberOfClass:[LMButton class]]) {
             LMButton *button = object;
             CGFloat buttonThickness = 5;
@@ -1027,6 +1206,8 @@ static CGPoint centerOfRect(CGRect rect) {
         lineWidth = 1/self.gameView.contentScaleFactor;
     }
     [path setLineWidth:lineWidth];
+    
+    path.lineCapStyle=kCGLineCapRound;
     return path;
 }
 
@@ -1046,24 +1227,94 @@ static CGPoint centerOfRect(CGRect rect) {
         [path addLineToPoint:CGPointMake(self.gameView.bounds.size.width, n*unitHeight)];
         [mutablePaths addObject:path];
     }
-    return [mutablePaths copy];
+    return [mutablePaths allObjects];
 }
 
-- (NSArray *)pathColors {//array of two arrays, one paths, other colors
-    NSOrderedSet *objects = [self.game allObjects];
+- (BOOL)gameIsOver {
+    return !!self.alert;
+}
+
+- (UIBezierPath *)strokedPathForIndex:(int)n {
+    UIBezierPath *path;
+    if (n<[self allChangingObjects].count) {
+        id object = [self allChangingObjects][n];
+        if ([object isEqual:self.game.selectedObject]) {
+            path = [self strokedPathForObject:self.game.selectedObject];
+        }
+        if ([object isKindOfClass:[LMLazer class]]) {
+            if ([object isOn]) {
+                UIBezierPath *beam = [object beam];
+                if (!path) {
+                    path = beam;
+                } else {
+                    [path appendPath:beam];
+                }
+            }
+        }
+    }
+    
+    return path;
+}
+
+//walls and goals are unchanging (and grid)
+- (NSArray *)allUnchangingObjects {
+    NSArray *grid = [self gridPaths];
+    static NSPredicate *unchangingFilter;
+    if (!unchangingFilter) {
+        unchangingFilter = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
+            return [evaluatedObject isKindOfClass:[LMWallSegment class]]||[evaluatedObject isKindOfClass:[LMGoal class]];
+        }];
+    }
+    NSArray *objects = [[[self.game allObjects] array] filteredArrayUsingPredicate:unchangingFilter];
+    return [grid arrayByAddingObjectsFromArray:objects];
+}
+
+//lazers (and beams), mirrors, buttons are changing
+- (NSArray *)allChangingObjects {
+    static NSPredicate *changingFilter;
+    if (!changingFilter) {
+        changingFilter = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
+            return [evaluatedObject isKindOfClass:[LMLazer class]]||[evaluatedObject isKindOfClass:[LMMirror class]]||[evaluatedObject isKindOfClass:[LMButton class]];
+        }];
+    }
+    NSArray *objects = [[[self.game allObjects] array] filteredArrayUsingPredicate:changingFilter];
+    
+    return objects;
+}
+
+//array of two arrays, paths, and colors
+- (NSArray *)changingPathColors {
+    NSArray *objects = [self allChangingObjects];
     NSMutableArray *paths = [NSMutableArray arrayWithCapacity:objects.count];
     NSMutableArray *colors = [NSMutableArray arrayWithCapacity:objects.count];
-    
-    for (UIBezierPath *path in [self gridPaths]) {
-        [colors addObject:[UIColor darkGrayColor]];
-        [paths addObject:path];
-    }
     
     for (LMObject *object in objects) {
         UIBezierPath *path = [self pathForObject:object];
         UIColor *color = [self colorForObject:object];
         [paths addObject:path];
         [colors addObject:color];
+    }
+    
+    return @[[paths copy], [colors copy]];
+}
+
+//array of two arrays, paths, and colors
+- (NSArray *)unchangingPathColors {
+    NSArray *objects = [self allUnchangingObjects];
+    NSMutableArray *paths = [NSMutableArray arrayWithCapacity:objects.count];
+    NSMutableArray *colors = [NSMutableArray arrayWithCapacity:objects.count];
+    
+    for (id objectOrPath in objects) {
+        if ([objectOrPath isKindOfClass:[UIBezierPath class]]) {
+            [colors addObject:[UIColor darkGrayColor]];
+            [paths addObject:objectOrPath];
+        } else {
+            LMObject *object = objectOrPath;
+            UIBezierPath *path = [self pathForObject:object];
+            UIColor *color = [self colorForObject:object];
+            [paths addObject:path];
+            [colors addObject:color];
+        }
     }
     
     return @[[paths copy], [colors copy]];

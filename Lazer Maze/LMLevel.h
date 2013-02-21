@@ -12,7 +12,7 @@
 
 - (id)initWithLevel:(int)levelIndex; //designated initializer
 
-@property (nonatomic) int levelIndex;
+@property (nonatomic) int levelIndex;//starts at 1
 
 @property (strong, nonatomic, readonly) NSOrderedSet *walls;
 @property (strong, nonatomic, readonly) NSOrderedSet *lazers;
