@@ -10,11 +10,15 @@
 
 @implementation LMAppDelegate
 
+
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
     // Override point for customization after application launch.
 #if BETA
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
     [TestFlight setDeviceIdentifier:[[UIDevice currentDevice] uniqueIdentifier]];
+#pragma clang diagnostic pop
     
     [TestFlight takeOff:@"2554fc209656d9c251f14714c832d396_OTYxNDUyMDEyLTA2LTAyIDEzOjEwOjU2LjE0ODcyNQ"];
 #endif

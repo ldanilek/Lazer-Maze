@@ -157,6 +157,30 @@
                 
                 break;
                 
+                
+            case 7:
+                
+                surroundBorder();
+                
+                addWall(4, 2, OrientationTop);
+                addWall(4, 2, OrientationLeft);
+                addWall(4, 2, OrientationRight);
+                
+                addWall(5, 2, OrientationBottom);
+                addWall(5, 2, OrientationRight);
+                
+                addWall(5, 6, OrientationRight);
+                
+                addWall(6, 2, OrientationTop);
+                addWall(3, 2, OrientationBottom);
+                
+                break;
+                
+            case 8:
+                surroundBorder();
+                
+                break;
+                
             default:
                 [self.class errorUnknownLevel:self.levelIndex];
                 break;
@@ -218,6 +242,12 @@
                 addLazer(5, 11, OrientationUp, ColorYellow);
                 break;
                 
+            case 7:
+                addLazer(4, 2, OrientationDown, ColorBlue);
+                addLazer(6, 7, OrientationLeft, ColorRed);
+                addLazer(2, 9, OrientationRight, ColorYellow);
+                break;
+                
             default:
                 [self.class errorUnknownLevel:self.levelIndex];
                 break;
@@ -270,6 +300,11 @@
                 addButton(0, 11, OrientationLeft, ColorYellow, [NSSet setWithObject:self.lazers[5]]);
                 break;
                 
+            case 7:
+                addButton(9, 7, OrientationRight, ColorBlue, [NSSet setWithObjects:self.lazers[0], nil]);
+                addButton(5, 2, OrientationBottom, ColorYellow, [NSSet setWithObjects:self.lazers[2], nil]);
+                break;
+                
             default:
                 [self.class errorUnknownLevel:self.levelIndex];
                 break;
@@ -315,6 +350,11 @@
             case 6:
                 addGoal(9, 11, ColorBlue);
                 addGoal(9, 0, ColorRed);
+                break;
+                
+                
+            case 7:
+                addGoal(4, 3, ColorBlue);
                 break;
                 
             default:
@@ -367,6 +407,10 @@
                 //addMirror(3, 11, OrientationDiagonalTopToBottom, ColorBlue);
                 break;
             
+            case 7:
+                
+                addMirror(5, 2, OrientationDiagonalBottomToTop, ColorBlue);
+                break;
                 
             default:
                 [self.class errorUnknownLevel:self.levelIndex];

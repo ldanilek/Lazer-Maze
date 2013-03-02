@@ -76,7 +76,7 @@ typedef enum {
 
 @end
 
-#define ANGLE_ROUNDING_PROXIMITY .08
+#define ANGLE_ROUNDING_PROXIMITY .05
 
 static double roundAngle(double angleInRadians) {
     BOOL(^reallyClose)(double) = ^(double number) {

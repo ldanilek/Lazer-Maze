@@ -73,6 +73,8 @@ static LMGBeamRay beamRayMake(CGPoint start, CGFloat angle) {
 
 @property (nonatomic) double crosshairsRadius;
 
+@property (nonatomic, strong) NSArray *allChangingObjects;
+
 @end
 
 @implementation LMViewController
@@ -96,6 +98,7 @@ static LMGBeamRay beamRayMake(CGPoint start, CGFloat angle) {
 }
 
 - (IBAction)reset:(id)sender {
+    self.allChangingObjects=nil;
     [self checkpoint:@"Reset"];
     [self reset];
 }
@@ -123,6 +126,7 @@ static LMGBeamRay beamRayMake(CGPoint start, CGFloat angle) {
     if ([buttonPressed isEqualToString:@"Play Again"]) {
         [self.game resetGame];
         [self.gameView setNeedsDisplay];
+        self.allChangingObjects=nil;
     } else if ([buttonPressed isEqualToString:@"Select Level"]) {
         [self goToMenu:nil];
     }
@@ -304,9 +308,6 @@ static double angleFromPointToPoint(CGPoint point1, CGPoint point2) {
             CGPoint translation = [pan translationInView:pan.view];
             CGPoint currentPoint = self.game.selectedObject.centerPoint;
             CGPoint newPoint = CGPointMake(currentPoint.x+translation.x, currentPoint.y+translation.y);
-            if (newPoint.y>self.gameView.bounds.size.height) {
-                [self.game destroyObject:self.game.selectedObject];
-            }
             self.game.selectedObject.centerPoint=newPoint;
             
         } else if (self.rotating) {//rotate
@@ -373,7 +374,7 @@ static double angleFromPointToPoint(CGPoint point1, CGPoint point2) {
     if (self.showingInfo) {
         CGRect frame = self.infoView.frame;
         CGFloat height = frame.size.height;
-        frame.origin.y+=height;
+        frame.origin.y-=height;
         void(^hide)(void) = ^(void) {
             self.infoView.frame=frame;
         };
@@ -390,7 +391,7 @@ static double angleFromPointToPoint(CGPoint point1, CGPoint point2) {
         self.infoView.hidden=NO;
         CGRect frame = self.infoView.frame;
         CGFloat height = frame.size.height;
-        frame.origin.y-=height;
+        frame.origin.y+=height;
         void(^show)(void) = ^(void) {
             self.infoView.frame = frame;
         };
@@ -426,9 +427,10 @@ static double angleFromPointToPoint(CGPoint point1, CGPoint point2) {
     self.gameView.backgroundColor=[UIColor clearColor];
     
     CGFloat totalWidth = self.view.bounds.size.width;
+    CGFloat totalHeight = self.view.bounds.size.height;
     double ratioHeightToWidth = ((double)[self height])/[self width];//height/width
     CGFloat gameViewHeight = totalWidth*ratioHeightToWidth;
-    CGRect gameViewFrame = CGRectMake(0, 0, totalWidth, gameViewHeight);
+    CGRect gameViewFrame = CGRectMake(0, totalHeight-gameViewHeight, totalWidth, gameViewHeight);
     self.gameView.frame=gameViewFrame;
     self.gameView.interpreter=self;
     self.gameView.changing=YES;
@@ -440,11 +442,10 @@ static double angleFromPointToPoint(CGPoint point1, CGPoint point2) {
     self.backgroundGameView.backgroundColor=[UIColor clearColor];
     self.gameView.backgroundColor=[UIColor clearColor];
     
-    CGFloat totalHeight = self.view.bounds.size.height;
-    self.infoView.frame = CGRectMake(0, gameViewHeight, totalWidth, totalHeight-gameViewHeight);
+    self.infoView.frame = CGRectMake(0, 0, totalWidth, totalHeight-gameViewHeight);
     double x = 100;
     if (UIUserInterfaceIdiomPhone==UI_USER_INTERFACE_IDIOM()) x=80;
-    self.objectPickerView.frame = CGRectMake(x, gameViewHeight, totalWidth, totalHeight-gameViewHeight);
+    self.objectPickerView.frame = CGRectMake(x, 0, totalWidth, totalHeight-gameViewHeight);
     
     self.infoView.backgroundColor=[UIColor blackColor];
     self.showingInfo=YES;//will hide
@@ -828,6 +829,7 @@ static CGPoint intersectionOfSegmentAndCircle(CGPoint point1, CGPoint point2, CG
 }
 
 - (void)destroyObject:(LMObject *)object {
+    self.allChangingObjects=nil;
     [self.game destroyObject:object];
 }
 
@@ -882,7 +884,7 @@ static CGPoint intersectionOfSegmentAndCircle(CGPoint point1, CGPoint point2, CG
         CGPoint point = lmPoint.point;
         [path addLineToPoint:point];
     }
-    path.lineJoinStyle=kCGLineJoinRound;
+    path.lineJoinStyle=kCGLineJoinBevel;
     path.lineCapStyle=kCGLineCapRound;
     return path;
 }
@@ -1066,7 +1068,7 @@ static CGPoint centerOfRect(CGRect rect) {
             [path applyTransform:transform];
         }
     }
-    path.lineJoinStyle=kCGLineJoinRound;
+    path.lineJoinStyle=kCGLineJoinBevel;
     path.lineCapStyle=kCGLineCapRound;
     return path;
 }
@@ -1271,15 +1273,18 @@ static CGPoint centerOfRect(CGRect rect) {
 
 //lazers (and beams), mirrors, buttons are changing
 - (NSArray *)allChangingObjects {
-    static NSPredicate *changingFilter;
-    if (!changingFilter) {
-        changingFilter = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
-            return [evaluatedObject isKindOfClass:[LMLazer class]]||[evaluatedObject isKindOfClass:[LMMirror class]]||[evaluatedObject isKindOfClass:[LMButton class]];
-        }];
+    if (!_allChangingObjects) {
+        static NSPredicate *changingFilter;
+        if (!changingFilter) {
+            changingFilter = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
+                return [evaluatedObject isKindOfClass:[LMLazer class]]||[evaluatedObject isKindOfClass:[LMMirror class]]||[evaluatedObject isKindOfClass:[LMButton class]];
+            }];
+        }
+        NSArray *objects = [[[self.game allObjects] array] filteredArrayUsingPredicate:changingFilter];
+        _allChangingObjects = objects;
     }
-    NSArray *objects = [[[self.game allObjects] array] filteredArrayUsingPredicate:changingFilter];
     
-    return objects;
+    return _allChangingObjects;
 }
 
 //array of two arrays, paths, and colors
