@@ -13,9 +13,6 @@
 
 @class LMLevel;
 
-#define LMSelectedObjectDidUpdateNotification @"Hey! The Selected Object has changed! Update stuff!"
-//posted with LMGame as object
-
 //Main Model Object
 @interface LMGame : NSObject
 
@@ -30,6 +27,8 @@
 @property (strong, nonatomic) NSOrderedSet *mirrors;
 @property (nonatomic, strong) NSOrderedSet *buttons;
 @property (nonatomic, strong) NSOrderedSet *goals;
+
+- (NSString *)challenge;
 
 @property (strong, nonatomic) LMObject <LMSelectableObject> *selectedObject;
 - (void)changeAngleTo:(double)angle;

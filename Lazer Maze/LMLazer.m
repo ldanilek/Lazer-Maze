@@ -38,11 +38,6 @@
     }
 }
 
-- (void)setOn:(BOOL)on {
-    [self changed];
-    _on=on;
-}
-
 - (void)turnOff {
     self.on=NO;
 }
@@ -55,15 +50,12 @@
         angle+=2*M_PI;
     }
     _angle=roundAngle(angle);
-    [self changed];
 }
 
 - (id)initWithLocationX:(unsigned int)x y:(unsigned int)y atOrientation:(LMOrientation)orientation withColor:(LMColor)color {
     if (self=[super initWithLocationX:x y:y atOrientation:orientation withColor:color]) {
         if (self.color==ColorRed) {
             self.on=YES;
-        } else {
-            self.on=NO;
         }
     }
     return self;

@@ -73,7 +73,6 @@
 - (void)setSelectedObject:(LMObject <LMSelectableObject> *)selectedObject {
     if (!selectedObject || ([selectedObject isKindOfClass:[LMObject class]]&&[selectedObject conformsToProtocol:@protocol(LMSelectableObject)])) {
         _selectedObject=selectedObject;
-        [self selectedObjectChanged];
     }
 }
 
@@ -147,28 +146,21 @@
     return _goals;
 }
 
-- (void)selectedObjectChanged {
-    [[NSNotificationCenter defaultCenter] postNotificationName:LMSelectedObjectDidUpdateNotification object:self];
-}
-
 - (void)changeAngleTo:(double)angle {
     if ([self.selectedObject respondsToSelector:@selector(setAngle:)]) {
         [(LMLazer *)self.selectedObject setAngle:angle];
     }
 }
 
-- (void)objectChanged:(NSNotification *)notification {
-    LMObject *object = notification.object;
-    if ([object isEqual:self.selectedObject]) {
-        [self selectedObjectChanged];
-    }
-}
-
 - (id)init {
     if (self=[super init]) {
-        [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(objectChanged:) name:LMObjectDidChangeNotification object:nil];
+        
     }
     return self;
+}
+
+- (NSString *)challenge {
+    return [self.level challenge];
 }
 
 - (void)resetGame {//only lazers and mirrors have changed

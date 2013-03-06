@@ -34,25 +34,6 @@
     return self;
 }
 
-- (void)changed {
-    [[NSNotificationCenter defaultCenter] postNotificationName:LMObjectDidChangeNotification object:self];
-}
-
-- (void)setLocation:(LMLocation)location {
-    _location=location;
-    [self changed];
-}
-
-- (void)setOrientation:(LMOrientation)orientation {
-    _orientation=orientation;
-    [self changed];
-}
-
-- (void)setColor:(LMColor)color {
-    _color=color;
-    [self changed];
-}
-
 - (id)init {
     if (self=[super init]) {
         self.shouldDisplay=YES;

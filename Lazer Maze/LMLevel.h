@@ -8,6 +8,9 @@
 
 #import <Foundation/Foundation.h>
 
+#define CHALLENGE_NONE @"No challenges"
+#define CHALLENGE_DONT_USE_MIRRORS @"Solve the level without rotating or moving any mirrors."
+
 @interface LMLevel : NSObject
 
 - (id)initWithLevel:(int)levelIndex; //designated initializer
@@ -21,5 +24,7 @@
 @property (nonatomic, strong, readonly) NSOrderedSet *goals;
 
 - (void)resetLevel;
+
+- (NSString *)challenge;
 
 @end

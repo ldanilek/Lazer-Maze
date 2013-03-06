@@ -58,6 +58,7 @@ static NSString * NSStringFromColor(LMColor color) {
 
 - (IBAction)goToMenu:(id)sender;
 - (IBAction)reset:(id)sender;
+- (IBAction)displayChallenge:(id)sender;
 
 - (IBAction)tapOnView:(UITapGestureRecognizer *)sender;
 
@@ -65,5 +66,7 @@ static NSString * NSStringFromColor(LMColor color) {
 @property (nonatomic, readonly) CGFloat unitHeight;
 
 - (void)loadLevel:(int)levelNumber;
+
+@property (nonatomic, weak) IBOutlet UIButton *challengeButton;
 
 @end

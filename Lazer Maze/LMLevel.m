@@ -15,6 +15,21 @@
 #import "LMButton.h"
 #import "LMGoal.h"
 
+//constants for level indices named with the level's order created
+//#define LEVEL4 8 means the fourth level created is the eight level in the game
+//this is so I don't have to change all occurances of all level indices when I reorder levels
+//comments after definition describe the level
+
+#define LEVEL1 3 //first created! right angles, each lazer pushes the next button in turn.
+#define LEVEL2 4 //no mirrors, start by bouncing off of goal onto button
+#define LEVEL3 5 //blue and yellow point at each other in enclosed area
+#define LEVEL4 1 //criss-crossing red lazers
+#define LEVEL5 2 //enclosed red uses mirror to hit yellow. yellow rotates to hit goal
+#define LEVEL6 6 //red can hit either blue button. one blue activates 2 yellows to doubly activate the blue, leaving red free to activate other blue
+#define LEVEL7 7 //blue bounces off of goal and mirror and wall to hit yellow
+#define LEVEL8 8 //very similar to level2. Some colors changed. Button must be doubly activated.
+#define LEVEL9 9 //very simple, demonstrates how to hit goals and length differences
+
 @interface LMLevel ()
 
 @end
@@ -48,29 +63,7 @@
         
         switch (self.levelIndex) { //starts at 1
                 
-            case 1:
-                addWall(6,0,OrientationLeft);
-                addWall(6,4, OrientationLeft);
-                break;
-                
-            case 2:
-                addWall(0, 0, OrientationLeft);
-                addWall(0, 0, OrientationTop);
-                addWall(1, 0, OrientationTop);
-                addWall(1, 0, OrientationBottom);
-                addWall(0, 1, OrientationLeft);
-                addWall(0, 1, OrientationRight);
-                addWall(0, 2, OrientationLeft);
-                addWall(0, 2, OrientationRight);
-                addWall(2, 0, OrientationTop);
-                addWall(2, 0, OrientationBottom);
-                addWall(0, 2, OrientationBottom);
-                addWall(2, 0, OrientationRight);
-                
-                break;
-                
-                
-            case 3:
+            case LEVEL1:
                 addWall(0,2,OrientationRight);
                 addWall(4,0,OrientationBottom);
                 addWall(0,1, OrientationRight);
@@ -80,7 +73,7 @@
                 addWall(4,1, OrientationBottom);
                 break;
                 
-            case 4:
+            case LEVEL2:
                 addWall(0,0,OrientationTop);
                 addWall(0,0,OrientationLeft);
                 addWall(1,0, OrientationTop);
@@ -90,7 +83,7 @@
                 addWall(5, 6, OrientationLeft);
                 break;
                 
-            case 5:
+            case LEVEL3:
                 //walls restricting blue and yellow lazers
                 addWall(1, 4, OrientationTop);
                 addWall(1, 4, OrientationBottom);
@@ -124,9 +117,28 @@
                 addWall(0, 0, OrientationTop);
                 break;
                 
-            
+            case LEVEL4:
+                addWall(6,0,OrientationLeft);
+                addWall(6,4, OrientationLeft);
+                break;
                 
-            case 6:
+            case LEVEL5:
+                addWall(0, 0, OrientationLeft);
+                addWall(0, 0, OrientationTop);
+                addWall(1, 0, OrientationTop);
+                addWall(1, 0, OrientationBottom);
+                addWall(0, 1, OrientationLeft);
+                addWall(0, 1, OrientationRight);
+                addWall(0, 2, OrientationLeft);
+                addWall(0, 2, OrientationRight);
+                addWall(2, 0, OrientationTop);
+                addWall(2, 0, OrientationBottom);
+                addWall(0, 2, OrientationBottom);
+                addWall(2, 0, OrientationRight);
+                
+                break;
+                
+            case LEVEL6:
                 //walls to enclose outside top left
                 surroundBorder();
                 
@@ -158,7 +170,7 @@
                 break;
                 
                 
-            case 7:
+            case LEVEL7:
                 
                 surroundBorder();
                 
@@ -176,9 +188,14 @@
                 
                 break;
                 
-            case 8:
+            case LEVEL8:
                 surroundBorder();
+                addWall(5, 6, OrientationLeft);
                 
+                break;
+                
+            case LEVEL9:
+                addWall(2, 5, OrientationLeft);
                 break;
                 
             default:
@@ -202,38 +219,44 @@
         
         switch (self.levelIndex) {
                 
-            case 1:
-                addLazer(3, 0, OrientationLeft, ColorRed);
-                addLazer(3, 4, OrientationDown, ColorRed);
-                break;
-                
-            case 2:
-                addLazer(2, 0, OrientationLeft, ColorRed);
-                addLazer(5, 5, OrientationUp, ColorYellow);
-                break;
-                
-            case 3:
+            case LEVEL1:
                 addLazer(1,0, OrientationLeft, ColorYellow);
                 addLazer(5,5, OrientationRight, ColorBlue);
                 addLazer(4,3, OrientationDown, ColorRed);
                 addLazer(1,4, OrientationRight, ColorYellow);
                 break;
                 
-            case 4:
+            case LEVEL2:
                 addLazer(4, 8, OrientationUp, ColorRed);
                 addLazer(3, 7, OrientationRight, ColorYellow);
                 addLazer(9, 2, OrientationLeft, ColorYellow);
                 addLazer(9, 6, OrientationLeft, ColorBlue);
                 break;
                 
-            case 5:
-                addLazer(0, 4, OrientationRight, ColorBlue);
-                addLazer(9, 4, OrientationDown, ColorYellow);
+            case LEVEL3:
+            {
+                LMOrientation upOrDown = OrientationUp;
+                if (rand()%2) {
+                    upOrDown = OrientationDown;
+                }
+                addLazer(0, 4, upOrDown, ColorBlue); //if not moved first, blue will destroy either red or yellow mirror
+                addLazer(9, 4, OrientationLeft, ColorYellow);
                 addLazer(0, 9, OrientationUp, ColorRed);
                 addLazer(6, 1, OrientationRight, ColorYellow);
                 break;
+            }
                 
-            case 6:
+            case LEVEL4:
+                addLazer(3, 0, OrientationLeft, ColorRed);
+                addLazer(3, 4, OrientationDown, ColorRed);
+                break;
+                
+            case LEVEL5:
+                addLazer(2, 0, OrientationLeft, ColorRed);
+                addLazer(5, 5, OrientationUp, ColorYellow);
+                break;
+                
+            case LEVEL6:
                 addLazer(0, 0, OrientationRight, ColorRed);
                 addLazer(0, 1, OrientationDown, ColorYellow);
                 addLazer(0, 5, OrientationDown, ColorBlue);
@@ -242,10 +265,24 @@
                 addLazer(5, 11, OrientationUp, ColorYellow);
                 break;
                 
-            case 7:
+            case LEVEL7:
                 addLazer(4, 2, OrientationDown, ColorBlue);
                 addLazer(6, 7, OrientationLeft, ColorRed);
                 addLazer(2, 9, OrientationRight, ColorYellow);
+                break;
+                
+            case LEVEL8:
+                addLazer(4, 8, OrientationUp, ColorRed);
+                addLazer(3, 7, OrientationRight, ColorYellow);
+                addLazer(9, 2, OrientationLeft, ColorBlue);
+                addLazer(9, 6, OrientationLeft, ColorBlue);
+                break;
+                
+            case LEVEL9:
+                addLazer(6, 2, OrientationDown, ColorRed);
+                addLazer(3, 5, OrientationRight, ColorRed);
+                addLazer(7, 7, OrientationUp, ColorRed);
+                addLazer(2, 7, OrientationDown, ColorYellow);
                 break;
                 
             default:
@@ -269,40 +306,49 @@
         
         switch (self.levelIndex) {
                 
-            case 1:
-                
-                break;
-                
-            case 2:
-                addButton(0, 2, OrientationBottom, ColorYellow, [NSSet setWithObject:self.lazers[1]]);
-                break;
-                
-            case 3:
+            case LEVEL1:
                 addButton(0, 2, OrientationRight, ColorYellow, [NSSet setWithObject:self.lazers[0]]);
                 addButton(4, 1, OrientationTop, ColorBlue, [NSSet setWithObject:self.lazers[1]]);
                 addButton(2, 3, OrientationLeft, ColorYellow, [NSSet setWithObject:self.lazers[3]]);
                 break;
                 
-            case 4:
+            case LEVEL2:
                 addButton(5, 6, OrientationLeft, ColorYellow, [NSSet setWithObjects:self.lazers[1], self.lazers[2], nil]);
                 addButton(3, 0, OrientationTop, ColorBlue, [NSSet setWithObject:self.lazers[3]]);
                 break;
                 
-            case 5:
+            case LEVEL3:
                 addButton(3, 8, OrientationRight, ColorYellow, [NSSet setWithObjects:self.lazers[1], self.lazers[3], nil]);
                 addButton(0, 0, OrientationTop, ColorBlue, [NSSet setWithObject:self.lazers[0]]);
                 break;
                 
-            case 6:
+            case LEVEL4:
+                
+                break;
+                
+            case LEVEL5:
+                addButton(0, 2, OrientationBottom, ColorYellow, [NSSet setWithObject:self.lazers[1]]);
+                break;
+                
+            case LEVEL6:
                 addButton(1, 3, OrientationBottom, ColorBlue, [NSSet setWithObject:self.lazers[2]]);
                 addButton(1, 4, OrientationTop, ColorYellow, [NSSet setWithObjects:self.lazers[1], self.lazers[3], nil]);
                 addButton(3, 1, OrientationBottom, ColorBlue, [NSSet setWithObject:self.lazers[4]]);
                 addButton(0, 11, OrientationLeft, ColorYellow, [NSSet setWithObject:self.lazers[5]]);
                 break;
                 
-            case 7:
+            case LEVEL7:
                 addButton(9, 7, OrientationRight, ColorBlue, [NSSet setWithObjects:self.lazers[0], nil]);
                 addButton(5, 2, OrientationBottom, ColorYellow, [NSSet setWithObjects:self.lazers[2], nil]);
+                break;
+                
+            case LEVEL8:
+                addButton(5, 6, OrientationLeft, ColorYellow, [NSSet setWithObjects:self.lazers[1], nil]);
+                addButton(3, 0, OrientationTop, ColorBlue, [NSSet setWithObjects:self.lazers[3], self.lazers[2], nil]);
+                break;
+                
+            case LEVEL9:
+                addButton(2, 5, OrientationLeft, ColorYellow, [NSSet setWithObject:self.lazers[3]]);
                 break;
                 
             default:
@@ -324,37 +370,48 @@
         
         switch (self.levelIndex) {
                 
-            case 1:
-                addGoal(6, 0, ColorBlue);
-                addGoal(6, 4, ColorYellow);
-                break;
-                
-            case 2:
-                addGoal(9, 0, ColorRed);
-                break;
-                
-            case 3:
+            case LEVEL1:
                 addGoal(9, 0, ColorBlue);
                 break;
                 
-            case 4:
+            case LEVEL2:
                 addGoal(9, 9, ColorYellow);
                 addGoal(5, 6, ColorRed);
                 break;
                 
-            case 5:
+            case LEVEL3:
                 addGoal(4, 5, ColorBlue);
                 addGoal(5, 3, ColorYellow);
                 break;
                 
-            case 6:
+            case LEVEL4:
+                addGoal(6, 0, ColorBlue);
+                addGoal(6, 4, ColorYellow);
+                break;
+                
+            case LEVEL5:
+                addGoal(9, 0, ColorRed);
+                break;
+                
+            case LEVEL6:
                 addGoal(9, 11, ColorBlue);
                 addGoal(9, 0, ColorRed);
                 break;
                 
                 
-            case 7:
+            case LEVEL7:
                 addGoal(4, 3, ColorBlue);
+                break;
+                
+            case LEVEL8:
+                addGoal(9, 9, ColorBlue);
+                addGoal(5, 6, ColorRed);
+                break;
+                
+            case LEVEL9:
+                addGoal(7, 4, ColorBlue);
+                addGoal(3, 8, ColorYellow);
+                addGoal(9, 4, ColorRed);
                 break;
                 
             default:
@@ -377,39 +434,46 @@
         
         switch (self.levelIndex) {
                 
-            case 1:
-                
-                break;
-                
-            case 2:
-                addMirror(8, 0, OrientationDiagonalBottomToTop, ColorRed);
-                break;
-                
-            case 3:
+            case LEVEL1:
                 addMirror(1,1, OrientationDiagonalTopToBottom, ColorYellow);
                 addMirror(2,0, OrientationDiagonalTopToBottom, ColorYellow);
                 addMirror(3,4, OrientationDiagonalBottomToTop, ColorBlue);
                 addMirror(7,5, OrientationDiagonalTopToBottom, ColorBlue);
                 break;
                 
-            case 4:
+            case LEVEL2:
                 break;
                 
-            case 5:
+            case LEVEL3:
                 addMirror(0, 7, OrientationDiagonalBottomToTop, ColorWhite);
                 addMirror(2, 4, OrientationDiagonalTopToBottom, ColorRed);
                 addMirror(5, 4, OrientationDiagonalBottomToTop, ColorYellow);
                 break;
                 
-            case 6:
+            case LEVEL4:
+                
+                break;
+                
+            case LEVEL5:
+                addMirror(8, 0, OrientationDiagonalBottomToTop, ColorRed);
+                break;
+                
+            case LEVEL6:
                 addMirror(3, 0, OrientationDiagonalTopToBottom, ColorRed);
                 addMirror(5, 3, OrientationDiagonalTopToBottom, ColorBlue);
                 //addMirror(3, 11, OrientationDiagonalTopToBottom, ColorBlue);
                 break;
-            
-            case 7:
+                
+            case LEVEL7:
                 
                 addMirror(5, 2, OrientationDiagonalBottomToTop, ColorBlue);
+                break;
+                
+            case LEVEL8:
+                
+                break;
+                
+            case LEVEL9:
                 break;
                 
             default:
@@ -423,6 +487,48 @@
 
 
 
+- (NSString *)challenge {
+    NSString *challenge;
+    
+    switch (self.levelIndex) {
+            
+        case LEVEL1:
+            
+            break;
+            
+        case LEVEL2:
+            break;
+            
+        case LEVEL3:
+            
+            break;
+            
+        case LEVEL4:
+            
+            break;
+            
+        case LEVEL5:
+            
+            break;
+            
+        case LEVEL6:
+            challenge = CHALLENGE_DONT_USE_MIRRORS;
+            break;
+            
+        case LEVEL7:
+            
+            break;
+            
+        case LEVEL8:
+            
+            break;
+    }
+    if (!challenge) {
+        challenge = CHALLENGE_NONE;
+    }
+    
+    return challenge;
+}
 
 
 + (void)errorUnknownLevel:(int)invalidLevelIndex {

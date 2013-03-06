@@ -34,7 +34,6 @@
         angle+=M_PI;
     }
     _angle=roundAngle(angle);
-    [self changed];
 }
 
 @end

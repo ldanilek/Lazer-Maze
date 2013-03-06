@@ -14,6 +14,6 @@
 @property (nonatomic, strong) id beam;
 
 @property (nonatomic) double angle;
-@property (nonatomic, getter = isOn) BOOL on;
+@property (atomic, getter = isOn) BOOL on;
 
 @end

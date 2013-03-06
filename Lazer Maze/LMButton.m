@@ -30,7 +30,6 @@
                 [object turnOff];
             }
         }
-        [self changed];
     }
 }
 

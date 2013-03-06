@@ -12,16 +12,23 @@
 
 - (NSArray *)changingPathColors;
 - (NSArray *)unchangingPathColors;
+- (NSArray *)backgroundPathColors;
 - (void)prepareForDrawing;
 - (UIBezierPath *)strokedPathForIndex:(int)n; //only if changing (this is the crosshairs and the beams)
 - (BOOL)gameIsOver;
 
 @end
 
+typedef enum {
+    DisplayChanging,
+    DisplayForeground,
+    DisplayBackground
+} ViewType;
+
 @interface LMView : UIView
 
 @property (weak, nonatomic) IBOutlet id <InterpreterProtocol> interpreter;
-@property (nonatomic) BOOL changing;
+@property (nonatomic) ViewType type;
 
 - (void)update;
 

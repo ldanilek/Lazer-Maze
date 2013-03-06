@@ -8,9 +8,6 @@
 
 #import <Foundation/Foundation.h>
 
-#define LMObjectDidChangeNotification @"I am an object and I just changed"
-//posted with LMObject (or subclass) as object
-
 typedef struct {
     unsigned int horizontalIndex;//zero is left
     unsigned int verticalIndex;//zero is top
@@ -28,6 +25,10 @@ typedef enum {
     OrientationDiagonalTopToBottom,//left to right
     OrientationDiagonalBottomToTop,//left to right
 } LMOrientation;
+
+static BOOL LMOrientationIsHorizontal(LMOrientation orientation) {
+    return orientation==OrientationBottom || orientation==OrientationTop;
+}
 
 typedef enum {
     ColorRed,
@@ -63,12 +64,10 @@ typedef enum {
 
 @interface LMObject : NSObject
 
-@property (nonatomic) LMColor color;
-@property (nonatomic) LMOrientation orientation;
-@property (nonatomic) LMLocation location;
-@property (nonatomic) BOOL shouldDisplay;
-
-- (void)changed;//should only be called by LMObject or its subclasses
+@property LMColor color;
+@property LMOrientation orientation;
+@property LMLocation location;
+@property BOOL shouldDisplay;
 
 - (id)initWithLocationX:(unsigned int)x y:(unsigned int)y atOrientation:(LMOrientation)orientation;
 - (id)initWithLocationX:(unsigned int)x y:(unsigned int)y atOrientation:(LMOrientation)orientation withColor:(LMColor)color;
