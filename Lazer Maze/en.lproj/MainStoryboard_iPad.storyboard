@@ -234,6 +234,21 @@
                                     <segue destination="2" kind="modal" modalTransitionStyle="flipHorizontal" id="AIJ-e2-I3B"/>
                                 </connections>
                             </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="S2d-nI-Gb6">
+                                <rect key="frame" x="691" y="511" width="41" height="44"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                <state key="normal" title="10">
+                                    <color key="titleColor" red="0.19607843459999999" green="0.30980393290000002" blue="0.52156865600000002" alpha="1" colorSpace="calibratedRGB"/>
+                                    <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <state key="highlighted">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <segue destination="2" kind="modal" modalTransitionStyle="flipHorizontal" id="UCN-hZ-u9G"/>
+                                </connections>
+                            </button>
                         </subviews>
                         <color key="backgroundColor" white="0.0" alpha="1" colorSpace="calibratedWhite"/>
                     </view>
@@ -405,59 +420,12 @@
             <point key="canvasLocation" x="-162" y="-166"/>
         </scene>
     </scenes>
-    <classes>
-        <class className="LMHowToViewController" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/LMHowToViewController.h"/>
-            <relationships>
-                <relationship kind="outlet" name="instructions" candidateClass="UITextView"/>
-            </relationships>
-        </class>
-        <class className="LMLevelPickerViewController" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/LMLevelPickerViewController.h"/>
-            <relationships>
-                <relationship kind="action" name="menu:"/>
-            </relationships>
-        </class>
-        <class className="LMMenuViewController" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/LMMenuViewController.h"/>
-        </class>
-        <class className="LMObjectPickerView" superclassName="UIView">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/LMObjectPickerView.h"/>
-            <relationships>
-                <relationship kind="outlet" name="delegate"/>
-            </relationships>
-        </class>
-        <class className="LMView" superclassName="UIView">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/LMView.h"/>
-            <relationships>
-                <relationship kind="outlet" name="interpreter"/>
-            </relationships>
-        </class>
-        <class className="LMViewController" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/LMViewController.h"/>
-            <relationships>
-                <relationship kind="action" name="displayChallenge:"/>
-                <relationship kind="action" name="goToMenu:"/>
-                <relationship kind="action" name="panOnGameView:" candidateClass="UIPanGestureRecognizer"/>
-                <relationship kind="action" name="reset:"/>
-                <relationship kind="action" name="rotationGesture:" candidateClass="UIRotationGestureRecognizer"/>
-                <relationship kind="action" name="tapOnView:" candidateClass="UITapGestureRecognizer"/>
-                <relationship kind="outlet" name="backgroundGameView" candidateClass="LMView"/>
-                <relationship kind="outlet" name="challengeButton" candidateClass="UIButton"/>
-                <relationship kind="outlet" name="foregroundGameView" candidateClass="LMView"/>
-                <relationship kind="outlet" name="gameView" candidateClass="LMView"/>
-                <relationship kind="outlet" name="infoView" candidateClass="UIView"/>
-                <relationship kind="outlet" name="objectPickerView" candidateClass="LMObjectPickerView"/>
-                <relationship kind="outlet" name="typeLabel" candidateClass="UILabel"/>
-            </relationships>
-        </class>
-    </classes>
     <simulatedMetricsContainer key="defaultSimulatedMetrics">
         <simulatedStatusBarMetrics key="statusBar" statusBarStyle="blackTranslucent"/>
         <simulatedOrientationMetrics key="orientation"/>
         <simulatedScreenMetrics key="destination"/>
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
-        <segue reference="AIJ-e2-I3B"/>
+        <segue reference="UCN-hZ-u9G"/>
     </inferredMetricsTieBreakers>
 </document>

@@ -11,6 +11,6 @@
 @interface LMButton : LMObject
 
 @property (nonatomic, strong) NSSet *linkedObjects; // must be LMObject <LMLinkableObject> *
-@property (nonatomic) BOOL depressed;
+@property (nonatomic, getter = isDepressed) BOOL depressed;
 
 @end

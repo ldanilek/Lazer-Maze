@@ -16,7 +16,6 @@
 
 - (void)update {
     if (![self.interpreter gameIsOver]) {
-        [self.interpreter prepareForDrawing];
         if (self.type==DisplayForeground) {
             static BOOL hasDrawn = NO;
             if (!hasDrawn) {
@@ -39,6 +38,8 @@
 // An empty implementation adversely affects performance during animation.
 - (void)drawRect:(CGRect)rect
 {
+    [self.interpreter prepareForDrawing];
+    
     if (self.type==DisplayForeground) { //unchanging
         
         NSArray *pathColors = [self.interpreter unchangingPathColors];

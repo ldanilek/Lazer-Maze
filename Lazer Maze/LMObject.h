@@ -34,6 +34,9 @@ typedef enum {
     ColorRed,
     ColorBlue,
     ColorYellow,
+    ColorOrange,
+    ColorGreen,
+    
     ColorWhite,
     ColorBlack,
     ColorDarkGray,

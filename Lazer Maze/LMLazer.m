@@ -15,7 +15,7 @@
 }
 
 - (void)setColor:(LMColor)color {
-    if (color==ColorRed||color==ColorBlue||color==ColorYellow) {
+    if (color==ColorRed||color==ColorBlue||color==ColorYellow||color==ColorOrange||color==ColorGreen) {
         super.color=color;
     }
 }

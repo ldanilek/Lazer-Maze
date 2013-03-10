@@ -29,6 +29,8 @@
 #define LEVEL7 7 //blue bounces off of goal and mirror and wall to hit yellow
 #define LEVEL8 8 //very similar to level2. Some colors changed. Button must be doubly activated.
 #define LEVEL9 9 //very simple, demonstrates how to hit goals and length differences
+#define LEVEL10 10 //shows off colors and lengths
+#define LEVEL11 11 //test mirrors
 
 @interface LMLevel ()
 
@@ -198,6 +200,23 @@
                 addWall(2, 5, OrientationLeft);
                 break;
                 
+            case LEVEL10:
+                addWall(1, 6, OrientationTop);
+                addWall(2, 4, OrientationTop);
+                addWall(3, 3, OrientationTop);
+                addWall(4, 2, OrientationTop);
+                
+                //otherside
+                addWall(5, 2, OrientationTop);
+                addWall(6, 3, OrientationTop);
+                addWall(7, 4, OrientationTop);
+                addWall(8, 6, OrientationTop);
+                break;
+                
+            case LEVEL11:
+                
+                break;
+                
             default:
                 [self.class errorUnknownLevel:self.levelIndex];
                 break;
@@ -285,6 +304,25 @@
                 addLazer(2, 7, OrientationDown, ColorYellow);
                 break;
                 
+            case LEVEL10:{
+                int level = 10;
+                addLazer(0, level, OrientationUp, ColorRed);
+                addLazer(1, level, OrientationUp, ColorOrange);
+                addLazer(2, level, OrientationUp, ColorYellow);
+                addLazer(3, level, OrientationUp, ColorGreen);
+                addLazer(4, level, OrientationUp, ColorBlue);
+                //other way
+                addLazer(9, level, OrientationUp, ColorRed);
+                addLazer(8, level, OrientationUp, ColorOrange);
+                addLazer(7, level, OrientationUp, ColorYellow);
+                addLazer(6, level, OrientationUp, ColorGreen);
+                addLazer(5, level, OrientationUp, ColorBlue);
+                break;}
+                
+            case LEVEL11:
+                addLazer(0, 0, OrientationRight, ColorRed);
+                break;
+                
             default:
                 [self.class errorUnknownLevel:self.levelIndex];
                 break;
@@ -351,6 +389,22 @@
                 addButton(2, 5, OrientationLeft, ColorYellow, [NSSet setWithObject:self.lazers[3]]);
                 break;
                 
+            case LEVEL10:
+                addButton(1, 6, OrientationTop, ColorOrange, [NSSet setWithObject:self.lazers[1]]);
+                addButton(2, 4, OrientationTop, ColorYellow, [NSSet setWithObject:self.lazers[2]]);
+                addButton(3, 3, OrientationTop, ColorGreen, [NSSet setWithObject:self.lazers[3]]);
+                addButton(4, 2, OrientationTop, ColorBlue, [NSSet setWithObject:self.lazers[4]]);
+                //other side
+                addButton(8, 6, OrientationTop, ColorOrange, [NSSet setWithObject:self.lazers[6]]);
+                addButton(7, 4, OrientationTop, ColorYellow, [NSSet setWithObject:self.lazers[7]]);
+                addButton(6, 3, OrientationTop, ColorGreen, [NSSet setWithObject:self.lazers[8]]);
+                addButton(5, 2, OrientationTop, ColorBlue, [NSSet setWithObject:self.lazers[9]]);
+                break;
+                
+            case LEVEL11:
+                
+                break;
+                
             default:
                 [self.class errorUnknownLevel:self.levelIndex];
                 break;
@@ -412,6 +466,15 @@
                 addGoal(7, 4, ColorBlue);
                 addGoal(3, 8, ColorYellow);
                 addGoal(9, 4, ColorRed);
+                break;
+                
+            case LEVEL10:
+                addGoal(1, 3, ColorGreen);
+                addGoal(8, 3, ColorGreen);
+                break;
+                
+            case LEVEL11:
+                
                 break;
                 
             default:
@@ -476,6 +539,13 @@
             case LEVEL9:
                 break;
                 
+            case LEVEL10:
+                break;
+                
+            case LEVEL11:
+                addMirror(3, 0, OrientationDiagonalTopToBottom, ColorWhite);
+                break;
+                
             default:
                 [self.class errorUnknownLevel:self.levelIndex];
                 break;
@@ -491,36 +561,10 @@
     NSString *challenge;
     
     switch (self.levelIndex) {
-            
-        case LEVEL1:
-            
-            break;
-            
-        case LEVEL2:
-            break;
-            
-        case LEVEL3:
-            
-            break;
-            
-        case LEVEL4:
-            
-            break;
-            
-        case LEVEL5:
-            
-            break;
+        
             
         case LEVEL6:
             challenge = CHALLENGE_DONT_USE_MIRRORS;
-            break;
-            
-        case LEVEL7:
-            
-            break;
-            
-        case LEVEL8:
-            
             break;
     }
     if (!challenge) {

@@ -17,9 +17,7 @@
 @implementation LMLevelPickerViewController
 
 - (IBAction)menu:(id)sender {
-    [self.presentingViewController dismissViewControllerAnimated:YES completion:^{
-        
-    }];
+    [self.presentingViewController dismissViewControllerAnimated:YES completion:nil];
 }
 
 - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
