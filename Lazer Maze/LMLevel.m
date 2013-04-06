@@ -16,27 +16,102 @@
 #import "LMGoal.h"
 
 //constants for level indices named with the level's order created
-//#define LEVEL4 8 means the fourth level created is the eight level in the game
 //this is so I don't have to change all occurances of all level indices when I reorder levels
-//comments after definition describe the level
+//in order that they are numbered, thanks to enum's auto-numbering
 
-#define LEVEL1 3 //first created! right angles, each lazer pushes the next button in turn.
-#define LEVEL2 4 //no mirrors, start by bouncing off of goal onto button
-#define LEVEL3 5 //blue and yellow point at each other in enclosed area
-#define LEVEL4 1 //criss-crossing red lazers
-#define LEVEL5 2 //enclosed red uses mirror to hit yellow. yellow rotates to hit goal
-#define LEVEL6 6 //red can hit either blue button. one blue activates 2 yellows to doubly activate the blue, leaving red free to activate other blue
-#define LEVEL7 7 //blue bounces off of goal and mirror and wall to hit yellow
-#define LEVEL8 8 //very similar to level2. Some colors changed. Button must be doubly activated.
-#define LEVEL9 9 //very simple, demonstrates how to hit goals and length differences
-#define LEVEL10 10 //shows off colors and lengths
-#define LEVEL11 11 //test mirrors
+enum LEVELS {
+    NO_LEVEL = 0,//go up from 0
+    LEVEL4, //criss-crossing red lazers
+    LEVEL15, //teach button
+    LEVEL12, //teach reflecting colors
+    LEVEL10, //shows off colors and lengths in symetrical pattern
+    LEVEL14, //simple level - mirror must be used to hit goal (teaches mirror)
+    LEVEL5, //enclosed red uses mirror to hit yellow. yellow rotates to hit goal. first white mirror
+    LEVEL9, //very simple, demonstrates how to hit goals and length differences
+    LEVEL11, //choose from many choices of buttons. Maze-like.
+    LEVEL13, //shooting gallery - blue lazer and lots of useless yellow/red mirrors
+    LEVEL1, //first created! right angles, each lazer pushes the next button in turn.
+    LEVEL3, //blue and yellow point at each other in enclosed area
+    LEVEL2, //no mirrors, start by bouncing off of goal onto button
+    LEVEL8, //very similar to level 2. Some colors changed. Button must be doubly activated.
+    LEVEL7, //blue bounces off of goal and mirror and wall to hit yellow
+    LEVEL6, //red can hit either blue button. one blue activates 2 yellows to doubly activate the blue, leaving red free to activate other blue
+};
 
 @interface LMLevel ()
 
 @end
 
 @implementation LMLevel
+
+
+- (NSString *)name {
+    NSString *name;
+    switch (self.levelIndex) {
+        case LEVEL1:
+            name = @"Roundabaout";
+            break;
+            
+        case LEVEL2:
+            name = @"Bouncy Circle";
+            break;
+            
+        case LEVEL3:
+            name = @"Face off";
+            break;
+            
+        case LEVEL4:
+            name = @"Criss-Cross";
+            break;
+            
+        case LEVEL5:
+            name = @"Indirect";
+            break;
+            
+        case LEVEL6:
+            name = @"Two Possibilities";
+            break;
+            
+        case LEVEL7:
+            name = @"Rebound";
+            break;
+            
+        case LEVEL8:
+            name = @"Same, Same";
+            break;
+            
+        case LEVEL9:
+            name = @"One-way";
+            break;
+            
+        case LEVEL10:
+            name = @"Suspension";
+            break;
+            
+        case LEVEL11:
+            name = @"All Roads";
+            break;
+            
+        case LEVEL12:
+            name = @"Reflections";
+            break;
+            
+        case LEVEL13:
+            name = @"Overload";
+            break;
+            
+        case LEVEL14:
+            name = @"Mirror, Mirror";
+            break;
+            
+        case LEVEL15:
+            name = @"Depressing";
+            break;
+            
+    }
+    return name;
+}
+
 
 @synthesize walls=_walls, lazers=_lazers, buttons=_buttons, mirrors=_mirrors, goals=_goals;
 
@@ -130,9 +205,7 @@
                 addWall(1, 0, OrientationTop);
                 addWall(1, 0, OrientationBottom);
                 addWall(0, 1, OrientationLeft);
-                addWall(0, 1, OrientationRight);
                 addWall(0, 2, OrientationLeft);
-                addWall(0, 2, OrientationRight);
                 addWall(2, 0, OrientationTop);
                 addWall(2, 0, OrientationBottom);
                 addWall(0, 2, OrientationBottom);
@@ -206,15 +279,174 @@
                 addWall(3, 3, OrientationTop);
                 addWall(4, 2, OrientationTop);
                 
-                //otherside
+                //other side
                 addWall(5, 2, OrientationTop);
                 addWall(6, 3, OrientationTop);
                 addWall(7, 4, OrientationTop);
                 addWall(8, 6, OrientationTop);
+                
+                //prevent yellow
+                addWall(1, 5, OrientationRight);
+                addWall(8, 5, OrientationLeft);
                 break;
                 
             case LEVEL11:
+                surroundBorder();
+                addWall(9, 11, OrientationTop);
+                addWall(8, 11, OrientationTop);
+                addWall(7, 11, OrientationTop);
+                addWall(5, 11, OrientationLeft);
                 
+                addWall(5, 10, OrientationLeft);
+                addWall(5, 10, OrientationTop);
+                addWall(5, 10, OrientationRight);
+                
+                addWall(6, 10, OrientationLeft);
+                addWall(6, 10, OrientationTop);
+                addWall(6, 10, OrientationRight);
+                
+                addWall(8, 10, OrientationTop);
+                addWall(8, 9, OrientationRight);
+                addWall(8, 9, OrientationTop);
+                
+                addWall(7, 9, OrientationTop);
+                addWall(6, 9, OrientationTop);
+                addWall(5, 9, OrientationTop);
+                
+                addWall(9, 8, OrientationTop);
+                addWall(8, 8, OrientationTop);
+                addWall(7, 8, OrientationTop);
+                addWall(6, 8, OrientationTop);
+                
+                addWall(4, 9, OrientationTop);
+                addWall(3, 10, OrientationRight);
+                addWall(3, 11, OrientationRight);
+                addWall(3, 10, OrientationLeft);
+                addWall(3, 11, OrientationLeft);
+                
+                addWall(3, 9, OrientationTop);
+                addWall(3, 9, OrientationLeft);
+                
+                //spiral
+                addWall(2, 9, OrientationTop);
+                addWall(1, 9, OrientationTop);
+                addWall(1, 9, OrientationLeft);
+                addWall(1, 10, OrientationLeft);
+                addWall(1, 10, OrientationDown);
+                addWall(1, 10, OrientationRight);
+                
+                addWall(0, 8, OrientationTop);
+                addWall(1, 8, OrientationTop);
+                addWall(2, 8, OrientationTop);
+                addWall(3, 8, OrientationTop);
+                addWall(4, 8, OrientationTop);
+                addWall(5, 8, OrientationTop);
+                addWall(5, 8, OrientationRight);
+                
+                addWall(4, 7, OrientationTop);
+                addWall(5, 7, OrientationTop);
+                addWall(6, 7, OrientationTop);
+                addWall(7, 7, OrientationTop);
+                addWall(8, 7, OrientationTop);
+                addWall(3, 7, OrientationTop);
+                addWall(1, 7, OrientationTop);
+                addWall(2, 7, OrientationRight);
+                addWall(1, 7, OrientationRight);
+                
+                addWall(4, 6, OrientationTop);
+                addWall(5, 6, OrientationTop);
+                addWall(6, 6, OrientationTop);
+                addWall(7, 6, OrientationTop);
+                addWall(8, 6, OrientationTop);
+                addWall(3, 6, OrientationTop);
+                addWall(2, 6, OrientationTop) ;
+                addWall(1, 6, OrientationTop);
+                addWall(0, 6, OrientationTop);
+                addWall(9, 6, OrientationTop);
+                
+                //enclose yellow
+                addWall(0, 5, OrientationRight);
+                addWall(0, 4, OrientationRight);
+                addWall(0, 3, OrientationRight);
+                addWall(0, 2, OrientationRight);
+                addWall(0, 1, OrientationRight);
+                addWall(1, 0, OrientationBottom);
+                addWall(2, 0, OrientationBottom);
+                addWall(2, 0, OrientationRight);
+                
+                //enclose green
+                addWall(2, 1, OrientationBottom);
+                addWall(3, 1, OrientationBottom);
+                addWall(3, 1, OrientationRight);
+                addWall(4, 0, OrientationBottom);
+                
+                addWall(1, 2, OrientationRight);
+                addWall(1, 3, OrientationRight);
+                addWall(1, 4, OrientationRight);
+                
+                addWall(2, 3, OrientationRight);
+                addWall(2, 4, OrientationRight);
+                addWall(2, 5, OrientationRight);
+                addWall(2, 2, OrientationRight);
+                
+                addWall(5, 0, OrientationBottom);
+                addWall(6, 0, OrientationBottom);
+                addWall(7, 0, OrientationBottom);
+                addWall(8, 0, OrientationBottom);
+                addWall(8, 0, OrientationRight);
+                
+                //yellow
+                addWall(9, 1, OrientationBottom);
+                addWall(8, 1, OrientationBottom);
+                addWall(7, 1, OrientationBottom);
+                addWall(6, 1, OrientationBottom);
+                addWall(5, 1, OrientationBottom);
+                addWall(4, 2, OrientationRight);
+                addWall(4, 2, OrientationBottom);
+                addWall(4, 2, OrientationLeft);
+                
+                //blue
+                addWall(9, 4, OrientationLeft);
+                addWall(9, 3, OrientationLeft);
+                addWall(8, 2, OrientationBottom);
+                addWall(7, 2, OrientationBottom);
+                addWall(6, 2, OrientationBottom);
+                addWall(5, 2, OrientationBottom);
+                addWall(8, 5, OrientationTop);
+                
+                addWall(7, 5, OrientationLeft);
+                addWall(7, 4, OrientationLeft);
+                addWall(7, 4, OrientationTop);
+                addWall(8, 4, OrientationTop);
+                
+                //orange
+                addWall(3, 3, OrientationRight);
+                addWall(3, 4, OrientationRight);
+                addWall(4, 4, OrientationBottom);
+                addWall(5, 4, OrientationBottom);
+                addWall(6, 4, OrientationBottom);
+                
+                //yellow
+                addWall(5, 4, OrientationTop);
+                addWall(6, 4, OrientationTop);
+                
+                break;
+                
+            case LEVEL12:
+                addWall(9, 4, OrientationRight);
+                break;
+                
+            case LEVEL13:
+                surroundBorder();
+                addWall(0, 5, OrientationTop);
+                break;
+                
+            case LEVEL14:
+                addWall(5, 6, OrientationTop);
+                break;
+                
+            case LEVEL15:
+                addWall(3, 7, OrientationRight);
                 break;
                 
             default:
@@ -320,7 +552,38 @@
                 break;}
                 
             case LEVEL11:
-                addLazer(0, 0, OrientationRight, ColorRed);
+                addLazer(9, 11, OrientationLeft, ColorRed);
+                addLazer(7, 10, OrientationRight, ColorYellow);
+                addLazer(8, 7, OrientationLeft, ColorBlue);
+                addLazer(2, 11, OrientationUp, ColorBlue);
+                addLazer(0, 5, OrientationUp, ColorYellow);
+                
+                addLazer(1, 1, OrientationDown, ColorGreen);
+                addLazer(9, 0, OrientationDown, ColorYellow);
+                addLazer(3, 2, OrientationDown, ColorOrange);
+                
+                addLazer(8, 5, OrientationLeft, ColorBlue);
+                
+                addLazer(8, 3, OrientationLeft, ColorYellow);
+                break;
+                
+            case LEVEL12:
+                addLazer(7, 4, OrientationTop, ColorRed);
+                addLazer(7, 10, OrientationLeft, ColorBlue);
+                break;
+                
+            case LEVEL13:
+                addLazer(0, 3, OrientationRight, ColorRed);
+                addLazer(5, 6, OrientationBottom, ColorBlue);
+                break;
+                
+            case LEVEL14:
+                addLazer(4, 8, OrientationTop, ColorRed);
+                break;
+                
+            case LEVEL15:
+                addLazer(1, 5, OrientationDown, ColorRed);
+                addLazer(5, 4, OrientationRight, ColorGreen);
                 break;
                 
             default:
@@ -402,7 +665,62 @@
                 break;
                 
             case LEVEL11:
+                addButton(6, 10, OrientationTop, ColorYellow, [NSSet setWithObject:self.lazers[1]]);
+                addButton(5, 10, OrientationRight, ColorBlue, [NSSet setWithObject:self.lazers[3]]);
                 
+                addButton(9, 9, OrientationRight, ColorRed, nil);
+                addButton(9, 9, OrientationLeft, ColorRed, nil);
+                addButton(6, 8, OrientationLeft, ColorBlue, [NSSet setWithObject:self.lazers[2]]);
+                
+                addButton(3, 11, OrientationBottom, ColorBlue, [NSSet setWithObject:self.lazers[3]]);
+                addButton(4, 11, OrientationBottom, ColorBlue, [NSSet setWithObject:self.lazers[2]]);
+                
+                addButton(6, 9, OrientationTop, ColorRed, nil);
+                addButton(6, 9, OrientationBottom, ColorRed, nil);
+                addButton(5, 9, OrientationTop, ColorRed, nil);
+                addButton(5, 9, OrientationBottom, ColorRed, nil);
+                
+                //spirals
+                addButton(2, 10, OrientationRight, ColorRed, nil);
+                addButton(2, 10, OrientationLeft, ColorRed, nil);
+                addButton(1, 10, OrientationLeft, ColorRed, nil);
+                addButton(1, 10, OrientationBottom, ColorRed, nil);
+                addButton(2, 9, OrientationRight, ColorRed, nil);
+                addButton(2, 9, OrientationTop, ColorRed, nil);
+                addButton(1, 9, OrientationLeft, ColorRed, nil);
+                addButton(1, 9, OrientationTop, ColorRed, nil);
+                
+                addButton(1, 10, OrientationRight, ColorYellow, [NSSet setWithObject:self.lazers[4]]);
+                addButton(5, 8, OrientationRight, ColorYellow, [NSSet setWithObject:self.lazers[4]]);
+                
+                addButton(2, 7, OrientationLeft, ColorYellow, [NSSet setWithObject:self.lazers[4]]);
+                addButton(1, 7, OrientationRight, ColorYellow, [NSSet setWithObject:self.lazers[4]]);
+                
+                addButton(2, 0, OrientationRight, ColorGreen, [NSSet setWithObject:self.lazers[5]]);
+                
+                addButton(2, 2, OrientationRight, ColorYellow, [NSSet setWithObject:self.lazers[6]]);
+                addButton(8, 0, OrientationRight, ColorBlue, [NSSet setWithObject:self.lazers[8]]);
+                
+                addButton(4, 2, OrientationBottom, ColorOrange, [NSSet setWithObject:self.lazers[7]]);
+                addButton(5, 2, OrientationLeft, ColorOrange, [NSSet setWithObject:self.lazers[7]]);
+                addButton(8, 4, OrientationBottom, ColorOrange, [NSSet setWithObject:self.lazers[7]]);
+                
+                addButton(6, 5, OrientationRight, ColorYellow, [NSSet setWithObject:self.lazers[9]]);
+                break;
+                
+            case LEVEL12:
+                addButton(9, 4, OrientationRight, ColorBlue, [NSSet setWithObject:self.lazers[1]]);
+                break;
+                
+            case LEVEL13:
+                addButton(0, 5, OrientationTop, ColorBlue, [NSSet setWithObject:self.lazers[1]]);
+                break;
+                
+            case LEVEL14:
+                break;
+                
+            case LEVEL15:
+                addButton(3, 7, OrientationRight, ColorGreen, [NSSet setWithObject:self.lazers[1]]);
                 break;
                 
             default:
@@ -434,7 +752,7 @@
                 break;
                 
             case LEVEL3:
-                addGoal(4, 5, ColorBlue);
+                addGoal(5, 5, ColorBlue);
                 addGoal(5, 3, ColorYellow);
                 break;
                 
@@ -474,7 +792,23 @@
                 break;
                 
             case LEVEL11:
+                addGoal(6, 4, ColorGreen);
+                break;
                 
+            case LEVEL12:
+                addGoal(7, 6, ColorRed);
+                break;
+                
+            case LEVEL13:
+                addGoal(0, 0, ColorRed);
+                break;
+                
+            case LEVEL14:
+                addGoal(5, 5, ColorOrange);
+                break;
+                
+            case LEVEL15:
+                addGoal(8, 10, ColorBlue);
                 break;
                 
             default:
@@ -509,8 +843,8 @@
                 
             case LEVEL3:
                 addMirror(0, 7, OrientationDiagonalBottomToTop, ColorWhite);
-                addMirror(2, 4, OrientationDiagonalTopToBottom, ColorRed);
-                addMirror(5, 4, OrientationDiagonalBottomToTop, ColorYellow);
+                addMirror(5, 4, OrientationDiagonalTopToBottom, ColorRed);
+                addMirror(2, 4, OrientationDiagonalBottomToTop, ColorYellow);
                 break;
                 
             case LEVEL4:
@@ -518,7 +852,7 @@
                 break;
                 
             case LEVEL5:
-                addMirror(8, 0, OrientationDiagonalBottomToTop, ColorRed);
+                addMirror(8, 0, OrientationDiagonalBottomToTop, ColorWhite);
                 break;
                 
             case LEVEL6:
@@ -544,6 +878,47 @@
                 
             case LEVEL11:
                 addMirror(3, 0, OrientationDiagonalTopToBottom, ColorWhite);
+                addMirror(4, 9, OrientationDiagonalBottomToTop, ColorWhite);
+                addMirror(9, 2, OrientationDiagonalBottomToTop, ColorWhite);
+                addMirror(3, 7, OrientationDiagonalBottomToTop, ColorWhite);
+                addMirror(4, 7, OrientationDiagonalBottomToTop, ColorWhite);
+                addMirror(2, 9, OrientationDiagonalBottomToTop, ColorWhite);
+                addMirror(2, 5, OrientationDiagonalBottomToTop, ColorWhite);
+                addMirror(8, 4, OrientationDiagonalBottomToTop, ColorWhite);
+                addMirror(0, 11, OrientationDiagonalBottomToTop, ColorWhite);
+                addMirror(0, 6, OrientationDiagonalBottomToTop, ColorWhite);
+                addMirror(2, 2, OrientationDiagonalBottomToTop, ColorWhite);
+                addMirror(9, 10, OrientationDiagonalBottomToTop, ColorWhite);
+                addMirror(3, 3, OrientationDiagonalBottomToTop, ColorWhite);
+                break;
+                
+            case LEVEL12:
+                
+                break;
+                
+            case LEVEL13://a shooting gallery, needs lots of fish
+                for (int column=1; column<=9; column++) {
+                    for (int row = 0; row<=11; row++) {
+                        if (!(row==6 && column==5)) {
+                            LMOrientation upOrDown = OrientationDiagonalBottomToTop;
+                            if (rand()%2) {
+                                upOrDown = OrientationDiagonalTopToBottom;
+                            }
+                            LMColor color = ColorYellow;
+                            if (rand()%2) {
+                                color = ColorRed;
+                            }
+                            addMirror(column, row, upOrDown, color);
+                        }
+                    }
+                }
+                break;
+                
+            case LEVEL14:
+                addMirror(3, 7, OrientationDiagonalTopToBottom, ColorRed);
+                break;
+                
+            case LEVEL15:
                 break;
                 
             default:
@@ -561,10 +936,19 @@
     NSString *challenge;
     
     switch (self.levelIndex) {
-        
+        case LEVEL1:
+            challenge=CHALLENGE_RIGHT_ANGLES;
+            break;
+        case LEVEL3:
+            challenge = CHALLENGE_RIGHT_ANGLES;
+            break;
             
         case LEVEL6:
             challenge = CHALLENGE_DONT_USE_MIRRORS;
+            break;
+            
+        case LEVEL11:
+            challenge=CHALLENGE_RIGHT_ANGLES;
             break;
     }
     if (!challenge) {
@@ -572,6 +956,72 @@
     }
     
     return challenge;
+}
+
+- (NSString *)instruction {
+    NSString *instruction;
+    
+    switch (self.levelIndex) {
+        case LEVEL12:
+            instruction = @"Law of Optics:\nRed objects reflect red beams.\nOnly absorbed beams will push buttons or activate goals.";
+            break;
+        
+        case LEVEL4:
+            instruction = @"Circles are goals. Hit them all with lazer beams.\nTap on a lazer to select it.\nDrag to direct it.\nDragging far from the center increases precision.";
+            break;
+            
+        case LEVEL14:
+            instruction = @"Mirrors reflect lazer beams.\nDrag on mirrors to move them.\nDrag elsewhere to rotate.\n";
+            break;
+            
+        case LEVEL5:
+            instruction = @"White mirrors reflect beams of all colors.";
+            break;
+            
+        case LEVEL15:
+            instruction = @"Use the green button to turn on the green lazer.";
+            break;
+            
+        case LEVEL13:
+            instruction = @"Lazer beams overload mirrors of higher wavelength.";
+    }
+    return instruction;
+}
+
+- (CGRect)rectForInstruction {
+    CGRect rect;
+    BOOL ipad = UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad;
+    
+    switch (self.levelIndex) {
+        case LEVEL12:
+            rect = CGRectMake(ipad ? 80 : 10, ipad?180:10, 200, 200);
+            break;
+            
+        case LEVEL4:
+            rect = CGRectMake(ipad ? 300:10, ipad ? 500:200, 300, 170);
+            break;
+            
+        case LEVEL14:
+            rect = CGRectMake(ipad?200:10, ipad?100:10, 300, 100);
+            break;
+            
+        case LEVEL5:
+            rect = CGRectMake(ipad?300:10, ipad?600:230, 300, 60);
+            break;
+            
+        case LEVEL15:
+            rect = CGRectMake(ipad?200:10, 10, 300, 80);
+            break;
+            
+        case LEVEL13:
+            rect = CGRectMake(10, ipad?600:230, 150, 140);
+            break;
+            
+        default:
+            rect = CGRectZero;
+            break;
+    }
+    return rect;
 }
 
 

@@ -6,6 +6,10 @@
 //  Copyright (c) 2012 Ship Shape. All rights reserved.
 //
 
+#import <QuartzCore/QuartzCore.h>
+
+#import "LMOptions.h"
+
 #import "LMViewController.h"
 #import "LMGame.h"
 #import "LMView.h"
@@ -76,11 +80,23 @@ static LMGBeamRay beamRayMake(CGPoint start, CGFloat angle) {
 
 @property (nonatomic, strong) NSArray *allChangingObjects;
 
-@property BOOL challengeActive;
+@property (nonatomic) BOOL challengeActive;
 
 @end
 
 @implementation LMViewController
+
+- (BOOL)grid {
+    return [LMOptions grid];
+}
+
+- (BOOL)colorBlind {
+    return YES;
+}
+
+- (void)setChallengeActive:(BOOL)challengeActive {
+    _challengeActive=challengeActive;
+}
 
 //randomizes rand() function
 + (void)randomize {
@@ -98,7 +114,7 @@ static LMGBeamRay beamRayMake(CGPoint start, CGFloat angle) {
 }
 
 - (IBAction)goToMenu:(id)sender {
-    if (sender) { //if pressed by button, not programmatically called
+    if ([sender superview]) { //if pressed by button on screen, not programmatically called
         [self checkpoint:@"Quit"];
     }
     
@@ -125,16 +141,34 @@ static LMGBeamRay beamRayMake(CGPoint start, CGFloat angle) {
 #define WIN_MESSAGE @"Congratulations, you won!"
 #define CHALLENGE_MESSAGE @"Congratulations, you won and completed the challenge!"
 
+- (void)checkChallengeActive {
+    if ([self rightAngles]) {
+        self.challengeActive=YES;
+        for (LMLazer *lazer in self.game.lazers) {
+            if (lazer.isOn) {
+                self.challengeActive=self.challengeActive&&isRightAngle(lazer.angle);
+            }
+        }
+        for (LMMirror *mirror in self.game.mirrors) {
+            self.challengeActive=self.challengeActive&&isRightAngle(mirror.angle+M_PI/4);
+        }
+    }
+}
+
 - (void)gameOver {
     //the user has won the game!
     if (!self.alert) { //don't put up more than one alert
+        
+        [self checkChallengeActive];
+        
         NSString *message = WIN_MESSAGE;
         if (self.challengeActive) {
             message = CHALLENGE_MESSAGE;
         }
+        
         UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"You Won!" message:message delegate:self cancelButtonTitle:nil otherButtonTitles:@"Play Again", @"Select Level", nil];
-        [alert show];
         self.alert=alert;
+        [self.alert show];
     }
 }
 
@@ -156,6 +190,7 @@ static LMGBeamRay beamRayMake(CGPoint start, CGFloat angle) {
     [self.game resetGame];
     [self.gameView setNeedsDisplay];
     [self resetChallenge];
+    [self setObjectCenters];
 }
 
 - (int)width {
@@ -215,18 +250,28 @@ static LMGBeamRay beamRayMake(CGPoint start, CGFloat angle) {
     [self.gameView update];
 }
 
-- (LMObject <LMSelectableObject> *)selectableObjectAtLocation:(LMLocation)location {
+#define MAX_DISTANCE_FROM_TOUCH 30
+#define IPAD_MAX_DISTANCE_FROM_TOUCH 60
+
+- (LMObject <LMSelectableObject> *)selectableObjectAtPoint:(CGPoint)point {
     LMObject <LMSelectableObject> *objectTapped;
+    short maxDistance = (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM())?IPAD_MAX_DISTANCE_FROM_TOUCH:MAX_DISTANCE_FROM_TOUCH;
+    double smallDistance = MAXFLOAT;//find object closest to tap
+    
     for (LMObject <LMSelectableObject> *object in [self.game selectableObjects]) {
-        if (object.location.horizontalIndex==location.horizontalIndex&&object.location.verticalIndex==location.verticalIndex) {
-            if (objectTapped) { //there is another object at this location
-                if ([object respondsToSelector:@selector(setCenterPoint:)]) {//object can be dragged
+        CGPoint centerPoint = [self centerOfObject:object];
+        CGFloat distance = CGPointDistance(point, centerPoint);
+        if (distance<=maxDistance && distance<=smallDistance) {
+            if (distance==smallDistance) {//there is another object at this location
+                if ([object respondsToSelector:@selector(setCenterPoint:)]) {
+                    //object can be dragged
                     //this new object is better than the old one, because it can be dragged away to free the old one for selectability.
                     objectTapped = object;
                 }
-            } else {//if no other object at this location (found so far), set objectTapped
+            } else {
                 objectTapped=object;
             }
+            smallDistance=distance;
         }
     }
     return objectTapped;
@@ -236,8 +281,7 @@ static LMGBeamRay beamRayMake(CGPoint start, CGFloat angle) {
     self.crosshairsRadius=0;
     UIView *view = tap.view;
     CGPoint point = [tap locationInView:view];
-    LMLocation location = [self locationOfPoint:point];
-    self.game.selectedObject=[self selectableObjectAtLocation:location];
+    self.game.selectedObject=[self selectableObjectAtPoint:point];
     [self hideInfoViewAnimated:YES];
     [self.gameView setNeedsDisplay];
 }
@@ -297,7 +341,7 @@ static double angleFromPointToPoint(CGPoint point1, CGPoint point2) {
     if (pan.state==UIGestureRecognizerStateBegan) {
         //find object at start of pan
         LMLocation startLocation = [self locationOfPoint:self.firstTouch];
-        LMObject <LMSelectableObject> *objectAtPoint = [self selectableObjectAtLocation:startLocation];
+        LMObject <LMSelectableObject> *objectAtPoint = [self selectableObjectAtPoint:self.firstTouch];
         
         if ([objectAtPoint respondsToSelector:@selector(setCenterPoint:)]) {//object can be moved
             self.moving=YES; //moving
@@ -351,10 +395,14 @@ static double angleFromPointToPoint(CGPoint point1, CGPoint point2) {
             self.crosshairsRadius=CGPointDistance(centerOfSelectedObject, end); //crosshairs should be at point touched
         }
         
-    //done. this may not get called before the end of the game
+    //done. this might not get called before the end of the game
     } else if (pan.state==UIGestureRecognizerStateEnded) {
         if (self.moving) {
-            self.game.selectedObject.location = [self locationOfPoint:self.game.selectedObject.centerPoint];
+            //if grid, snap to grid
+            if ([self grid]) {
+                self.game.selectedObject.location = [self locationOfPoint:self.game.selectedObject.centerPoint];
+                self.game.selectedObject.centerPoint = [self centerOfObject:self.game.selectedObject calculateFromLocation:YES];
+            }
         } else if (self.rotating) {
             self.crosshairsRadius=0;//reset to default
         }
@@ -430,10 +478,16 @@ static double angleFromPointToPoint(CGPoint point1, CGPoint point2) {
 
 - (void)viewDidAppear:(BOOL)animated {
     [self hideInfoViewAnimated:NO];//doesn't work in willappear, called too often in didlayoutsubviews
+    [UIView animateWithDuration:1 delay:.5 options:UIViewAnimationOptionCurveEaseInOut animations:^{
+        self.nameView.alpha=0;
+    } completion:^(BOOL c){
+        [self.nameView removeFromSuperview];
+    }];
     [super viewDidAppear:animated];
 }
 
 - (void)viewWillAppear:(BOOL)animated {
+    NSLog(@"Name View: %@", [self nameView]);//creates the nameview and puts it on screen
     self.objectPickerView.hidden=YES;
     [super viewWillAppear:animated];
 }
@@ -441,6 +495,53 @@ static double angleFromPointToPoint(CGPoint point1, CGPoint point2) {
 - (void)viewWillDisappear:(BOOL)animated {
     [[NSNotificationCenter defaultCenter] removeObserver:self];
     [super viewWillDisappear:animated];
+}
+
+- (UIView *)nameView {
+    if (!_nameView) {
+        NSString *name = [self.game.level name];
+        UITextView *nameView = [[UITextView alloc] initWithFrame:CGRectMake(0, 0, 300, 40)];
+        nameView.center=self.gameView.center;
+        [self.view addSubview:nameView];
+        nameView.text=name;
+        nameView.font=[UIFont systemFontOfSize:20];
+        nameView.textAlignment=NSTextAlignmentCenter;
+        
+        [[nameView layer] setBorderColor:[[UIColor whiteColor] CGColor]];
+        [[nameView layer] setBorderWidth:2.3];
+        [[nameView layer] setCornerRadius:15];
+        [nameView setClipsToBounds:YES];
+        _nameView=nameView;
+    }
+    return _nameView;
+}
+
+- (UIView *)instructionalView {
+    UITextView *view;
+    NSString * instruction = [self.game.level instruction];
+    if (instruction) {
+        view = [[UITextView alloc] initWithFrame:[self.game.level rectForInstruction]];
+        view.alpha=.7;
+        view.text=instruction;
+        view.textColor = [UIColor blackColor];
+        view.textAlignment=NSTextAlignmentCenter;
+        view.font = [UIFont systemFontOfSize:20];
+        view.backgroundColor = [UIColor whiteColor];
+        
+        [[view layer] setBorderColor:[[UIColor whiteColor] CGColor]];
+        [[view layer] setBorderWidth:2.3];
+        [[view layer] setCornerRadius:15];
+        [view setClipsToBounds:YES];
+    }
+    return view;
+}
+
+- (void)setObjectCenters {
+    for (LMObject *object in self.game.allObjects) {
+        if ([object respondsToSelector:@selector(setCenterPoint:)]) {
+            [(id)object setCenterPoint:[self centerOfObject:object calculateFromLocation:YES]];
+        }
+    }
 }
 
 - (void)viewDidLoad
@@ -460,13 +561,15 @@ static double angleFromPointToPoint(CGPoint point1, CGPoint point2) {
     self.gameView.interpreter=self;
     self.gameView.type=DisplayChanging;
     
-    
-    LMView *backgroundGameView = [[LMView alloc] initWithFrame:gameViewFrame];
-    backgroundGameView.type=DisplayBackground;
-    [self.view insertSubview:backgroundGameView belowSubview:self.gameView];
-    self.backgroundGameView=backgroundGameView;
-    self.backgroundGameView.interpreter=self;
-    self.backgroundGameView.backgroundColor=[UIColor clearColor];
+    //backgroundgameview is for grid
+    if ([self grid]) {
+        LMView *backgroundGameView = [[LMView alloc] initWithFrame:gameViewFrame];
+        backgroundGameView.type=DisplayBackground;
+        [self.view insertSubview:backgroundGameView belowSubview:self.gameView];
+        self.backgroundGameView=backgroundGameView;
+        self.backgroundGameView.interpreter=self;
+        self.backgroundGameView.backgroundColor=[UIColor clearColor];
+    }
     
     LMView *foregroundGameView = [[LMView alloc] initWithFrame:gameViewFrame];
     foregroundGameView.type=DisplayForeground;
@@ -475,6 +578,8 @@ static double angleFromPointToPoint(CGPoint point1, CGPoint point2) {
     self.foregroundGameView.interpreter=self;
     self.foregroundGameView.userInteractionEnabled=NO; //transmits touches
     self.foregroundGameView.backgroundColor=[UIColor clearColor];
+    
+    [self.foregroundGameView addSubview:[self instructionalView]];
     
     self.infoView.frame = CGRectMake(0, 0, totalWidth, totalHeight-gameViewHeight);
     double x = 100;
@@ -490,6 +595,8 @@ static double angleFromPointToPoint(CGPoint point1, CGPoint point2) {
     [self.backgroundGameView update];
     [self.foregroundGameView update];
     [self.objectPickerView load];
+    
+    [self setObjectCenters];
     
     [super viewDidLoad];
 	// Do any additional setup after loading the view, typically from a nib.
@@ -791,9 +898,10 @@ static CGPoint intersectionOfRectangleWithBeam(CGPoint line1, CGPoint line2, CGF
     return intersectionOfRectangleWithBeam(start, end, thickness, beam);
 }
 
-- (CGPoint)centerOfObject:(LMObject *)object {
-    if (self.moving && [object isEqual:self.game.selectedObject] && [object respondsToSelector:@selector(centerPoint)]) {
-        return self.game.selectedObject.centerPoint;
+//boolean calculate forces calculation
+- (CGPoint)centerOfObject:(LMObject *)object calculateFromLocation:(BOOL)calculate {
+    if ([object respondsToSelector:@selector(centerPoint)] && !calculate) {
+        return [(id)object centerPoint];
     }
     
     CGFloat unitWidth = [self unitWidth];
@@ -802,7 +910,9 @@ static CGPoint intersectionOfRectangleWithBeam(CGPoint line1, CGPoint line2, CGF
     return center;
 }
 
-
+- (CGPoint)centerOfObject:(LMObject *)object {
+    return [self centerOfObject:object calculateFromLocation:NO];
+}
 
 //returns point on edge of goal
 - (CGPoint)pointWhereBeam:(LMGBeamRay)beam hitsGoal:(LMGoal *)goal {
@@ -936,7 +1046,7 @@ static CGPoint intersectionOfRectangleWithBeam(CGPoint line1, CGPoint line2, CGF
     NSMutableSet *objectsTouched = [NSMutableSet setWithCapacity:allObjects.count];
     LMObject *touchedClosest;
     CGPoint pointOfTouch;
-    CGFloat distanceToTouch = 10000000;//big number. for any closer touches, reset this number
+    CGFloat distanceToTouch = MAXFLOAT;//big number. for any closer touches, reset this number
     
     for (LMObject *object in allObjects) {
         CGPoint point = [self pointWhereBeam:beam hitsObject:object];
@@ -999,13 +1109,12 @@ static CGPoint intersectionOfRectangleWithBeam(CGPoint line1, CGPoint line2, CGF
     if ([self color:color bounceOffColor:object.color]) {
         return;
     } else if ([object isMemberOfClass:[LMMirror class]]) {
-        if (color==ColorBlue) {//destroys red and yellow stuff
-            if (object.color==ColorYellow||object.color==ColorRed||object.color==ColorOrange||object.color==ColorGreen) {
-                [self destroyObject:object];
-                [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-                    [self.gameView update];
-                }];
-            }
+        //beam destroys mirrors with higher wavelength
+        if (color<object.color) {
+            [self destroyObject:object];
+            [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+                [self.gameView update];
+            }];
         }
         //otherwise beam does nothing. it is not powerful enough
     } else if ([object isMemberOfClass:[LMButton class]]) {
@@ -1054,6 +1163,11 @@ static CGPoint intersectionOfRectangleWithBeam(CGPoint line1, CGPoint line2, CGF
     }
 }
 
+static BOOL isRightAngle(double angle) {
+    double cosine = ABS(cos(angle));
+    return cosine<.001||(cosine>.999&&cosine<1.001);
+}
+
 //bounce an angle off of many objects at once
 - (double)reflectAngle:(double)angle offObjects:(NSSet *)objects atPoint:(CGPoint)point {
     //remove duplicates, a and a should not exist together
@@ -1076,6 +1190,10 @@ static CGPoint intersectionOfRectangleWithBeam(CGPoint line1, CGPoint line2, CGF
 #define GREEN_POWER 9
 #define ORANGE_POWER 7
 #define RED_POWER 5
+
+- (BOOL)rightAngles {
+    return [self.game.challenge isEqualToString:CHALLENGE_RIGHT_ANGLES];
+}
 
 - (NSArray *)pointListForLazer:(LMLazer *)lazer center:(CGPoint)center startAngle:(CGFloat)startAngle {//returns nsarray of lmpoints
     NSMutableArray *list = [NSMutableArray array];
@@ -1478,7 +1596,6 @@ static CGPoint centerOfRect(CGRect rect) {
         [paths addObject:path];
         [colors addObject:color];
     }
-    
     return @[[paths copy], [colors copy]];
 }
 

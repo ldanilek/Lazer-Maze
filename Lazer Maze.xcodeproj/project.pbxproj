@@ -38,6 +38,8 @@
 		9B5960481683ED630005CCBC /* LMGame.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B5960471683ED630005CCBC /* LMGame.m */; };
 		9B59604C1683F5140005CCBC /* LMView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B59604B1683F5140005CCBC /* LMView.m */; };
 		9B5E70741686444B005332F2 /* LMMirror.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B5E70731686444B005332F2 /* LMMirror.m */; };
+		9B7E68B4170F77C4006FFCDC /* LMOptionsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7E68B3170F77C4006FFCDC /* LMOptionsViewController.m */; };
+		9B7E68B7170F785C006FFCDC /* LMOptions.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7E68B6170F785C006FFCDC /* LMOptions.m */; };
 		9BCDB11D16B874DF00C4385F /* LMMenuViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BCDB11C16B874DF00C4385F /* LMMenuViewController.m */; };
 		9BCDB12016B8755000C4385F /* LMLevelPickerViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BCDB11F16B8755000C4385F /* LMLevelPickerViewController.m */; };
 		9BCDB12316B879A900C4385F /* LMLevel.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BCDB12216B879A900C4385F /* LMLevel.m */; };
@@ -102,6 +104,10 @@
 		9B59604B1683F5140005CCBC /* LMView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMView.m; sourceTree = "<group>"; };
 		9B5E70721686444B005332F2 /* LMMirror.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMMirror.h; sourceTree = "<group>"; };
 		9B5E70731686444B005332F2 /* LMMirror.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMMirror.m; sourceTree = "<group>"; };
+		9B7E68B2170F77C4006FFCDC /* LMOptionsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMOptionsViewController.h; sourceTree = "<group>"; };
+		9B7E68B3170F77C4006FFCDC /* LMOptionsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMOptionsViewController.m; sourceTree = "<group>"; };
+		9B7E68B5170F785B006FFCDC /* LMOptions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMOptions.h; sourceTree = "<group>"; };
+		9B7E68B6170F785C006FFCDC /* LMOptions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMOptions.m; sourceTree = "<group>"; };
 		9BCDB11B16B874DF00C4385F /* LMMenuViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMMenuViewController.h; sourceTree = "<group>"; };
 		9BCDB11C16B874DF00C4385F /* LMMenuViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMMenuViewController.m; sourceTree = "<group>"; };
 		9BCDB11E16B8755000C4385F /* LMLevelPickerViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMLevelPickerViewController.h; sourceTree = "<group>"; };
@@ -191,6 +197,10 @@
 				9BCDB11F16B8755000C4385F /* LMLevelPickerViewController.m */,
 				9B4F9A9E16B8D730009FA96F /* LMHowToViewController.h */,
 				9B4F9A9F16B8D731009FA96F /* LMHowToViewController.m */,
+				9B7E68B2170F77C4006FFCDC /* LMOptionsViewController.h */,
+				9B7E68B3170F77C4006FFCDC /* LMOptionsViewController.m */,
+				9B7E68B5170F785B006FFCDC /* LMOptions.h */,
+				9B7E68B6170F785C006FFCDC /* LMOptions.m */,
 				9B4F9A9416B8CFD2009FA96F /* TestFlightSDK1 */,
 				9BCDB11A16B874AC00C4385F /* Game */,
 				9B5960491683F00C0005CCBC /* Model */,
@@ -398,6 +408,8 @@
 				9BCDB12016B8755000C4385F /* LMLevelPickerViewController.m in Sources */,
 				9BCDB12316B879A900C4385F /* LMLevel.m in Sources */,
 				9B4F9AA016B8D731009FA96F /* LMHowToViewController.m in Sources */,
+				9B7E68B4170F77C4006FFCDC /* LMOptionsViewController.m in Sources */,
+				9B7E68B7170F785C006FFCDC /* LMOptions.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

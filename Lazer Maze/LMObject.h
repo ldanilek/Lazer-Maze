@@ -30,12 +30,13 @@ static BOOL LMOrientationIsHorizontal(LMOrientation orientation) {
     return orientation==OrientationBottom || orientation==OrientationTop;
 }
 
+//color can be identified by wavelength, in nanometers
 typedef enum {
-    ColorRed,
-    ColorBlue,
-    ColorYellow,
-    ColorOrange,
-    ColorGreen,
+    ColorRed = 650,
+    ColorBlue = 475,
+    ColorYellow = 570,
+    ColorOrange = 590,
+    ColorGreen = 510,
     
     ColorWhite,
     ColorBlack,

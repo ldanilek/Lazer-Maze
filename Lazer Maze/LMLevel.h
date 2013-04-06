@@ -10,12 +10,18 @@
 
 #define CHALLENGE_NONE @"No challenges"
 #define CHALLENGE_DONT_USE_MIRRORS @"Solve the level without rotating or moving any mirrors."
+#define CHALLENGE_RIGHT_ANGLES @"Solve level with all lazers at right angles"
 
 @interface LMLevel : NSObject
 
 - (id)initWithLevel:(int)levelIndex; //designated initializer
 
 @property (nonatomic) int levelIndex;//starts at 1
+
+//these are guaranteed to not change
+- (NSString *)instruction;
+- (CGRect)rectForInstruction;
+- (NSString *)name;//level name
 
 @property (strong, nonatomic, readonly) NSOrderedSet *walls;
 @property (strong, nonatomic, readonly) NSOrderedSet *lazers;

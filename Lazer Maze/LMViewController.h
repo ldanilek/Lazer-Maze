@@ -27,4 +27,6 @@
 
 @property (nonatomic, weak) IBOutlet UIButton *challengeButton;
 
+@property (nonatomic, weak) IBOutlet UIView *nameView;
+
 @end
