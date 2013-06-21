@@ -22,3 +22,10 @@
 
 #endif
 
+//randomizes rand() function
+static void randomize(void) {
+    int prettyHighRandomNumber = [NSDate timeIntervalSinceReferenceDate];
+    for (int iteration = 0; iteration<prettyHighRandomNumber%1000; iteration++) {
+        rand();
+    }
+}

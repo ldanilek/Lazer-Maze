@@ -18,10 +18,10 @@
     }
 }
 
-- (void)setDepressed:(BOOL)depressed {
-    if (depressed!=_depressed) {
-        _depressed=depressed;
-        if (depressed) {
+- (void)setActivated:(BOOL)activated {
+    if (activated!=_activated) {
+        _activated=activated;
+        if (activated) {
             for (LMObject <LMLinkableObject> * object in self.linkedObjects) {
                 [object turnOn];
             }

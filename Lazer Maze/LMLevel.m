@@ -21,6 +21,7 @@
 
 enum LEVELS {
     NO_LEVEL = 0,//go up from 0
+    LEVEL16,//simple lazer
     LEVEL4, //criss-crossing red lazers
     LEVEL15, //teach button
     LEVEL12, //teach reflecting colors
@@ -36,7 +37,10 @@ enum LEVELS {
     LEVEL8, //very similar to level 2. Some colors changed. Button must be doubly activated.
     LEVEL7, //blue bounces off of goal and mirror and wall to hit yellow
     LEVEL6, //red can hit either blue button. one blue activates 2 yellows to doubly activate the blue, leaving red free to activate other blue
+    LEVEL17, //
 };
+
+//Levels can be plist named Level%d.plist, actual displayed level
 
 @interface LMLevel ()
 
@@ -44,6 +48,12 @@ enum LEVELS {
 
 @implementation LMLevel
 
+- (NSDictionary *)levelFile {
+    NSString *levelName = [NSString stringWithFormat:@"Level%d.plist", self.levelIndex];
+    NSString *path = [[[NSBundle mainBundle] bundlePath] stringByAppendingPathComponent:levelName];
+    NSDictionary *file = [NSDictionary dictionaryWithContentsOfFile:path];
+    return file;
+}
 
 - (NSString *)name {
     NSString *name;
@@ -108,6 +118,10 @@ enum LEVELS {
             name = @"Depressing";
             break;
             
+        default: {
+            return [self levelFile][@"Name"];
+        }
+            
     }
     return name;
 }
@@ -122,6 +136,11 @@ enum LEVELS {
         void(^addWall)(unsigned int, unsigned int, LMOrientation) = ^(unsigned int x, unsigned int y, LMOrientation orientation) {
             LMWallSegment *wall = [[LMWallSegment alloc] initWithLocationX:x y:y atOrientation:orientation];
             [walls addObject:wall];
+        };
+        void(^addEncodedWall)(NSString *encodedWall) = ^(NSString *encodedWall) {
+            NSArray *parts = [encodedWall componentsSeparatedByString:@","];
+            
+            addWall([parts[0] intValue], [parts[1] intValue], LMOrientationMakeFromString(parts[2]));
         };
         
         //adds walls all around
@@ -450,8 +469,17 @@ enum LEVELS {
                 break;
                 
             default:
-                [self.class errorUnknownLevel:self.levelIndex];
+            {
+                NSDictionary *levelText = [self levelFile];
+                NSArray *encodedWalls = levelText[@"Walls"];
+                if ([levelText[@"Surround"] boolValue]) {
+                    surroundBorder();
+                }
+                for (NSString *encodedWall in encodedWalls) {
+                    addEncodedWall(encodedWall);
+                }
                 break;
+            }
         }
         
         _walls = [NSOrderedSet orderedSetWithArray:[walls copy]];
@@ -466,6 +494,11 @@ enum LEVELS {
         void(^addLazer)(unsigned int, unsigned int, LMOrientation, LMColor) = ^(unsigned int x, unsigned int y, LMOrientation orientation, LMColor color) {
             LMLazer *lazer = [[LMLazer alloc] initWithLocationX:x y:y atOrientation:orientation withColor:color];
             [lazers addObject:lazer];
+        };
+        void(^addEncodedLazer)(NSString *) = ^(NSString *encodedLazer) {
+            NSArray *parts = [encodedLazer componentsSeparatedByString:@","];
+            
+            addLazer([parts[0] intValue], [parts[1] intValue], LMOrientationMakeFromString(parts[2]), LMColorMakeFromString(parts[3]));
         };
         
         switch (self.levelIndex) {
@@ -587,13 +620,23 @@ enum LEVELS {
                 break;
                 
             default:
-                [self.class errorUnknownLevel:self.levelIndex];
+            {
+                NSDictionary *levelText = [self levelFile];
+                NSArray *encodedLazers = levelText[@"Lazers"];
+                for (NSString *encodedLazer in encodedLazers) {
+                    addEncodedLazer(encodedLazer);
+                }
                 break;
+            }
         }
         
         _lazers = [NSOrderedSet orderedSetWithArray:[lazers copy]];
     }
     return _lazers;
+}
+
+- (id)linkedObjectForString:(NSString *)encodedLink {
+    return self.lazers[[encodedLink intValue]];
 }
 
 - (NSOrderedSet *)buttons {
@@ -603,6 +646,18 @@ enum LEVELS {
             LMButton *button = [[LMButton alloc] initWithLocationX:x y:y atOrientation:orientation withColor:color];
             button.linkedObjects=linkedObjects;
             [buttons addObject:button];
+        };
+        void(^addEncodedButton)(NSString *) = ^(NSString *encodedButton) {
+            NSArray *parts = [encodedButton componentsSeparatedByString:@","];
+            NSSet *links = nil;
+            if (parts.count>=5) {//links
+                NSMutableSet *links = [NSMutableSet set];
+                for (int partsIndex=4; partsIndex<parts.count; partsIndex++) {
+                    [links addObject:[self linkedObjectForString:parts[partsIndex]]];
+                }
+                links = [links copy];
+            }
+            addButton([parts[0] intValue], [parts[1] intValue], LMOrientationMakeFromString(parts[2]), LMColorMakeFromString(parts[3]), links);
         };
         
         switch (self.levelIndex) {
@@ -705,7 +760,7 @@ enum LEVELS {
                 addButton(5, 2, OrientationLeft, ColorOrange, [NSSet setWithObject:self.lazers[7]]);
                 addButton(8, 4, OrientationBottom, ColorOrange, [NSSet setWithObject:self.lazers[7]]);
                 
-                addButton(6, 5, OrientationRight, ColorYellow, [NSSet setWithObject:self.lazers[9]]);
+                addButton(6, 5, OrientationRight, ColorYellow, [NSSet setWithObject:self.lazers[8]]);//nine
                 break;
                 
             case LEVEL12:
@@ -724,8 +779,15 @@ enum LEVELS {
                 break;
                 
             default:
-                [self.class errorUnknownLevel:self.levelIndex];
+            {
+                NSDictionary *levelText = [self levelFile];
+                NSArray *encodedButtons = levelText[@"Buttons"];
+                for (NSString *encodedButton in encodedButtons) {
+                    addEncodedButton(encodedButton);
+                }
                 break;
+            }
+
         }
         _buttons = [NSOrderedSet orderedSetWithArray:[buttons copy]];
     }
@@ -738,6 +800,11 @@ enum LEVELS {
         void(^addGoal)(unsigned int, unsigned int, LMColor) = ^(unsigned int x, unsigned int y, LMColor color) {
             LMGoal *goal = [[LMGoal alloc] initWithLocationX:x y:y atOrientation:OrientationCenter withColor:color];
             [goals addObject:goal];
+        };
+        void(^addEncodedGoal)(NSString *) = ^(NSString *encodedGoal) {
+            NSArray *parts = [encodedGoal componentsSeparatedByString:@","];
+            
+            addGoal([parts[0] intValue], [parts[1] intValue], LMColorMakeFromString(parts[2]));
         };
         
         switch (self.levelIndex) {
@@ -769,7 +836,6 @@ enum LEVELS {
                 addGoal(9, 11, ColorBlue);
                 addGoal(9, 0, ColorRed);
                 break;
-                
                 
             case LEVEL7:
                 addGoal(4, 3, ColorBlue);
@@ -812,8 +878,14 @@ enum LEVELS {
                 break;
                 
             default:
-                [self.class errorUnknownLevel:self.levelIndex];
+            {
+                NSDictionary *levelText = [self levelFile];
+                NSArray *encodedGoals = levelText[@"Goals"];
+                for (NSString *encodedGoal in encodedGoals) {
+                    addEncodedGoal(encodedGoal);
+                }
                 break;
+            }
         }
         _goals = [NSOrderedSet orderedSetWithArray:[goals copy]];
     }
@@ -827,6 +899,11 @@ enum LEVELS {
         void(^addMirror)(unsigned int, unsigned int, LMOrientation, LMColor) = ^(unsigned int x, unsigned int y, LMOrientation orientation, LMColor color) {
             LMMirror *mirror = [[LMMirror alloc] initWithLocationX:x y:y atOrientation:orientation withColor:color];
             [mirrors addObject:mirror];
+        };
+        void(^addEncodedMirror)(NSString *) = ^(NSString *encodedMirror) {
+            NSArray *parts = [encodedMirror componentsSeparatedByString:@","];
+            
+            addMirror([parts[0] intValue], [parts[1] intValue], LMOrientationMakeFromString(parts[2]), LMColorMakeFromString(parts[3]));
         };
         
         switch (self.levelIndex) {
@@ -922,8 +999,14 @@ enum LEVELS {
                 break;
                 
             default:
-                [self.class errorUnknownLevel:self.levelIndex];
+            {
+                NSDictionary *levelText = [self levelFile];
+                NSArray *encodedMirrors = levelText[@"Mirror"];
+                for (NSString *encodedMirror in encodedMirrors) {
+                    addEncodedMirror(encodedMirror);
+                }
                 break;
+            }
         }
         _mirrors = [[NSOrderedSet alloc] initWithArray:[mirrors copy]];
     }
@@ -950,6 +1033,10 @@ enum LEVELS {
         case LEVEL11:
             challenge=CHALLENGE_RIGHT_ANGLES;
             break;
+            
+        default:{
+            challenge = [self levelFile][@"Challenge"];
+        }
     }
     if (!challenge) {
         challenge = CHALLENGE_NONE;
@@ -984,6 +1071,11 @@ enum LEVELS {
             
         case LEVEL13:
             instruction = @"Lazer beams overload mirrors of higher wavelength.";
+            break;
+            
+        default: {
+            instruction = [self levelFile][@"Instruction"];
+        }
     }
     return instruction;
 }
@@ -1018,8 +1110,11 @@ enum LEVELS {
             break;
             
         default:
-            rect = CGRectZero;
-            break;
+        {
+            NSDictionary *level = [self levelFile];
+            NSString *rectString = ipad?level[@"Instruction Rect iPad"]:level[@"Instruction Rect"];
+            rect = CGRectFromString(rectString);
+        }
     }
     return rect;
 }

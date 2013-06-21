@@ -16,4 +16,6 @@
 @property (nonatomic) double angle;
 @property (atomic, getter = isOn) BOOL on;
 
+@property (nonatomic, weak) id objectTouched;//button or goal
+
 @end

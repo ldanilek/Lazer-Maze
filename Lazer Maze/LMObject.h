@@ -8,6 +8,20 @@
 
 #import <Foundation/Foundation.h>
 
+@interface NSString (Contains)
+
+- (BOOL)containsSubstring:(NSString *)sub;
+
+@end
+
+@implementation NSString (Contains)
+
+- (BOOL)containsSubstring:(NSString *)sub {
+    return [self rangeOfString:sub].length==sub.length;
+}
+
+@end
+
 typedef struct {
     unsigned int horizontalIndex;//zero is left
     unsigned int verticalIndex;//zero is top
@@ -21,13 +35,34 @@ typedef enum {
     OrientationDown,
     OrientationBottom=OrientationDown,
     OrientationCenter,
-    OrientationUniform,//like fog?
     OrientationDiagonalTopToBottom,//left to right
     OrientationDiagonalBottomToTop,//left to right
 } LMOrientation;
 
 static BOOL LMOrientationIsHorizontal(LMOrientation orientation) {
     return orientation==OrientationBottom || orientation==OrientationTop;
+}
+
+static LMOrientation LMOrientationMakeFromString(NSString *orientationString) {
+    NSString *lower = [orientationString lowercaseString];
+    if ([lower containsSubstring:@"diagonal"]||[lower containsSubstring:@"-"]||([lower containsSubstring:@"top"]&&[lower containsSubstring:@"bottom"])) {//diagonal
+        if ([lower rangeOfString:@"top"].location<[lower rangeOfString:@"bottom"].location) {
+            return OrientationDiagonalTopToBottom;
+        } else {
+            return OrientationDiagonalBottomToTop;
+        }
+    } else {//not diagonal
+        if ([lower containsSubstring:@"up"]||[lower containsSubstring:@"top"]) {
+            return OrientationUp;
+        } else if ([lower containsSubstring:@"down"]||[lower containsSubstring:@"bottom"]) {
+            return OrientationDown;
+        } else if ([lower containsSubstring:@"left"]) {
+            return OrientationLeft;
+        } else if ([lower containsSubstring:@"right"]) {
+            return OrientationRight;
+        }
+    }
+    return OrientationCenter;
 }
 
 //color can be identified by wavelength, in nanometers
@@ -44,6 +79,31 @@ typedef enum {
     ColorLightGray,
     ColorClear,
 } LMColor;
+
+static LMColor LMColorMakeFromString(NSString *colorString) {
+    NSString *lower = [colorString lowercaseString];
+    if ([lower containsSubstring:@"red"]) {
+        return ColorRed;
+    } else if ([lower containsSubstring:@"blue"]) {
+        return ColorBlue;
+    } else if ([lower containsSubstring:@"yellow"]) {
+        return ColorYellow;
+    } else if ([lower containsSubstring:@"orange"]) {
+        return ColorOrange;
+    } else if ([lower containsSubstring:@"green"]) {
+        return ColorGreen;
+    } else if ([lower containsSubstring:@"white"]) {
+        return ColorWhite;
+    } else if ([lower containsSubstring:@"black"]) {
+        return ColorBlack;
+    } else if ([lower containsSubstring:@"dark"]) {
+        return ColorDarkGray;
+    } else if ([lower containsSubstring:@"light"]) {
+        return ColorLightGray;
+    } else {
+        return ColorClear;
+    }
+}
 
 @protocol LMLinkableObject <NSObject>
 

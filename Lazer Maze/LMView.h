@@ -8,28 +8,39 @@
 
 #import <UIKit/UIKit.h>
 
+typedef enum {
+    DisplayHighlights,
+    DisplaySelected,
+    DisplayChanging,
+    DisplayUnchanging,
+    DisplayGrid,
+} ViewType;
+
+@class LMView;
+
 @protocol InterpreterProtocol <NSObject>
 
-- (NSArray *)changingPathColors;
-- (NSArray *)unchangingPathColors;
-- (NSArray *)backgroundPathColors;
-- (void)prepareForDrawing;
-- (UIBezierPath *)strokedPathForIndex:(int)n; //only if changing (this is the crosshairs and the beams)
+- (NSArray *)pathColorsForView:(LMView *)view;
+- (BOOL)shadowForIndex:(int)n;
+- (UIBezierPath *)strokedPathForView:(LMView *)view index:(int)n; //only if changing (this is the crosshairs and the beams)
 - (BOOL)gameIsOver;
+- (NSArray *)strokedPathColorsForView:(LMView *)view;
 
 @end
 
-typedef enum {
-    DisplayChanging,
-    DisplayForeground,
-    DisplayBackground
-} ViewType;
+
 
 @interface LMView : UIView
 
 @property (weak, nonatomic) IBOutlet id <InterpreterProtocol> interpreter;
 @property (nonatomic) ViewType type;
 
+@property (nonatomic, readonly, getter = isChanging) BOOL changing;
+@property BOOL hasDrawn;
+
 - (void)update;
+
+//designated initializer
+- (id)initWithFrame:(CGRect)frame type:(ViewType)type interpreter:(id <InterpreterProtocol>)interpreter;
 
 @end

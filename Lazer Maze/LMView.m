@@ -14,22 +14,28 @@
 
 @implementation LMView
 
+- (BOOL)isChanging {
+    return self.type==DisplaySelected||self.type==DisplayChanging;
+}
+
+- (id)initWithFrame:(CGRect)frame type:(ViewType)type interpreter:(id<InterpreterProtocol>)interpreter {
+    if (self = [super initWithFrame:frame]) {
+        self.type = type;
+        self.backgroundColor=[UIColor clearColor];
+        self.interpreter=interpreter;
+        self.userInteractionEnabled=NO;
+    }
+    return self;
+}
+
 - (void)update {
     if (![self.interpreter gameIsOver]) {
-        if (self.type==DisplayForeground) {
-            static BOOL hasDrawn = NO;
-            if (!hasDrawn) {
-                hasDrawn = YES;
-                [self setNeedsDisplay];
-            }
-        } else if (self.type==DisplayBackground) {
-            static BOOL hasDrawnB = NO;
-            if (!hasDrawnB) {
-                hasDrawnB = YES;
-                [self setNeedsDisplay];
-            }
-        } else {
+        if (self.changing) {
             [self setNeedsDisplay];
+        } else {
+            if (!self.hasDrawn) {
+                [self setNeedsDisplay];
+            }
         }
     }
 }
@@ -38,50 +44,31 @@
 // An empty implementation adversely affects performance during animation.
 - (void)drawRect:(CGRect)rect
 {
-    [self.interpreter prepareForDrawing];
-    
-    if (self.type==DisplayForeground) { //unchanging
+    NSArray *pathColors = [self.interpreter pathColorsForView:self];
+    NSArray *paths = pathColors[0];
+    NSArray *colors = pathColors[1];
+    for (int n=0; n<paths.count; n++) {
+        UIColor *color = colors[n];
+        UIBezierPath *path = paths[n];
+        [color set];
+        [path fill];
+        [path stroke];
         
-        NSArray *pathColors = [self.interpreter unchangingPathColors];
-        NSArray *paths = pathColors[0];
-        NSArray *colors = pathColors[1];
-        for (int n=0; n<paths.count; n++) {
-            UIColor *color = colors[n];
-            UIBezierPath *path = paths[n];
-            [color set];
-            [path fill];
-            [path stroke];
-        }
-        
-    //changing
-    } else if (self.type==DisplayBackground) {
-        
-        NSArray *pathColors = [self.interpreter backgroundPathColors];
-        NSArray *paths = pathColors[0];
-        NSArray *colors = pathColors[1];
-        for (int n=0; n<paths.count; n++) {
-            UIColor *color = colors[n];
-            UIBezierPath *path = paths[n];
-            [color set];
-            [path fill];
-            [path stroke];
-        }
-        
-    } else {
-    
-        NSArray *pathColors = [self.interpreter changingPathColors];
-        
-        NSArray *paths = pathColors[0];
-        NSArray *colors = pathColors[1];
-        for (int n=0; n<paths.count; n++) {
-            UIColor *color = colors[n];
-            UIBezierPath *path = paths[n];
-            [color set];
-            [path fill];
-            UIBezierPath *strokePath = [self.interpreter strokedPathForIndex:n];
-            [strokePath stroke];
-        }
+        UIBezierPath *strokePath = [self.interpreter strokedPathForView:self index:n];
+        [strokePath stroke];
     }
+    
+    pathColors = [self.interpreter strokedPathColorsForView:self];
+    paths = pathColors[0];
+    colors = pathColors[1];
+    for (int n=0; n<paths.count; n++) {
+        UIColor *color = colors[n];
+        UIBezierPath *path = paths[n];
+        [color set];
+        [path stroke];
+    }
+        
+    self.hasDrawn=YES;
 }
 
 

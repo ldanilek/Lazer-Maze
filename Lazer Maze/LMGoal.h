@@ -10,4 +10,6 @@
 
 @interface LMGoal : LMObject
 
+@property (nonatomic, getter = isActivated) BOOL activated;
+
 @end

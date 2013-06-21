@@ -50,4 +50,12 @@
     return [NSString stringWithFormat:@"Object at (%u, %u) orientation:%d color:%d", self.location.horizontalIndex, self.location.verticalIndex, self.orientation, self.color];
 }
 
+- (BOOL)isEqual:(LMObject *)object {
+    return [object isMemberOfClass:[self class]]&&self.location.horizontalIndex==object.location.horizontalIndex&&self.location.verticalIndex==object.location.verticalIndex&&self.orientation==object.orientation&&self.color==object.color;
+}
+
+- (NSUInteger)hash {
+    return self.location.horizontalIndex^self.location.verticalIndex^self.orientation^self.color^[NSStringFromClass(self.class) hash];
+}
+
 @end
