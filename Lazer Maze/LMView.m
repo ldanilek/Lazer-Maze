@@ -15,7 +15,7 @@
 @implementation LMView
 
 - (BOOL)isChanging {
-    return self.type==DisplaySelected||self.type==DisplayChanging;
+    return self.type==DisplaySelected||self.type==DisplayChanging||self.type==DisplayHighlights;
 }
 
 - (id)initWithFrame:(CGRect)frame type:(ViewType)type interpreter:(id<InterpreterProtocol>)interpreter {
@@ -52,7 +52,7 @@
         UIBezierPath *path = paths[n];
         [color set];
         [path fill];
-        [path stroke];
+        //[path stroke];
         
         UIBezierPath *strokePath = [self.interpreter strokedPathForView:self index:n];
         [strokePath stroke];

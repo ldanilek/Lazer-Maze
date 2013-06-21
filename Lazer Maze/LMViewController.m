@@ -195,6 +195,11 @@ static LMGBeamRay beamRayMake(CGPoint start, CGFloat angle) {
 - (void)reset {
     self.changingObjects=nil;
     self.selectedObject=nil;
+    for (id object in [self unchangingObjects]) {
+        if ([object respondsToSelector:@selector(setActivated:)]) {
+            [object setActivated:NO];
+        }
+    }
     [self.game resetGame];
     [self.gameView setNeedsDisplay];
     [self.unchangingView setNeedsDisplay];
@@ -203,6 +208,7 @@ static LMGBeamRay beamRayMake(CGPoint start, CGFloat angle) {
     [self presentName];
     [self fadeName];
     [self.selectedGameView setNeedsDisplay];
+    [self.highlightGameView setNeedsDisplay];
     [self resetChallenge];
     [self setObjectCenters];
 }
@@ -447,6 +453,7 @@ static double angleFromPointToPoint(CGPoint point1, CGPoint point2) {
 
 - (void)selectedObjectHasMovedOrRotated {
     [self.selectedGameView update];
+    [self.highlightGameView update];
 }
 
 - (LMGame *)game {
@@ -598,6 +605,12 @@ static double angleFromPointToPoint(CGPoint point1, CGPoint point2) {
     [self.view insertSubview:unchanging belowSubview:self.gameView];
     self.unchangingView=unchanging;
     
+    //highlights go under walls
+    LMView *highlighted = [[LMView alloc] initWithFrame:gameViewFrame type:DisplayHighlights interpreter:self];
+    [self.view insertSubview:highlighted belowSubview:self.unchangingView];
+    highlighted.alpha=.5;
+    self.highlightGameView=highlighted;
+    
     if ([self grid]) {
         LMView *gridView = [[LMView alloc] initWithFrame:gameViewFrame type:DisplayGrid interpreter:self];
         [self.view insertSubview:gridView belowSubview:self.unchangingView];
@@ -607,10 +620,6 @@ static double angleFromPointToPoint(CGPoint point1, CGPoint point2) {
     LMView *selected = [[LMView alloc] initWithFrame:gameViewFrame type:DisplaySelected interpreter:self];
     [self.view insertSubview:selected aboveSubview:self.gameView];
     self.selectedGameView=selected;
-    
-    LMView *highlighted = [[LMView alloc] initWithFrame:gameViewFrame type:DisplayHighlights interpreter:self];
-    [self.view insertSubview:highlighted aboveSubview:self.selectedGameView];
-    self.highlightGameView=highlighted;
 }
 
 - (void)viewDidLoad
@@ -638,6 +647,7 @@ static double angleFromPointToPoint(CGPoint point1, CGPoint point2) {
     [self.gameView update];
     [self.unchangingView update];
     [self.selectedGameView update];
+    [self.highlightGameView update];
     
     [self setObjectCenters];
     
@@ -1438,8 +1448,81 @@ static CGPoint centerOfRect(CGRect rect) {
         UIBezierPath *beam = [self beamPathForLazer:lazer center:[self centerOfObject:lazer] startAngle:lazer.angle];
         lazer.beam = beam;
     } else {
+        id untouched = lazer.objectTouched;
+        lazer.objectTouched=nil;
+        [self lazerRemovedFromObject:untouched];
         lazer.beam=nil;
     }
+}
+
+#define SELECTABLE_MIRROR_ANGLE M_PI_4
+
+#define GOAL_HIGHLIGHT 4
+#define BUTTON_HIGHLIGHT 3
+
+- (UIBezierPath *)highlightForObject:(LMObject *)object {
+    UIBezierPath *path;
+    
+    CGFloat unitWidth = [self unitWidth];
+    CGFloat unitHeight = [self unitHeight];
+    
+    if ([object isMemberOfClass:[LMButton class]]) {
+        LMButton *button = (LMButton *)object;
+        CGFloat buttonThickness = BUTTON_THICKNESS;
+        
+        CGFloat buttonLength = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() ? IPAD_BUTTON_LENGTH : BUTTON_LENGTH;
+        CGFloat x = unitWidth*button.location.horizontalIndex;
+        CGFloat y = unitHeight*button.location.verticalIndex;
+        
+        if (button.orientation==OrientationRight||button.orientation==OrientationLeft) {
+            //on the side
+            if (button.orientation==OrientationLeft) {
+                x+=WALL_THICKNESS/2.0;
+            } else {
+                x+=unitWidth;
+                x-=WALL_THICKNESS/2.0;
+                x-=buttonThickness;
+            }
+            
+            y+=unitHeight/2;
+            y-=buttonLength/2;
+            
+        } else {//top or bottom
+            if (button.orientation==OrientationTop) {
+                y+=WALL_THICKNESS/2.0;
+            } else {
+                y+=unitHeight;
+                y-=WALL_THICKNESS/2.0;
+                y-=buttonThickness;
+            }
+            
+            x+=unitWidth/2;
+            x-=buttonLength/2;
+        }
+        CGFloat width = buttonLength;
+        CGFloat height = buttonThickness;
+        if (button.orientation==OrientationRight||button.orientation==OrientationLeft) {
+            width=buttonThickness;
+            height=buttonLength;
+        }
+        
+        CGRect buttonRect = CGRectMake(x-BUTTON_HIGHLIGHT, y-BUTTON_HIGHLIGHT, width+2*BUTTON_HIGHLIGHT, height+2*BUTTON_HIGHLIGHT);
+        path = [UIBezierPath bezierPathWithRect:buttonRect];
+        
+    } else if ([object isMemberOfClass:[LMGoal class]]) {
+        LMGoal *goal = (LMGoal *)object;
+        CGFloat x = unitWidth*(goal.location.horizontalIndex+.5);
+        CGFloat y = unitHeight*(goal.location.verticalIndex+.5);
+        double radius = GOAL_RADIUS;
+        if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+            radius = IPAD_GOAL_RADIUS;
+        }
+        radius+=GOAL_RADIUS;
+        CGPoint center = CGPointMake(x, y);
+        path = [UIBezierPath bezierPathWithArcCenter:center radius:radius startAngle:0 endAngle:2*M_PI clockwise:YES];
+    }
+    
+    return path;
 }
 
 - (UIBezierPath *)pathForObject:(id)object {
@@ -1485,7 +1568,6 @@ static CGPoint centerOfRect(CGRect rect) {
             path.lineJoinStyle=kCGLineCapRound;
         
         } else if ([object isMemberOfClass:[LMMirror class]]) {
-#define SELECTABLE_MIRROR_ANGLE (M_PI/4)
             
             LMMirror *mirror = object;
             CGPoint center = [self centerOfObject:mirror];
@@ -1636,12 +1718,7 @@ static CGPoint centerOfRect(CGRect rect) {
             id object = [self changingObjects][n];
             if ([object isKindOfClass:[LMLazer class]]) {
                 if ([object isOn]) {
-                    UIBezierPath *beam = [object beam];
-                    if (!path) {
-                        path = beam;
-                    } else {
-                        [path appendPath:beam];
-                    }
+                    path = [object beam];
                 }
             }
         }
@@ -1680,18 +1757,19 @@ static CGPoint centerOfRect(CGRect rect) {
 }
 
 - (NSArray *)highlightPathColors {
-#warning HIGHLIGHTS
-    NSArray *objects = [self changingObjects];
+    NSArray *objects = [self unchangingObjects];
     NSMutableArray *paths = [NSMutableArray arrayWithCapacity:objects.count];
     NSMutableArray *colors = [NSMutableArray arrayWithCapacity:objects.count];
     
     for (LMObject *object in objects) {
-        UIBezierPath *path = [self pathForObject:object];
-        UIColor *color = [self colorForObject:object];
-        [paths addObject:path];
-        [colors addObject:color];
+        if ([object respondsToSelector:@selector(isActivated)] && [(id)object isActivated]) {
+            UIBezierPath *path = [self highlightForObject:object];
+            UIColor *color = [self colorForObject:object];
+            [paths addObject:path];
+            [colors addObject:color];
+        }
     }
-    return nil;//@[[paths copy], [colors copy]];
+    return @[[paths copy], [colors copy]];
 }
 
 //grid paths
