@@ -25,10 +25,10 @@ enum LEVELS {
     LEVEL4, //criss-crossing red lazers
     LEVEL15, //teach button
     LEVEL12, //teach reflecting colors
+    LEVEL9, //very simple, demonstrates how to hit goals and length differences
     LEVEL10, //shows off colors and lengths in symetrical pattern
     LEVEL14, //simple level - mirror must be used to hit goal (teaches mirror)
     LEVEL5, //enclosed red uses mirror to hit yellow. yellow rotates to hit goal. first white mirror
-    LEVEL9, //very simple, demonstrates how to hit goals and length differences
     LEVEL11, //choose from many choices of buttons. Maze-like.
     LEVEL13, //shooting gallery - blue lazer and lots of useless yellow/red mirrors
     LEVEL1, //first created! right angles, each lazer pushes the next button in turn.
@@ -461,7 +461,7 @@ enum LEVELS {
                 break;
                 
             case LEVEL14:
-                addWall(5, 6, OrientationTop);
+                addWall(5, 8, OrientationLeft);
                 break;
                 
             case LEVEL15:
@@ -760,7 +760,7 @@ enum LEVELS {
                 addButton(5, 2, OrientationLeft, ColorOrange, [NSSet setWithObject:self.lazers[7]]);
                 addButton(8, 4, OrientationBottom, ColorOrange, [NSSet setWithObject:self.lazers[7]]);
                 
-                addButton(6, 5, OrientationRight, ColorYellow, [NSSet setWithObject:self.lazers[8]]);//nine
+                addButton(6, 5, OrientationRight, ColorYellow, [NSSet setWithObject:self.lazers[9]]);
                 break;
                 
             case LEVEL12:
@@ -870,7 +870,7 @@ enum LEVELS {
                 break;
                 
             case LEVEL14:
-                addGoal(5, 5, ColorOrange);
+                addGoal(5, 8, ColorOrange);
                 break;
                 
             case LEVEL15:
@@ -1032,6 +1032,10 @@ enum LEVELS {
             
         case LEVEL11:
             challenge=CHALLENGE_RIGHT_ANGLES;
+            break;
+            
+        case LEVEL14:
+            challenge=CHALLENGE_DONT_ROTATE_MIRRORS;
             break;
             
         default:{

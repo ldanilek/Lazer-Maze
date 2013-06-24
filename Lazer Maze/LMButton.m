@@ -10,6 +10,10 @@
 
 @implementation LMButton
 
+- (BOOL)absorbtionDoesSomething {
+    return YES;
+}
+
 - (double)reflectingAngle {
     if (self.orientation==OrientationBottom||self.orientation==OrientationTop) {
         return 0;

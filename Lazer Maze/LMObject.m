@@ -10,6 +10,10 @@
 
 @implementation LMObject
 
+- (BOOL)absorbtionDoesSomething {
+    return NO;
+}
+
 - (id)initWithLocationX:(unsigned int)x y:(unsigned int)y atOrientation:(LMOrientation)orientation {
     if (self=[self init]) {
         LMLocation location;

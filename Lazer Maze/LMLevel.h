@@ -10,6 +10,7 @@
 
 #define CHALLENGE_NONE @"No challenges"
 #define CHALLENGE_DONT_USE_MIRRORS @"Solve the level without rotating or moving any mirrors."
+#define CHALLENGE_DONT_ROTATE_MIRRORS @"Solve the level without rotating any mirrors."
 #define CHALLENGE_RIGHT_ANGLES @"Solve level with all lazers at right angles"
 
 @interface LMLevel : NSObject

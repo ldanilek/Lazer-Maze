@@ -44,11 +44,16 @@
 // An empty implementation adversely affects performance during animation.
 - (void)drawRect:(CGRect)rect
 {
+    CGContextRef context = UIGraphicsGetCurrentContext();
+    
     NSArray *pathColors = [self.interpreter pathColorsForView:self];
     NSArray *paths = pathColors[0];
     NSArray *colors = pathColors[1];
     for (int n=0; n<paths.count; n++) {
         UIColor *color = colors[n];
+        if (self.type==DisplayHighlights) {
+            CGContextSetShadowWithColor(context, CGSizeZero, 3, [color CGColor]);
+        }
         UIBezierPath *path = paths[n];
         [color set];
         [path fill];

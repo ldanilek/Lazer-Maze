@@ -21,7 +21,6 @@ typedef enum {
 @protocol InterpreterProtocol <NSObject>
 
 - (NSArray *)pathColorsForView:(LMView *)view;
-- (BOOL)shadowForIndex:(int)n;
 - (UIBezierPath *)strokedPathForView:(LMView *)view index:(int)n; //only if changing (this is the crosshairs and the beams)
 - (BOOL)gameIsOver;
 - (NSArray *)strokedPathColorsForView:(LMView *)view;
