@@ -51,7 +51,7 @@
 }
 
 - (NSString *)description {
-    return [NSString stringWithFormat:@"Object at (%u, %u) orientation:%d color:%d", self.location.horizontalIndex, self.location.verticalIndex, self.orientation, self.color];
+    return [NSString stringWithFormat:@"%@ at (%u, %u) orientation:%d color:%d", NSStringFromClass(self.class), self.location.horizontalIndex, self.location.verticalIndex, self.orientation, self.color];
 }
 
 - (BOOL)isEqual:(LMObject *)object {

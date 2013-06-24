@@ -651,11 +651,11 @@ enum LEVELS {
             NSArray *parts = [encodedButton componentsSeparatedByString:@","];
             NSSet *links = nil;
             if (parts.count>=5) {//links
-                NSMutableSet *links = [NSMutableSet set];
+                NSMutableSet *linksm = [NSMutableSet set];
                 for (int partsIndex=4; partsIndex<parts.count; partsIndex++) {
-                    [links addObject:[self linkedObjectForString:parts[partsIndex]]];
+                    [linksm addObject:[self linkedObjectForString:parts[partsIndex]]];
                 }
-                links = [links copy];
+                links = [linksm copy];
             }
             addButton([parts[0] intValue], [parts[1] intValue], LMOrientationMakeFromString(parts[2]), LMColorMakeFromString(parts[3]), links);
         };

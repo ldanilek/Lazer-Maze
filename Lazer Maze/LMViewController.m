@@ -1273,6 +1273,8 @@ static CGPoint intersectionOfRectangleWithBeam(CGPoint line1, CGPoint line2, CGF
     [self.highlightGameView setNeedsDisplay];
 }
 
+#define LINE_WIDTH 2
+
 - (UIBezierPath *)beamPathForLazer:(LMLazer *)lazer center:(CGPoint)center startAngle:(CGFloat)startAngle {
     id previousTouchedObject = lazer.objectTouched;
     NSArray *points = [self pointListForLazer:lazer center:center startAngle:startAngle];
@@ -1288,6 +1290,13 @@ static CGPoint intersectionOfRectangleWithBeam(CGPoint line1, CGPoint line2, CGF
         CGPoint point = lmPoint.point;
         [path addLineToPoint:point];
     }
+#define PIXEL_WIDTH 0
+    CGFloat lineWidth = LINE_WIDTH;
+    if (PIXEL_WIDTH) {
+        lineWidth = 1/self.gameView.contentScaleFactor;
+    }
+    [path setLineWidth:lineWidth];
+    
     path.lineJoinStyle=kCGLineJoinBevel;
     path.lineCapStyle=kCGLineCapRound;
     return path;
@@ -1512,7 +1521,7 @@ static CGPoint centerOfRect(CGRect rect) {
     [path moveToPoint:CGPointMake(0, -1*radius)];
     [path addLineToPoint:CGPointMake(0, -1*radius+length)];
     
-    path.lineWidth=3;
+    path.lineWidth=LINE_WIDTH;
     
     return path;
 }
@@ -1734,13 +1743,6 @@ static CGPoint centerOfRect(CGRect rect) {
             path = [UIBezierPath bezierPathWithArcCenter:center radius:radius startAngle:0 endAngle:2*M_PI clockwise:YES];
         }
     }
-    
-#define PIXEL_WIDTH 0
-    CGFloat lineWidth = 1;
-    if (PIXEL_WIDTH) {
-        lineWidth = 1/self.gameView.contentScaleFactor;
-    }
-    [path setLineWidth:lineWidth];
     
     path.lineCapStyle=kCGLineCapRound;
     return path;
