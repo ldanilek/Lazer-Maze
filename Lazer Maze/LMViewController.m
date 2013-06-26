@@ -192,6 +192,10 @@ static LMGBeamRay beamRayMake(CGPoint start, CGFloat angle) {
     }
 }
 
+- (UIView *)instructionSuperview {
+    return self.selectedGameView;
+}
+
 - (void)reset {
     self.changingObjects=nil;
     self.selectedObject=nil;
@@ -203,8 +207,8 @@ static LMGBeamRay beamRayMake(CGPoint start, CGFloat angle) {
     [self.game resetGame];
     [self.gameView setNeedsDisplay];
     [self.unchangingView setNeedsDisplay];
-    [self.selectedGameView.subviews makeObjectsPerformSelector:@selector(removeFromSuperview)];//remove instructional views
-    [self.selectedGameView addSubview:[self instructionalView]];//put them back
+    [self.instructionSuperview.subviews makeObjectsPerformSelector:@selector(removeFromSuperview)];//remove instructional views
+    [self.instructionSuperview addSubview:[self instructionalView]];//put them back
     [self presentName];
     [self fadeName];
     [self.selectedGameView setNeedsDisplay];
@@ -300,7 +304,7 @@ static LMGBeamRay beamRayMake(CGPoint start, CGFloat angle) {
 }
 
 - (IBAction)tapOnView:(UITapGestureRecognizer *)tap {
-    UIView *instructionalView = [self.selectedGameView.subviews lastObject];
+    UIView *instructionalView = [self.instructionSuperview.subviews lastObject];
     if (instructionalView && CGRectContainsPoint(instructionalView.bounds, [tap locationInView:instructionalView])) {
         [UIView animateWithDuration:1 animations:^{
             [instructionalView setAlpha:0];
@@ -591,6 +595,7 @@ static double angleFromPointToPoint(CGPoint point1, CGPoint point2) {
         view.textAlignment=NSTextAlignmentCenter;
         view.font = [UIFont systemFontOfSize:20];
         view.backgroundColor = [UIColor whiteColor];
+        view.userInteractionEnabled=NO;
         
         [[view layer] setBorderColor:[[UIColor whiteColor] CGColor]];
         [[view layer] setBorderWidth:2.3];
@@ -619,26 +624,30 @@ static double angleFromPointToPoint(CGPoint point1, CGPoint point2) {
     self.gameView.interpreter=self;
     self.gameView.type=DisplayChanging;
     self.gameView.backgroundColor=[UIColor clearColor];
+    //self.gameView.hidden=YES;
     
     LMView *unchanging = [[LMView alloc] initWithFrame:gameViewFrame type:DisplayUnchanging interpreter:self];
     [self.view insertSubview:unchanging belowSubview:self.gameView];
     self.unchangingView=unchanging;
+    //unchanging.hidden=YES;
     
     //highlights go under walls
     LMView *highlighted = [[LMView alloc] initWithFrame:gameViewFrame type:DisplayHighlights interpreter:self];
     [self.view insertSubview:highlighted belowSubview:self.unchangingView];
     highlighted.alpha=.5;
     self.highlightGameView=highlighted;
+    //highlighted.hidden=YES;
     
     if ([self grid]) {
         LMView *gridView = [[LMView alloc] initWithFrame:gameViewFrame type:DisplayGrid interpreter:self];
-        [self.view insertSubview:gridView belowSubview:self.unchangingView];
+        [self.view insertSubview:gridView belowSubview:self.highlightGameView];
         self.gridView=gridView;
     }
     
     LMView *selected = [[LMView alloc] initWithFrame:gameViewFrame type:DisplaySelected interpreter:self];
     [self.view insertSubview:selected aboveSubview:self.gameView];
     self.selectedGameView=selected;
+    //selected.hidden=YES;
 }
 
 - (void)viewDidLoad
@@ -655,7 +664,7 @@ static double angleFromPointToPoint(CGPoint point1, CGPoint point2) {
     self.view.backgroundColor=[UIColor blackColor];
     self.gameView.backgroundColor=[UIColor clearColor];
     
-    [self.selectedGameView addSubview:[self instructionalView]];
+    [self.instructionSuperview addSubview:[self instructionalView]];
     
     self.infoView.frame = CGRectMake(0, 0, totalWidth, totalHeight-gameViewHeight);
     
@@ -665,13 +674,13 @@ static double angleFromPointToPoint(CGPoint point1, CGPoint point2) {
     
     [self.gameView update];
     [self.unchangingView update];
+    [self.gridView update];
     [self.selectedGameView update];
     [self.highlightGameView update];
     
     [self setObjectCenters];
     
     [super viewDidLoad];
-	// Do any additional setup after loading the view, typically from a nib.
 }
 
 - (void)didReceiveMemoryWarning
@@ -1772,9 +1781,11 @@ static CGPoint centerOfRect(CGRect rect) {
 }
 
 - (NSArray *)strokedPathColorsForView:(LMView *)view {
-    NSMutableArray *paths = [NSMutableArray array];
-    NSMutableArray *colors = [NSMutableArray array];
+    NSMutableArray *paths;
+    NSMutableArray *colors;
     if (view.type==DisplaySelected && ([self.selectedObject isKindOfClass:[LMMirror class]]/* || [self.selectedObject isKindOfClass:[LMLazer class]]*/)) {//when mirror (or lazer, maybe) is selected, beams must be constantly changing
+        paths = [NSMutableArray array];
+        colors = [NSMutableArray array];
         for (LMLazer *lazer in self.game.lazers) {
             [self setBeamForLazer:lazer];
             if (lazer.beam) {
@@ -1783,7 +1794,10 @@ static CGPoint centerOfRect(CGRect rect) {
             }
         }
     }
-    return @[[paths copy], [colors copy]];
+    if (view.type==DisplayGrid) {
+        return [self gridPathColors];
+    }
+    return paths?@[[paths copy], [colors copy]]:nil;
 }
 
 - (UIBezierPath *)strokedPathForView:(LMView *)view index:(int)n {
@@ -1826,7 +1840,7 @@ static CGPoint centerOfRect(CGRect rect) {
             break;
             
         case DisplayGrid:
-            return [self gridPathColors];
+            return nil;//[self gridPathColors]; (stroke intead)
             break;
             
         case DisplayUnchanging:
@@ -1866,7 +1880,7 @@ static CGPoint centerOfRect(CGRect rect) {
     NSMutableArray *colors = [NSMutableArray arrayWithCapacity:paths.count];
     
     for (id path in paths) {
-        [colors addObject:[UIColor darkGrayColor]];
+        [colors addObject:[UIColor darkGrayColor]];//dark gray
     }
     
     return @[[paths copy], [colors copy]];

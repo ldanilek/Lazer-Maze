@@ -35,6 +35,8 @@
         } else {
             if (!self.hasDrawn) {
                 [self setNeedsDisplay];
+            } else {
+                NSLog(@"don't update");
             }
         }
     }

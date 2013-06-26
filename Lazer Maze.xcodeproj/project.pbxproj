@@ -7,15 +7,16 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		9B1266C01742F29C00436EA1 /* Level17.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9B1266BF1742F29C00436EA1 /* Level17.plist */; };
+		9B1266C01742F29C00436EA1 /* Level18.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9B1266BF1742F29C00436EA1 /* Level18.plist */; };
 		9B17912D1698BAD80044E375 /* LMGoal.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B17912C1698BAD80044E375 /* LMGoal.m */; };
 		9B2389F31693589B00492E2D /* LMButton.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B2389F21693589B00492E2D /* LMButton.m */; };
-		9B4A120C177898C9001E03BD /* Level18.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9B4A120B177898C9001E03BD /* Level18.plist */; };
+		9B4A120C177898C9001E03BD /* Level19.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9B4A120B177898C9001E03BD /* Level19.plist */; };
 		9B4F9A9916B8CFD2009FA96F /* libTestFlight.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B4F9A9516B8CFD2009FA96F /* libTestFlight.a */; };
 		9B4F9A9A16B8CFD2009FA96F /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 9B4F9A9616B8CFD2009FA96F /* README.md */; };
 		9B4F9A9B16B8CFD2009FA96F /* release_notes.md in Resources */ = {isa = PBXBuildFile; fileRef = 9B4F9A9716B8CFD2009FA96F /* release_notes.md */; };
 		9B4F9A9D16B8D01F009FA96F /* libz.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B4F9A9C16B8D01E009FA96F /* libz.dylib */; };
 		9B4F9AA016B8D731009FA96F /* LMHowToViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B4F9A9F16B8D731009FA96F /* LMHowToViewController.m */; };
+		9B5077C4177B51AE004FB5C2 /* Level3.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9B5077C3177B51AE004FB5C2 /* Level3.plist */; };
 		9B5960001683E49B0005CCBC /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B595FFF1683E49B0005CCBC /* UIKit.framework */; };
 		9B5960021683E49B0005CCBC /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B5960011683E49B0005CCBC /* Foundation.framework */; };
 		9B5960041683E49B0005CCBC /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B5960031683E49B0005CCBC /* CoreGraphics.framework */; };
@@ -58,12 +59,12 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		9B1266BF1742F29C00436EA1 /* Level17.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Level17.plist; sourceTree = "<group>"; };
+		9B1266BF1742F29C00436EA1 /* Level18.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Level18.plist; sourceTree = "<group>"; };
 		9B17912B1698BAD80044E375 /* LMGoal.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMGoal.h; sourceTree = "<group>"; };
 		9B17912C1698BAD80044E375 /* LMGoal.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMGoal.m; sourceTree = "<group>"; };
 		9B2389F11693589B00492E2D /* LMButton.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMButton.h; sourceTree = "<group>"; };
 		9B2389F21693589B00492E2D /* LMButton.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMButton.m; sourceTree = "<group>"; };
-		9B4A120B177898C9001E03BD /* Level18.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Level18.plist; sourceTree = "<group>"; };
+		9B4A120B177898C9001E03BD /* Level19.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Level19.plist; sourceTree = "<group>"; };
 		9B4F9A9516B8CFD2009FA96F /* libTestFlight.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libTestFlight.a; sourceTree = "<group>"; };
 		9B4F9A9616B8CFD2009FA96F /* README.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = README.md; sourceTree = "<group>"; };
 		9B4F9A9716B8CFD2009FA96F /* release_notes.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = release_notes.md; sourceTree = "<group>"; };
@@ -71,6 +72,7 @@
 		9B4F9A9C16B8D01E009FA96F /* libz.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libz.dylib; path = usr/lib/libz.dylib; sourceTree = SDKROOT; };
 		9B4F9A9E16B8D730009FA96F /* LMHowToViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMHowToViewController.h; sourceTree = "<group>"; };
 		9B4F9A9F16B8D731009FA96F /* LMHowToViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMHowToViewController.m; sourceTree = "<group>"; };
+		9B5077C3177B51AE004FB5C2 /* Level3.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Level3.plist; sourceTree = "<group>"; };
 		9B595FFB1683E49B0005CCBC /* Lazer Maze.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Lazer Maze.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		9B595FFF1683E49B0005CCBC /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		9B5960011683E49B0005CCBC /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
@@ -284,8 +286,9 @@
 			isa = PBXGroup;
 			children = (
 				9BD9EB46173D9F2F0056A459 /* Level1.plist */,
-				9B1266BF1742F29C00436EA1 /* Level17.plist */,
-				9B4A120B177898C9001E03BD /* Level18.plist */,
+				9B5077C3177B51AE004FB5C2 /* Level3.plist */,
+				9B1266BF1742F29C00436EA1 /* Level18.plist */,
+				9B4A120B177898C9001E03BD /* Level19.plist */,
 			);
 			name = Levels;
 			sourceTree = "<group>";
@@ -371,8 +374,9 @@
 				9B4F9A9A16B8CFD2009FA96F /* README.md in Resources */,
 				9B4F9A9B16B8CFD2009FA96F /* release_notes.md in Resources */,
 				9BD9EB47173D9F2F0056A459 /* Level1.plist in Resources */,
-				9B1266C01742F29C00436EA1 /* Level17.plist in Resources */,
-				9B4A120C177898C9001E03BD /* Level18.plist in Resources */,
+				9B1266C01742F29C00436EA1 /* Level18.plist in Resources */,
+				9B4A120C177898C9001E03BD /* Level19.plist in Resources */,
+				9B5077C4177B51AE004FB5C2 /* Level3.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

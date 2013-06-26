@@ -23,6 +23,7 @@ enum LEVELS {
     NO_LEVEL = 0,//go up from 0
     LEVEL16,//simple lazer
     LEVEL4, //criss-crossing red lazers
+    LEVEL19, //needs precision
     LEVEL15, //teach button
     LEVEL12, //teach reflecting colors
     LEVEL9, //very simple, demonstrates how to hit goals and length differences
@@ -37,7 +38,8 @@ enum LEVELS {
     LEVEL8, //very similar to level 2. Some colors changed. Button must be doubly activated.
     LEVEL7, //blue bounces off of goal and mirror and wall to hit yellow
     LEVEL6, //red can hit either blue button. one blue activates 2 yellows to doubly activate the blue, leaving red free to activate other blue
-    LEVEL17, //
+    LEVEL17, //back again palin
+    LEVEL18, //
 };
 
 //Levels can be plist named Level%d.plist, actual displayed level
