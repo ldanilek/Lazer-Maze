@@ -13,14 +13,23 @@
 
 - (void)viewWillAppear:(BOOL)animated {
     self.grid.on=[LMOptions grid];
+    self.colorBlind.on=[LMOptions colorBlind];
 }
 
 - (IBAction)gridChanged:(id)sender {
     [LMOptions setGrid:self.grid.isOn];
 }
 
+- (IBAction)colorBlindChanged:(id)sender {
+    [LMOptions setColorBlind:self.colorBlind.isOn];
+}
+
 - (IBAction)menu:(id)sender {
     [self.presentingViewController dismissViewControllerAnimated:YES completion:nil];
+}
+
+- (IBAction)resetProgress:(id)sender {
+    [LMOptions resetProgress];
 }
 
 @end

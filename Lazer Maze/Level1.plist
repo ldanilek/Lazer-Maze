@@ -3,11 +3,11 @@
 <plist version="1.0">
 <dict>
 	<key>Instruction</key>
-	<string>Tap on a lazer to select it. Then drag to rotate it.</string>
+	<string>Tap on a lazer to select it. Then drag to rotate it. Circles are goals. Hit them with lazer beams.</string>
 	<key>Instruction Rect iPad</key>
-	<string>{{10,10},{290,80}}</string>
+	<string>{{300,700},{320,90}}</string>
 	<key>Instruction Rect</key>
-	<string>{{10,10},{200,100}}</string>
+	<string>{{10,200},{200,130}}</string>
 	<key>Surround</key>
 	<true/>
 	<key>Goals</key>

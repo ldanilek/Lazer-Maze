@@ -11,6 +11,9 @@
 @interface LMOptions : NSObject
 
 + (BOOL)grid;
-+ (void)setGrid:(BOOL)grid;
++ (BOOL)setGrid:(BOOL)grid;
++ (BOOL)colorBlind;
++ (BOOL)setColorBlind:(BOOL)colorBlind;
++ (BOOL)resetProgress;
 
 @end

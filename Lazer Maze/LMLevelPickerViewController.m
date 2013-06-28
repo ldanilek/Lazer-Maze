@@ -9,6 +9,7 @@
 #import "LMLevelPickerViewController.h"
 
 #import "LMViewController.h"
+#import "LMLevel.h"
 
 @interface LMLevelPickerViewController ()
 
@@ -39,6 +40,21 @@
         // Custom initialization
     }
     return self;
+}
+
+- (void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated];
+    for (UIButton *button in self.view.subviews) {
+        if ([button isKindOfClass:[UIButton class]] && [[button currentTitle] intValue]) {
+            BOOL available = [LMLevel completedLevel:[[button currentTitle] intValue]-1];
+            [button setUserInteractionEnabled:available];
+            button.alpha=1-ABS(1-available)/2.0;
+            BOOL challengeComplete = [LMLevel completedChallengeForLevel:[[button currentTitle] intValue]];
+            if (challengeComplete) {
+                button.titleLabel.textColor=[UIColor yellowColor];
+            }
+        }
+    }
 }
 
 - (void)viewDidLoad

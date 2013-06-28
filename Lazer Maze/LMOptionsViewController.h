@@ -12,6 +12,9 @@
 
 @property (weak, nonatomic) IBOutlet UISwitch *grid;
 - (IBAction)gridChanged:(id)sender;
+@property (weak, nonatomic) IBOutlet UISwitch *colorBlind;
+- (IBAction)colorBlindChanged:(id)sender;
 - (IBAction)menu:(id)sender;
+- (IBAction)resetProgress:(id)sender;
 
 @end

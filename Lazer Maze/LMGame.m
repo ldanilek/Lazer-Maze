@@ -78,7 +78,7 @@
 
 - (NSOrderedSet *)allObjects {
     if (!_allObjects) {
-        _allObjects = [NSOrderedSet orderedSetWithArray:[[[[[self.walls array] arrayByAddingObjectsFromArray:[self.lazers array]] arrayByAddingObjectsFromArray:[self.mirrors array]] arrayByAddingObjectsFromArray:[self.buttons array]] arrayByAddingObjectsFromArray:[self.goals array]]];
+        _allObjects = [NSOrderedSet orderedSetWithArray:[[[[[[self.walls array] arrayByAddingObjectsFromArray:[self.lazers array]] arrayByAddingObjectsFromArray:[self.mirrors array]] arrayByAddingObjectsFromArray:[self.buttons array]] arrayByAddingObjectsFromArray:[self.goals array]] arrayByAddingObjectsFromArray:[self.doors array]]];
     }
     return _allObjects;
 }
@@ -94,7 +94,12 @@
     self.allObjects=nil;
 }
 
-@synthesize mirrors=_mirrors, lazers=_lazers, walls=_walls, allObjects=_allObjects;
+@synthesize mirrors=_mirrors, lazers=_lazers, walls=_walls, doors=_doors, allObjects=_allObjects;
+
+- (void)setDoors:(NSOrderedSet *)doors {
+    [self objectsChanged];
+    _doors=doors;
+}
 
 - (void)setMirrors:(NSOrderedSet *)mirrors {
     [self objectsChanged];
@@ -109,6 +114,13 @@
 - (void)setWalls:(NSOrderedSet *)walls {
     _walls=walls;
     [self objectsChanged];
+}
+
+- (NSOrderedSet *)doors {
+    if (!_doors) {
+        _doors = [self.level doors];
+    }
+    return _doors;
 }
 
 - (NSOrderedSet *)mirrors {
@@ -168,6 +180,7 @@
     self.mirrors=nil;
     self.lazers=nil;
     self.buttons=nil;
+    self.doors=nil;
 }
 
 - (void)dealloc {

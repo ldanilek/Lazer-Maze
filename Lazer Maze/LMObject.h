@@ -8,6 +8,8 @@
 
 #import <Foundation/Foundation.h>
 
+#define NOTIFICATION_UPDATE_CHANGING @"note: changing object has changed"
+
 @interface NSString (Contains)
 
 - (BOOL)containsSubstring:(NSString *)sub;
@@ -37,7 +39,41 @@ typedef enum {
     OrientationCenter,
     OrientationDiagonalTopToBottom,//left to right
     OrientationDiagonalBottomToTop,//left to right
+    //corners
+    OrientationTopRight,
+    OrientationTopLeft,
+    OrientationBottomRight,
+    OrientationBottomLeft,
 } LMOrientation;
+
+//corners are adjacent
+static double angleFromCornerToCorner(LMOrientation start, LMOrientation end) {
+    if (start==OrientationTopLeft) {
+        if (end==OrientationTopRight) {
+            return 0;
+        } else {//bottom left
+            return -M_PI_2;
+        }
+    } else if (start==OrientationTopRight) {
+        if (end==OrientationTopLeft) {
+            return M_PI;
+        } else {//bottom right
+            return -M_PI_2;
+        }
+    } else if (start==OrientationBottomLeft) {
+        if (end==OrientationTopLeft) {
+            return M_PI_2;
+        } else {//bottom right
+            return 0;
+        }
+    } else {//bottom right
+        if (end==OrientationBottomLeft) {
+            return M_PI;
+        } else {//top right
+            return M_PI_2;
+        }
+    }
+}
 
 static BOOL LMOrientationIsHorizontal(LMOrientation orientation) {
     return orientation==OrientationBottom || orientation==OrientationTop;
@@ -68,7 +104,7 @@ static LMOrientation LMOrientationMakeFromString(NSString *orientationString) {
 //color can be identified by wavelength, in nanometers
 typedef enum {
     ColorRed = 650,
-    ColorBlue = 475,
+    ColorBlue = 480,
     ColorYellow = 570,
     ColorOrange = 590,
     ColorGreen = 510,

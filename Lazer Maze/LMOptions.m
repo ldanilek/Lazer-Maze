@@ -7,8 +7,10 @@
 //
 
 #import "LMOptions.h"
+#import "LMLevel.h"
 
 #define GRID_KEY @"Storage key for grid boolean"
+#define COLOL_BLIND_KEY @"Storage key for color blind boolean"
 
 @implementation LMOptions
 
@@ -16,9 +18,22 @@
     return [[NSUserDefaults standardUserDefaults] boolForKey:GRID_KEY];
 }
 
-+ (void)setGrid:(BOOL)grid {
++ (BOOL)setGrid:(BOOL)grid {
     [[NSUserDefaults standardUserDefaults] setBool:grid forKey:GRID_KEY];
-    [[NSUserDefaults standardUserDefaults] synchronize];
+    return [[NSUserDefaults standardUserDefaults] synchronize];
+}
+
++ (BOOL)colorBlind {
+    return [[NSUserDefaults standardUserDefaults] boolForKey:COLOL_BLIND_KEY];
+}
+
++ (BOOL)setColorBlind:(BOOL)colorBlind {
+    [[NSUserDefaults standardUserDefaults] setBool:colorBlind forKey:COLOL_BLIND_KEY];
+    return [[NSUserDefaults standardUserDefaults] synchronize];
+}
+
++ (BOOL)resetProgress {
+    return [LMLevel resetAllLevels];
 }
 
 @end

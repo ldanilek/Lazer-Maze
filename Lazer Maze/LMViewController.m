@@ -24,6 +24,7 @@
 #import "LMMirror.h"
 #import "LMWallSegment.h"
 #import "LMButton.h"
+#import "LMDoor.h"
 
 typedef struct {
     CGPoint start;
@@ -164,8 +165,14 @@ static LMGBeamRay beamRayMake(CGPoint start, CGFloat angle) {
         if (self.challengeActive) {
             message = CHALLENGE_MESSAGE;
         }
+        NSString *nextLevel;
+        if (self.game.levelIndex<MAX_LEVEL) {
+            nextLevel=NEXT_LEVEL_MESSAGE;
+        }
         
-        UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"You Won!" message:message delegate:self cancelButtonTitle:nil otherButtonTitles:PLAY_AGAIN_MESSAGE, SELECT_LEVEL_MESSAGE, NEXT_LEVEL_MESSAGE, nil];
+        [LMLevel completeLevel:self.game.levelIndex challenge:self.challengeActive];
+        
+        UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"You Won!" message:message delegate:self cancelButtonTitle:nil otherButtonTitles:PLAY_AGAIN_MESSAGE, SELECT_LEVEL_MESSAGE, nextLevel, nil];
         self.alert=alert;
         [self.alert show];
     }
@@ -231,7 +238,7 @@ static LMGBeamRay beamRayMake(CGPoint start, CGFloat angle) {
 #define IPAD_BUTTON_LENGTH 30
 
 #define GOAL_RADIUS 8
-#define IPAD_GOAL_RADIUS 15
+#define IPAD_GOAL_RADIUS 17
 
 @synthesize unitHeight=_unitHeight, unitWidth=_unitWidth;
 
@@ -321,12 +328,33 @@ static LMGBeamRay beamRayMake(CGPoint start, CGFloat angle) {
     }
 }
 
-- (CGPoint)centerPointForObjectAtLocation:(LMLocation)location {
+//works for center and corners
+- (CGPoint)pointForOrientation:(LMOrientation)orientation atLocation:(LMLocation)location {
     CGFloat unitWidth = [self unitWidth];
     CGFloat unitHeight = [self unitHeight];
-    CGFloat centerX=unitWidth*(location.horizontalIndex+.5);
-    CGFloat centerY=unitHeight*(location.verticalIndex+.5);
-    return CGPointMake(centerX, centerY);
+    //center
+    CGFloat x=unitWidth*(location.horizontalIndex+.5);
+    CGFloat y=unitHeight*(location.verticalIndex+.5);
+    CGFloat xDistToCorners = unitWidth*.5;
+    CGFloat yDistToCorners = unitHeight*.5;
+    if (orientation==OrientationTopLeft) {
+        x-=xDistToCorners;
+        y-=yDistToCorners;
+    } else if (orientation==OrientationTopRight) {
+        x+=xDistToCorners;
+        y-=yDistToCorners;
+    } else if (orientation==OrientationBottomLeft) {
+        x-=xDistToCorners;
+        y+=yDistToCorners;
+    } else if (orientation==OrientationBottomRight) {
+        x+=xDistToCorners;
+        y+=yDistToCorners;
+    }
+    return CGPointMake(x, y);
+}
+
+- (CGPoint)centerPointForObjectAtLocation:(LMLocation)location {
+    return [self pointForOrientation:OrientationCenter atLocation:location];
 }
 
 - (void)touchesBegan:(NSSet *)touches withEvent:(UIEvent *)event {
@@ -681,6 +709,16 @@ static double angleFromPointToPoint(CGPoint point1, CGPoint point2) {
     [self setObjectCenters];
     
     [super viewDidLoad];
+    
+    [[NSNotificationCenter defaultCenter] addObserverForName:NOTIFICATION_UPDATE_CHANGING object:nil queue:[[NSOperationQueue alloc] init] usingBlock:^(NSNotification *note) {
+        if (!self.gameIsOver) {
+            [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+                self.changingObjects=nil;
+                [self.gameView setNeedsDisplay];
+                [self.selectedGameView setNeedsDisplay];
+            }];
+        }
+    }];
 }
 
 - (void)didReceiveMemoryWarning
@@ -1039,7 +1077,7 @@ static CGPoint intersectionOfRectangleWithBeam(CGPoint line1, CGPoint line2, CGF
 }
 
 #define BUTTON_THICKNESS 5 //buttons are this thickness always. some other indication to show it's activated
-
+#define DOOR_THICKNESS 7
 #define WALL_THICKNESS 3
 
 #define MIRROR_WIDTH 3.0
@@ -1129,6 +1167,17 @@ static CGPoint intersectionOfRectangleWithBeam(CGPoint line1, CGPoint line2, CGF
         protrusion+=radius;
         end = CGPointMake(start.x+protrusion*cos(lazer.angle), start.y+protrusion*sin(lazer.angle));
         thickness = UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad ? IPAD_LAZER_THICKNESS : LAZER_THICKNESS;
+        
+    } else if ([object isKindOfClass:[LMDoor class]]) {
+        LMDoor *door = (LMDoor *)object;
+        double angle = door.angle;
+        double length = [self unitHeight];
+        double xDifference = length*cos(angle);
+        double yDifference = length*sin(angle);
+        start = [self pointForOrientation:[door hinge] atLocation:door.location];
+        end = CGPointMake(start.x+xDifference, start.y-yDifference);
+        
+        thickness = DOOR_THICKNESS;
         
     } else {
         NSLog(@"Cannot find thickness or endpoints of %@", object);
@@ -1319,7 +1368,7 @@ static CGPoint intersectionOfRectangleWithBeam(CGPoint line1, CGPoint line2, CGF
         double angle = atan(perpendicularSlope);
         return angle;
         
-    } else if ([object isKindOfClass:[LMWallSegment class]]||[object isKindOfClass:[LMButton class]]||[object isKindOfClass:[LMMirror class]]) { //object can be represented by a rectangle with endpoints and thickness
+    } else if ([object isKindOfClass:[LMWallSegment class]]||[object isKindOfClass:[LMButton class]]||[object isKindOfClass:[LMMirror class]]||[object isKindOfClass:[LMDoor class]]) { //object can be represented by a rectangle with endpoints and thickness
         CGPoint start;
         CGPoint end;
         CGFloat thickness = [self thicknessOfObject:object endpoints:&start :&end];
@@ -1750,6 +1799,17 @@ static CGPoint centerOfRect(CGRect rect) {
             }
             CGPoint center = CGPointMake(x, y);
             path = [UIBezierPath bezierPathWithArcCenter:center radius:radius startAngle:0 endAngle:2*M_PI clockwise:YES];
+        } else if ([object isMemberOfClass:[LMDoor class]]) {
+            LMDoor *door = object;
+            CGPoint start;
+            CGPoint end;
+            double thickness = [self thicknessOfObject:object endpoints:&start :&end];
+            double length = [self unitHeight];
+            path = [UIBezierPath bezierPathWithRect:CGRectMake(0, -.5*thickness, length, thickness)];
+            [path applyTransform:CGAffineTransformMakeRotation(-door.angle)];
+            [path applyTransform:CGAffineTransformMakeTranslation(start.x, start.y)];
+            
+            path.lineJoinStyle=kCGLineCapSquare;
         }
     }
     
@@ -1904,7 +1964,7 @@ static CGPoint centerOfRect(CGRect rect) {
         /*static */NSPredicate *changingFilter;
         if (!changingFilter) {
             changingFilter = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
-                return ([evaluatedObject isKindOfClass:[LMLazer class]]||[evaluatedObject isKindOfClass:[LMMirror class]]) && ![evaluatedObject isEqual:self.selectedObject];
+                return ([evaluatedObject isKindOfClass:[LMLazer class]]||[evaluatedObject isKindOfClass:[LMMirror class]]||[evaluatedObject isKindOfClass:[LMDoor class]]) && ![evaluatedObject isEqual:self.selectedObject];
             }];
         }
         NSArray *objects = [[[self.game allObjects] array] filteredArrayUsingPredicate:changingFilter];
@@ -1997,18 +2057,6 @@ static CGPoint centerOfRect(CGRect rect) {
     return path;
 }
 
-- (CGPoint)centerForColorIndex:(unsigned int)colorIndex {
-    LMLocation location;
-    location.verticalIndex=0;
-    location.horizontalIndex=colorIndex;
-    return [self centerPointForObjectAtLocation:location];
-}
-
-- (unsigned int)colorIndexForPoint:(CGPoint)point {
-    LMLocation location = [self locationOfPoint:point];
-    return location.horizontalIndex;
-}
-
 - (LMColor)colorForColor:(UIColor *)color {
     if ([color isEqual:[UIColor blueColor]]) {
         return ColorBlue;
@@ -2024,6 +2072,28 @@ static CGPoint centerOfRect(CGRect rect) {
         return ColorGreen;
     }
     abort();
+}
+
+- (NSString *)identifierForIndex:(int)index forView:(LMView *)view{//color blind string
+    NSString *identifier;
+    if ([LMOptions colorBlind]) {
+        if (view.type==DisplayChanging) {
+            if (index<[self.changingObjects count]) {
+                LMObject *object = [self changingObjects][index];
+                if (object.color%10==0) {
+                    identifier = [NSString stringWithFormat:@"%d", object.color];
+                }
+            }
+        } else if (view.type==DisplayUnchanging) {
+            if (index<self.unchangingObjects.count) {
+                LMObject *object = [self unchangingObjects][index];
+                if (object.color%10==0) {
+                    identifier = [NSString stringWithFormat:@"%d", object.color];
+                }
+            }
+        }
+    }
+    return  identifier;
 }
 
 @end

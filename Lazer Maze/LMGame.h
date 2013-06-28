@@ -27,6 +27,7 @@
 @property (strong, nonatomic) NSOrderedSet *mirrors;
 @property (nonatomic, strong) NSOrderedSet *buttons;
 @property (nonatomic, strong) NSOrderedSet *goals;
+@property (nonatomic, strong) NSOrderedSet *doors;
 
 - (NSString *)challenge;
 

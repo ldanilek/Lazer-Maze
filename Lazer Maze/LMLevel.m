@@ -14,6 +14,7 @@
 #import "LMMirror.h"
 #import "LMButton.h"
 #import "LMGoal.h"
+#import "LMDoor.h"
 
 //constants for level indices named with the level's order created
 //this is so I don't have to change all occurances of all level indices when I reorder levels
@@ -129,7 +130,7 @@ enum LEVELS {
 }
 
 
-@synthesize walls=_walls, lazers=_lazers, buttons=_buttons, mirrors=_mirrors, goals=_goals;
+@synthesize walls=_walls, lazers=_lazers, buttons=_buttons, mirrors=_mirrors, goals=_goals, doors=_doors;
 
 - (NSOrderedSet *)walls {
     if (!_walls) {
@@ -489,6 +490,40 @@ enum LEVELS {
     return _walls;
 }
 
+- (NSOrderedSet *)doors {
+    if (!_doors) {
+        NSMutableArray *doors = [NSMutableArray array];
+        void(^addDoor)(unsigned int, unsigned int, LMOrientation, LMOrientation, LMColor) = ^(unsigned int x, unsigned int y, LMOrientation orientation, LMOrientation open, LMColor color) {
+            LMDoor *door = [[LMDoor alloc] initWithLocationX:x y:y atOrientation:orientation openOrientation:open withColor:color];
+            [doors addObject:door];
+        };
+        void(^addEncodedDoor)(NSString *) = ^(NSString *encodedDoor) {
+            NSArray *parts = [encodedDoor componentsSeparatedByString:@","];
+            
+            addDoor([parts[0] intValue], [parts[1] intValue], LMOrientationMakeFromString(parts[2]), LMOrientationMakeFromString(parts[3]), LMColorMakeFromString(parts[4]));
+        };
+        
+        switch (self.levelIndex) {
+            case 0:
+                
+                break;
+                
+            default:
+            {
+                NSDictionary *level = [self levelFile];
+                NSArray *doors = level[@"Doors"];
+                for (NSString *door in doors) {
+                    addEncodedDoor(door);
+                }
+                break;
+            }
+        }
+        
+        _doors=[NSOrderedSet orderedSetWithArray:doors];
+    }
+    return _doors;
+}
+
 - (NSOrderedSet *)lazers {
     if (!_lazers) {
         
@@ -638,7 +673,12 @@ enum LEVELS {
 }
 
 - (id)linkedObjectForString:(NSString *)encodedLink {
-    return self.lazers[[encodedLink intValue]];
+    NSOrderedSet *set = self.lazers;
+    if ([encodedLink hasPrefix:@"d"]) {//door
+        set=self.doors;
+        encodedLink=[encodedLink substringFromIndex:1];
+    }
+    return set[[encodedLink intValue]];
 }
 
 - (NSOrderedSet *)buttons {
@@ -1060,7 +1100,7 @@ enum LEVELS {
             break;
         
         case LEVEL4:
-            instruction = @"Circles are goals. Hit them all with lazer beams.\nTap on a lazer to select it.\nDrag to direct it.\nDragging far from the center increases precision.";
+            instruction = @"Two lazers for two goals, but walls get in the way";
             break;
             
         case LEVEL14:
@@ -1096,7 +1136,7 @@ enum LEVELS {
             break;
             
         case LEVEL4:
-            rect = CGRectMake(ipad ? 300:10, ipad ? 500:200, 300, 170);
+            rect = CGRectMake(ipad ? 300:10, ipad ? 500:200, 300, 70);
             break;
             
         case LEVEL14:
@@ -1130,12 +1170,19 @@ enum LEVELS {
     [NSException raise:@"LMLevel Unknown Level Exception" format:@"%d is not a valid level index", invalidLevelIndex];
 }
 
+- (void)setLevelIndex:(int)levelIndex {
+    if (levelIndex<=MAX_LEVEL) {
+        _levelIndex=levelIndex;
+    }
+}
+
 - (void)resetLevel {
     _mirrors = nil;
     _lazers = nil;
     _buttons = nil;
     _goals = nil;
     _walls = nil;
+    _doors = nil;
 }
 
 - (id)init { //needs a level index; initialization without one makes no sense
@@ -1148,6 +1195,40 @@ enum LEVELS {
         self.levelIndex=levelIndex;
     }
     return self;
+}
+
++ (NSString *)completionKeyForLevel:(int)level {
+    return [NSString stringWithFormat:@"completed level %d",level];
+}
++ (NSString *)challengeKeyForLevel:(int)level {
+    return [NSString stringWithFormat:@"completed challenge for level %d",level];
+}
+
++ (BOOL)completedLevel:(int)level {
+    if (level<=0) {
+        return YES;
+    }
+    return [[NSUserDefaults standardUserDefaults] boolForKey:[self completionKeyForLevel:level]];
+}
+
++ (BOOL)completedChallengeForLevel:(int)level {
+    return [[NSUserDefaults standardUserDefaults] boolForKey:[self challengeKeyForLevel:level]];
+}
+
++ (void)completeLevel:(int)level challenge:(BOOL)challenge {
+    [[NSUserDefaults standardUserDefaults] setBool:YES forKey:[self completionKeyForLevel:level]];
+    if (![self completedChallengeForLevel:level]) {
+        [[NSUserDefaults standardUserDefaults] setBool:challenge forKey:[self challengeKeyForLevel:level]];
+    }
+    [[NSUserDefaults standardUserDefaults] synchronize];
+}
+
++ (BOOL)resetAllLevels {
+    for (int level = 1; level<=MAX_LEVEL; level++) {
+        [[NSUserDefaults standardUserDefaults] setBool:NO forKey:[self completionKeyForLevel:level]];
+        [[NSUserDefaults standardUserDefaults] setBool:NO forKey:[self challengeKeyForLevel:level]];
+    }
+    return [[NSUserDefaults standardUserDefaults] synchronize];
 }
 
 @end
