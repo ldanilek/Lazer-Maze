@@ -131,7 +131,7 @@
                                 </connections>
                             </switch>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="I5A-ni-cxm">
-                                <rect key="frame" x="317" y="437" width="135" height="44"/>
+                                <rect key="frame" x="355" y="873" width="135" height="44"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
                                 <state key="normal" title="Reset Progress">
@@ -649,6 +649,60 @@
             <point key="canvasLocation" x="-162" y="-166"/>
         </scene>
     </scenes>
+    <classes>
+        <class className="LMHowToViewController" superclassName="UIViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/LMHowToViewController.h"/>
+            <relationships>
+                <relationship kind="outlet" name="instructions" candidateClass="UITextView"/>
+            </relationships>
+        </class>
+        <class className="LMLevelPickerViewController" superclassName="UIViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/LMLevelPickerViewController.h"/>
+            <relationships>
+                <relationship kind="action" name="menu:"/>
+            </relationships>
+        </class>
+        <class className="LMMenuViewController" superclassName="UIViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/LMMenuViewController.h"/>
+        </class>
+        <class className="LMOptionsViewController" superclassName="UIViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/LMOptionsViewController.h"/>
+            <relationships>
+                <relationship kind="action" name="colorBlindChanged:"/>
+                <relationship kind="action" name="gridChanged:"/>
+                <relationship kind="action" name="menu:"/>
+                <relationship kind="action" name="resetProgress:"/>
+                <relationship kind="outlet" name="colorBlind" candidateClass="UISwitch"/>
+                <relationship kind="outlet" name="grid" candidateClass="UISwitch"/>
+            </relationships>
+        </class>
+        <class className="LMView" superclassName="UIView">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/LMView.h"/>
+            <relationships>
+                <relationship kind="outlet" name="interpreter"/>
+            </relationships>
+        </class>
+        <class className="LMViewController" superclassName="UIViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/LMViewController.h"/>
+            <relationships>
+                <relationship kind="action" name="displayChallenge:"/>
+                <relationship kind="action" name="goToMenu:"/>
+                <relationship kind="action" name="panOnGameView:" candidateClass="UIPanGestureRecognizer"/>
+                <relationship kind="action" name="reset:"/>
+                <relationship kind="action" name="rotationGesture:" candidateClass="UIRotationGestureRecognizer"/>
+                <relationship kind="action" name="tapOnView:" candidateClass="UITapGestureRecognizer"/>
+                <relationship kind="outlet" name="challengeButton" candidateClass="UIButton"/>
+                <relationship kind="outlet" name="gameView" candidateClass="LMView"/>
+                <relationship kind="outlet" name="gridView" candidateClass="LMView"/>
+                <relationship kind="outlet" name="highlightGameView" candidateClass="LMView"/>
+                <relationship kind="outlet" name="infoView" candidateClass="UIView"/>
+                <relationship kind="outlet" name="nameView" candidateClass="UIView"/>
+                <relationship kind="outlet" name="selectedGameView" candidateClass="LMView"/>
+                <relationship kind="outlet" name="typeLabel" candidateClass="UILabel"/>
+                <relationship kind="outlet" name="unchangingView" candidateClass="LMView"/>
+            </relationships>
+        </class>
+    </classes>
     <simulatedMetricsContainer key="defaultSimulatedMetrics">
         <simulatedStatusBarMetrics key="statusBar" statusBarStyle="blackTranslucent"/>
         <simulatedOrientationMetrics key="orientation"/>
