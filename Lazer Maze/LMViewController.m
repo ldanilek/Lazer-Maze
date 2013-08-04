@@ -1406,8 +1406,9 @@ static CGPoint intersectionOfRectangleWithBeam(CGPoint line1, CGPoint line2, CGF
 }
 
 static BOOL isRightAngle(double angle) {
+#define RIGHT_VARIANCE .01
     double cosine = ABS(cos(angle));
-    return cosine<.001||(cosine>.999&&cosine<1.001);
+    return cosine<RIGHT_VARIANCE||(ABS(1-cosine)<RIGHT_VARIANCE);
 }
 
 //bounce an angle off of many objects at once
@@ -1589,7 +1590,7 @@ static CGPoint centerOfRect(CGRect rect) {
     if ([object isEqual:self.selectedObject]) {
         path = [self crosshairsAroundObject:object];
         if ([object respondsToSelector:@selector(angle)]&&[object respondsToSelector:@selector(location)]) {
-            CGAffineTransform transform = CGAffineTransformMakeRotation([object angle]);
+            CGAffineTransform transform = CGAffineTransformMakeRotation([(LMLazer *)object angle]);
             [path applyTransform:transform];
             CGPoint center = [self centerOfObject:object];
             transform = CGAffineTransformMakeTranslation(center.x, center.y);

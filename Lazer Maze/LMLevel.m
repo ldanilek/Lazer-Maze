@@ -600,7 +600,7 @@ enum LEVELS {
                 break;
                 
             case LEVEL9:
-                addLazer(6, 2, OrientationDown, ColorRed);
+                addLazer(7, 2, OrientationDown, ColorRed);
                 addLazer(3, 5, OrientationRight, ColorRed);
                 addLazer(7, 7, OrientationUp, ColorRed);
                 addLazer(2, 7, OrientationDown, ColorYellow);
@@ -1227,6 +1227,13 @@ enum LEVELS {
     for (int level = 1; level<=MAX_LEVEL; level++) {
         [[NSUserDefaults standardUserDefaults] setBool:NO forKey:[self completionKeyForLevel:level]];
         [[NSUserDefaults standardUserDefaults] setBool:NO forKey:[self challengeKeyForLevel:level]];
+    }
+    return [[NSUserDefaults standardUserDefaults] synchronize];
+}
+
++ (BOOL)unlockAllLevels {
+    for (int level = 1; level<=MAX_LEVEL; level++) {
+        [[NSUserDefaults standardUserDefaults] setBool:YES forKey:[self completionKeyForLevel:level]];
     }
     return [[NSUserDefaults standardUserDefaults] synchronize];
 }

@@ -10,6 +10,7 @@
 		9B1266C01742F29C00436EA1 /* Level18.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9B1266BF1742F29C00436EA1 /* Level18.plist */; };
 		9B17912D1698BAD80044E375 /* LMGoal.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B17912C1698BAD80044E375 /* LMGoal.m */; };
 		9B2389F31693589B00492E2D /* LMButton.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B2389F21693589B00492E2D /* LMButton.m */; };
+		9B3F5E7717AD7D1D0088D697 /* LMButtonView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B3F5E7617AD7D1D0088D697 /* LMButtonView.m */; };
 		9B4A120C177898C9001E03BD /* Level19.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9B4A120B177898C9001E03BD /* Level19.plist */; };
 		9B4F9A9916B8CFD2009FA96F /* libTestFlight.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B4F9A9516B8CFD2009FA96F /* libTestFlight.a */; };
 		9B4F9A9A16B8CFD2009FA96F /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 9B4F9A9616B8CFD2009FA96F /* README.md */; };
@@ -66,6 +67,8 @@
 		9B17912C1698BAD80044E375 /* LMGoal.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMGoal.m; sourceTree = "<group>"; };
 		9B2389F11693589B00492E2D /* LMButton.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMButton.h; sourceTree = "<group>"; };
 		9B2389F21693589B00492E2D /* LMButton.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMButton.m; sourceTree = "<group>"; };
+		9B3F5E7517AD7D1D0088D697 /* LMButtonView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMButtonView.h; sourceTree = "<group>"; };
+		9B3F5E7617AD7D1D0088D697 /* LMButtonView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMButtonView.m; sourceTree = "<group>"; };
 		9B4A120B177898C9001E03BD /* Level19.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Level19.plist; sourceTree = "<group>"; };
 		9B4F9A9516B8CFD2009FA96F /* libTestFlight.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libTestFlight.a; sourceTree = "<group>"; };
 		9B4F9A9616B8CFD2009FA96F /* README.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = README.md; sourceTree = "<group>"; };
@@ -211,6 +214,8 @@
 				9B7E68B3170F77C4006FFCDC /* LMOptionsViewController.m */,
 				9B7E68B5170F785B006FFCDC /* LMOptions.h */,
 				9B7E68B6170F785C006FFCDC /* LMOptions.m */,
+				9B3F5E7517AD7D1D0088D697 /* LMButtonView.h */,
+				9B3F5E7617AD7D1D0088D697 /* LMButtonView.m */,
 				9B4F9A9416B8CFD2009FA96F /* TestFlightSDK1 */,
 				9BCDB11A16B874AC00C4385F /* Game */,
 				9B5960491683F00C0005CCBC /* Model */,
@@ -438,6 +443,7 @@
 				9B7E68B4170F77C4006FFCDC /* LMOptionsViewController.m in Sources */,
 				9B7E68B7170F785C006FFCDC /* LMOptions.m in Sources */,
 				9B5077C7177B5A68004FB5C2 /* LMDoor.m in Sources */,
+				9B3F5E7717AD7D1D0088D697 /* LMButtonView.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

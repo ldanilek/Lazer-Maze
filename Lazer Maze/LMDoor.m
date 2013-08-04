@@ -187,7 +187,7 @@
 }
 
 - (double)reflectingAngle {
-    return self.angle;
+    return M_PI-self.angle;
 }
 
 @end

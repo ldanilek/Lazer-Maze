@@ -7,6 +7,7 @@
 //
 
 #import "LMMenuViewController.h"
+#import "LMHowToViewController.h"
 
 @interface LMMenuViewController ()
 
@@ -34,6 +35,16 @@
 {
     [super didReceiveMemoryWarning];
     // Dispose of any resources that can be recreated.
+}
+
+- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(UIButton *)sender {
+    if ([segue.destinationViewController isKindOfClass:[LMHowToViewController class]]) {
+        if ([[sender.currentTitle lowercaseString] rangeOfString:@"how"].length==3) {
+            [(LMHowToViewController *)segue.destinationViewController setType:LMHowToInfo];
+        } else if ([[sender.currentTitle lowercaseString] rangeOfString:@"about"].length==5) {
+            [(LMHowToViewController *)segue.destinationViewController setType:LMAboutPhysicsInfo];
+        }
+    }
 }
 
 @end

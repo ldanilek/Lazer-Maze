@@ -10,9 +10,19 @@
 #import "LMLevel.h"
 
 #define GRID_KEY @"Storage key for grid boolean"
-#define COLOL_BLIND_KEY @"Storage key for color blind boolean"
+#define COLOR_BLIND_KEY @"Storage key for color blind boolean"
+#define SNAP_ANGLE @"snap angle"
 
 @implementation LMOptions
+
++ (BOOL)snapAngle {
+    return [[NSUserDefaults standardUserDefaults] boolForKey:SNAP_ANGLE];
+}
+
++ (BOOL)setSnapAngle:(BOOL)snap {
+    [[NSUserDefaults standardUserDefaults] setBool:snap forKey:SNAP_ANGLE];
+    return [[NSUserDefaults standardUserDefaults] synchronize];
+}
 
 + (BOOL)grid {
     return [[NSUserDefaults standardUserDefaults] boolForKey:GRID_KEY];
@@ -24,16 +34,20 @@
 }
 
 + (BOOL)colorBlind {
-    return [[NSUserDefaults standardUserDefaults] boolForKey:COLOL_BLIND_KEY];
+    return [[NSUserDefaults standardUserDefaults] boolForKey:COLOR_BLIND_KEY];
 }
 
 + (BOOL)setColorBlind:(BOOL)colorBlind {
-    [[NSUserDefaults standardUserDefaults] setBool:colorBlind forKey:COLOL_BLIND_KEY];
+    [[NSUserDefaults standardUserDefaults] setBool:colorBlind forKey:COLOR_BLIND_KEY];
     return [[NSUserDefaults standardUserDefaults] synchronize];
 }
 
 + (BOOL)resetProgress {
     return [LMLevel resetAllLevels];
+}
+
++ (BOOL)unlockLevels {
+    return [LMLevel unlockAllLevels];
 }
 
 @end

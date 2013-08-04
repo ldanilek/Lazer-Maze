@@ -7,6 +7,7 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "LMOptions.h"
 
 #define NOTIFICATION_UPDATE_CHANGING @"note: changing object has changed"
 
@@ -180,36 +181,39 @@ static LMColor LMColorMakeFromString(NSString *colorString) {
 #define ANGLE_ROUNDING_PROXIMITY .05
 
 static double roundAngle(double angleInRadians) {
-    BOOL(^reallyClose)(double) = ^(double number) {
-        double difference = ABS(number-angleInRadians);
-        return (BOOL)(difference<ANGLE_ROUNDING_PROXIMITY);
-    };
-    if (reallyClose(0)) {
-        return 0;
+    if ([LMOptions snapAngle]) {
+        BOOL(^reallyClose)(double) = ^(double number) {
+            double difference = ABS(number-angleInRadians);
+            return (BOOL)(difference<ANGLE_ROUNDING_PROXIMITY);
+        };
+        if (reallyClose(0)) {
+            return 0;
+        }
+        if (reallyClose(M_PI/2)) {
+            return M_PI/2;
+        }
+        if (reallyClose(M_PI)) {
+            return M_PI;
+        }
+        if (reallyClose(3*M_PI/2)) {
+            return 3*M_PI/2;
+        }
+        if (reallyClose(M_PI/4)) {
+            return M_PI/4;
+        }
+        if (reallyClose(3*M_PI/4)) {
+            return 3*M_PI/4;
+        }
+        if (reallyClose(5*M_PI/4)) {
+            return 5*M_PI/4;
+        }
+        if (reallyClose(7*M_PI/4)) {
+            return 7*M_PI/4;
+        }
+        if (reallyClose(2*M_PI)) {
+            return 2*M_PI;
+        }
     }
-    if (reallyClose(M_PI/2)) {
-        return M_PI/2;
-    }
-    if (reallyClose(M_PI)) {
-        return M_PI;
-    }
-    if (reallyClose(3*M_PI/2)) {
-        return 3*M_PI/2;
-    }
-    if (reallyClose(M_PI/4)) {
-        return M_PI/4;
-    }
-    if (reallyClose(3*M_PI/4)) {
-        return 3*M_PI/4;
-    }
-    if (reallyClose(5*M_PI/4)) {
-        return 5*M_PI/4;
-    }
-    if (reallyClose(7*M_PI/4)) {
-        return 7*M_PI/4;
-    }
-    if (reallyClose(2*M_PI)) {
-        return 2*M_PI;
-    }
+    
     return angleInRadians;
 }

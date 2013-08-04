@@ -15,5 +15,8 @@
 + (BOOL)colorBlind;
 + (BOOL)setColorBlind:(BOOL)colorBlind;
 + (BOOL)resetProgress;
++ (BOOL)unlockLevels;
++ (BOOL)snapAngle;
++ (BOOL)setSnapAngle:(BOOL)snap;
 
 @end

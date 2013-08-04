@@ -8,8 +8,14 @@
 
 #import <UIKit/UIKit.h>
 
+typedef enum {
+    LMHowToInfo,
+    LMAboutPhysicsInfo
+}LMInfoType;
+
 @interface LMHowToViewController : UIViewController
 
 @property (nonatomic, weak) IBOutlet UITextView *instructions;
+@property (nonatomic) LMInfoType type;
 
 @end

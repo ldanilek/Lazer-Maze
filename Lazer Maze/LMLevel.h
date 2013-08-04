@@ -42,5 +42,6 @@
 + (BOOL)completedLevel:(int)level;
 + (BOOL)completedChallengeForLevel:(int)level;
 + (BOOL)resetAllLevels;
++ (BOOL)unlockAllLevels;
 
 @end

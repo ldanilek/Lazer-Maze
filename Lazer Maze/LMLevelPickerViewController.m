@@ -10,21 +10,25 @@
 
 #import "LMViewController.h"
 #import "LMLevel.h"
+#import "LMButtonView.h"
 
-@interface LMLevelPickerViewController ()
+@interface LMLevelPickerViewController () <LMButtonDelegate>
 
 @end
 
 @implementation LMLevelPickerViewController
 
+- (void)buttonPressed:(LMButtonView *)button {
+    [self performSegueWithIdentifier:@"level" sender:button];
+}
+
 - (IBAction)menu:(id)sender {
     [self.presentingViewController dismissViewControllerAnimated:YES completion:nil];
 }
 
-- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
-    UIButton *buttonPressed = sender;
-    if ([buttonPressed isKindOfClass:[UIButton class]]) {
-        NSString *buttonTitle = [[buttonPressed titleLabel] text];
+- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(LMButtonView *)buttonPressed {
+    if ([buttonPressed isKindOfClass:[LMButtonView class]]) {
+        NSString *buttonTitle = [buttonPressed text];
         int levelNumber = [buttonTitle intValue];
         if (levelNumber) {
             LMViewController *gameViewController = segue.destinationViewController;
@@ -33,26 +37,65 @@
     }
 }
 
-- (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
-{
-    self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
-    if (self) {
-        // Custom initialization
+#define BUTTON_COUNT_HORIZ 4
+#define BUTTON_COUNT_VERT 5
+#define BUTTON_WIDTH 30
+#define BUTTON_HEIGHT 40
+#define TOP_PAD 92
+#define BOTTOM_PAD 30
+#define SIDE_PAD 30
+
+#define IPAD_BUTTON_COUNT_HORIZ 4
+#define IPAD_BUTTON_COUNT_VERT 5
+#define IPAD_BUTTON_WIDTH 60
+#define IPAD_BUTTON_HEIGHT 80
+#define IPAD_TOP_PAD 92
+#define IPAD_BOTTOM_PAD 60
+#define IPAD_SIDE_PAD 60
+
+- (void)createButtons {
+    for (UIButton *subview in self.view.subviews) {
+        if ([subview isKindOfClass:[UIButton class]] && [[subview currentTitle] intValue]) {
+            subview.hidden=YES;
+        }
     }
-    return self;
+    int buttonCountHoriz = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() ? IPAD_BUTTON_COUNT_HORIZ : BUTTON_COUNT_HORIZ;
+    int buttonCountVert = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() ? IPAD_BUTTON_COUNT_VERT : BUTTON_COUNT_VERT;
+    int buttonWidth = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() ? IPAD_BUTTON_WIDTH : BUTTON_WIDTH;
+    int buttonHeight = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() ? IPAD_BUTTON_HEIGHT  : BUTTON_HEIGHT;
+    int topPad = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() ? IPAD_TOP_PAD : TOP_PAD;
+    int bottomPad = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() ? IPAD_BOTTOM_PAD  : BOTTOM_PAD;
+    int sidePad = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() ? IPAD_SIDE_PAD : SIDE_PAD;
+    
+    int horizSpacing = (self.view.frame.size.width - sidePad*2 - buttonWidth)/(buttonCountHoriz-1) - buttonWidth;
+    int vertSpacing = (self.view.frame.size.height - topPad - bottomPad - buttonHeight)/(buttonCountVert-1) - buttonHeight;
+    for (int buttonHorizIndex = 0; buttonHorizIndex<buttonCountHoriz; buttonHorizIndex++) {
+        CGFloat x = sidePad+buttonHorizIndex*(horizSpacing+buttonWidth);
+        for (int buttonVertIndex=0; buttonVertIndex<buttonCountVert; buttonVertIndex++) {
+            CGFloat y = topPad+buttonVertIndex*(vertSpacing+buttonHeight);
+            LMButtonView *button = [[LMButtonView alloc] initWithFrame:CGRectMake(x, y, buttonWidth, buttonHeight)];
+            button.delegate=self;
+            button.text=[NSString stringWithFormat:@"%d", buttonVertIndex*buttonCountHoriz+buttonHorizIndex+1];
+            button.textColor=[UIColor blackColor];
+            button.font=[UIFont systemFontOfSize:15+10*(UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM())];
+            [self.view addSubview:button];
+        }
+    }
 }
 
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
-    for (UIButton *button in self.view.subviews) {
-        if ([button isKindOfClass:[UIButton class]] && [[button currentTitle] intValue]) {
-            BOOL available = [LMLevel completedLevel:[[button currentTitle] intValue]-1];
+    for (LMButtonView *button in self.view.subviews) {
+        if ([button isKindOfClass:[LMButtonView class]]) {
+            BOOL available = [LMLevel completedLevel:[[button text] intValue]-1];
             [button setUserInteractionEnabled:available];
             button.alpha=1-ABS(1-available)/2.0;
-            BOOL challengeComplete = [LMLevel completedChallengeForLevel:[[button currentTitle] intValue]];
+            BOOL challengeComplete = [LMLevel completedChallengeForLevel:[[button text] intValue]];
             if (challengeComplete) {
-                button.titleLabel.textColor=[UIColor yellowColor];
+                button.textColor=[UIColor darkGrayColor];
+                button.buttonColor=[UIColor yellowColor];
             }
+            [button setNeedsDisplay];
         }
     }
 }
@@ -60,6 +103,7 @@
 - (void)viewDidLoad
 {
     [super viewDidLoad];
+    [self createButtons];
 	// Do any additional setup after loading the view.
 }
 
