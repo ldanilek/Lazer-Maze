@@ -12,14 +12,21 @@
 #define CHALLENGE_DONT_USE_MIRRORS @"Solve the level without rotating or moving any mirrors."
 #define CHALLENGE_DONT_ROTATE_MIRRORS @"Solve the level without rotating any mirrors."
 #define CHALLENGE_RIGHT_ANGLES @"Solve level with all lazers at right angles"
+#define CHALLENGE_DONT_CROSS_BEAMS @"Don't cross the beams!"
 
 #define MAX_LEVEL 20
 
+typedef enum {
+    LMLevelClear,
+    LMLevelFoggy,
+} LMLevelType;
+
 @interface LMLevel : NSObject
 
-- (id)initWithLevel:(int)levelIndex; //designated initializer
+- (id)initWithLevel:(int)levelIndex type:(LMLevelType)type; //designated initializer
 
 @property (nonatomic) int levelIndex;//starts at 1
+@property (nonatomic) LMLevelType levelType;
 
 //these are guaranteed to not change
 - (NSString *)instruction;
@@ -38,9 +45,9 @@
 - (NSString *)challenge;
 
 //+ (int)lastUnlockedLevel;
-+ (void)completeLevel:(int)level challenge:(BOOL)challenge;
-+ (BOOL)completedLevel:(int)level;
-+ (BOOL)completedChallengeForLevel:(int)level;
++ (void)completeLevel:(int)level type:(LMLevelType)type challenge:(BOOL)challenge;
++ (BOOL)completedLevel:(int)level type:(LMLevelType)type;
++ (BOOL)completedChallengeForLevel:(int)level type:(LMLevelType)type;
 + (BOOL)resetAllLevels;
 + (BOOL)unlockAllLevels;
 

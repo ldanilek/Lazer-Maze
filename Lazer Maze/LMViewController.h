@@ -8,6 +8,8 @@
 
 #import <UIKit/UIKit.h>
 #import "LMObject.h"
+@class LMButtonView;
+#import "LMLevel.h"
 
 @interface LMViewController : UIViewController
 
@@ -23,9 +25,9 @@
 @property (nonatomic, readonly) CGFloat unitWidth;
 @property (nonatomic, readonly) CGFloat unitHeight;
 
-- (void)loadLevel:(int)levelNumber;
+- (void)loadLevel:(int)levelNumber type:(LMLevelType)type;
 
-@property (nonatomic, weak) IBOutlet UIButton *challengeButton;
+@property (nonatomic, weak) IBOutlet LMButtonView *challengeButton;
 
 @property (nonatomic, weak) IBOutlet UIView *nameView;
 

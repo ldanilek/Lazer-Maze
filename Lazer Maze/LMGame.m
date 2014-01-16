@@ -21,7 +21,7 @@
 
 - (void)setLevelIndex:(int)levelIndex {
     if (levelIndex!=self.level.levelIndex) {
-        self.level = [[LMLevel alloc] initWithLevel:levelIndex];
+        self.level = [[LMLevel alloc] initWithLevel:levelIndex type:self.levelType];
     }
 }
 

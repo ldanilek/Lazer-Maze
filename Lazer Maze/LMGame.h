@@ -11,12 +11,13 @@
 @class LMObject;
 @protocol LMSelectableObject;
 
-@class LMLevel;
+#import "LMLevel.h"
 
 //Main Model Object
 @interface LMGame : NSObject
 
 @property (strong, nonatomic) LMLevel *level;
+@property (nonatomic) LMLevelType levelType;//set this before setting level index
 @property (nonatomic) int levelIndex;
 
 @property (strong, nonatomic) NSOrderedSet *allObjects;

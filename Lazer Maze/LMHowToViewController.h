@@ -17,5 +17,6 @@ typedef enum {
 
 @property (nonatomic, weak) IBOutlet UITextView *instructions;
 @property (nonatomic) LMInfoType type;
+@property (nonatomic, weak) IBOutlet UILabel *dontPanic;
 
 @end

@@ -24,4 +24,6 @@
 @property (nonatomic, strong) UIColor *buttonColor;
 @property (nonatomic, strong) UIFont *font;
 
+- (NSString *)currentTitle;
+
 @end

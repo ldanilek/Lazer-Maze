@@ -173,7 +173,7 @@ static LMColor LMColorMakeFromString(NSString *colorString) {
 - (BOOL)absorbtionDoesSomething;
 
 - (id)initWithLocationX:(unsigned int)x y:(unsigned int)y atOrientation:(LMOrientation)orientation;
-- (id)initWithLocationX:(unsigned int)x y:(unsigned int)y atOrientation:(LMOrientation)orientation withColor:(LMColor)color;
+- (id)initWithLocationX:(unsigned int)x y:(unsigned int)y atOrientation:(LMOrientation)orientation withColor:(LMColor)color;//designated initializer
 - (double)reflectingAngle;
 
 @end

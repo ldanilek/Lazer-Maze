@@ -16,7 +16,7 @@
 - (IBAction)colorBlindChanged:(id)sender;
 - (IBAction)menu:(id)sender;
 - (IBAction)resetProgress:(id)sender;
-@property (weak, nonatomic) IBOutlet UIButton *resetProgressButton;
+@property (weak, nonatomic) IBOutlet UIView *resetProgressButton;
 @property (weak, nonatomic) IBOutlet UISwitch *snapAngle;
 - (IBAction)snapChanged:(id)sender;
 

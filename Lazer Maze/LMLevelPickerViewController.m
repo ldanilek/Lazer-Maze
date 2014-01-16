@@ -19,7 +19,11 @@
 @implementation LMLevelPickerViewController
 
 - (void)buttonPressed:(LMButtonView *)button {
-    [self performSegueWithIdentifier:@"level" sender:button];
+    if ([button.text isEqualToString:@"Menu"]) {
+        [self menu:button];
+    } else {
+        [self performSegueWithIdentifier:@"level" sender:button];
+    }
 }
 
 - (IBAction)menu:(id)sender {
@@ -32,7 +36,7 @@
         int levelNumber = [buttonTitle intValue];
         if (levelNumber) {
             LMViewController *gameViewController = segue.destinationViewController;
-            [gameViewController loadLevel:levelNumber];
+            [gameViewController loadLevel:levelNumber type:self.levelType];
         }
     }
 }
@@ -86,11 +90,11 @@
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
     for (LMButtonView *button in self.view.subviews) {
-        if ([button isKindOfClass:[LMButtonView class]]) {
-            BOOL available = [LMLevel completedLevel:[[button text] intValue]-1];
+        if ([button isKindOfClass:[LMButtonView class]]&&![button.text isEqualToString:@"Menu"]) {
+            BOOL available = [LMLevel completedLevel:[[button text] intValue]-1 type:self.levelType];
             [button setUserInteractionEnabled:available];
             button.alpha=1-ABS(1-available)/2.0;
-            BOOL challengeComplete = [LMLevel completedChallengeForLevel:[[button text] intValue]];
+            BOOL challengeComplete = [LMLevel completedChallengeForLevel:[[button text] intValue] type:self.levelType];
             if (challengeComplete) {
                 button.textColor=[UIColor darkGrayColor];
                 button.buttonColor=[UIColor yellowColor];
@@ -103,6 +107,11 @@
 - (void)viewDidLoad
 {
     [super viewDidLoad];
+    LMButtonView *menu = [[LMButtonView alloc] initWithFrame:CGRectMake(10, 30, 60, 30)];
+    menu.font=[UIFont systemFontOfSize:16];
+    menu.text=@"Menu";
+    menu.delegate=self;
+    [self.view addSubview:menu];
     [self createButtons];
 	// Do any additional setup after loading the view.
 }
@@ -111,6 +120,10 @@
 {
     [super didReceiveMemoryWarning];
     // Dispose of any resources that can be recreated.
+}
+
+-(UIStatusBarStyle)preferredStatusBarStyle{
+    return UIStatusBarStyleLightContent;
 }
 
 @end

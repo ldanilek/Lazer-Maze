@@ -7,9 +7,11 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "LMLevel.h"
 
 @interface LMLevelPickerViewController : UIViewController
 
 - (IBAction)menu:(id)sender;
+@property (nonatomic) LMLevelType levelType;
 
 @end

@@ -9,6 +9,7 @@
 #import <QuartzCore/QuartzCore.h>
 
 #import "LMOptions.h"
+#import "LMButtonView.h"
 
 #import "LMViewController.h"
 #import "LMGame.h"
@@ -55,7 +56,7 @@ static LMGBeamRay beamRayMake(CGPoint start, CGFloat angle) {
 
 @end
 
-@interface LMViewController () <InterpreterProtocol, UIAlertViewDelegate>
+@interface LMViewController () <InterpreterProtocol, UIAlertViewDelegate, LMButtonDelegate>
 
 @property (strong, nonatomic) LMGame *game;
 
@@ -86,9 +87,18 @@ static LMGBeamRay beamRayMake(CGPoint start, CGFloat angle) {
 
 @property (nonatomic) LMObject <LMSelectableObject> *selectedObject;
 
+@property (strong, nonatomic) NSMutableDictionary *pointListsForLazer;
+
 @end
 
 @implementation LMViewController
+
+- (NSMutableDictionary *)pointListsForLazer {
+    if (!_pointListsForLazer) {
+        _pointListsForLazer=[NSMutableDictionary dictionary];
+    }
+    return _pointListsForLazer;
+}
 
 - (BOOL)grid {
     return [LMOptions grid];
@@ -100,6 +110,7 @@ static LMGBeamRay beamRayMake(CGPoint start, CGFloat angle) {
 
 - (void)setChallengeActive:(BOOL)challengeActive {
     _challengeActive=challengeActive;
+    self.challengeButton.hidden=!challengeActive;
 }
 
 //takes an event and appends @" level %d", levelIndex
@@ -119,8 +130,8 @@ static LMGBeamRay beamRayMake(CGPoint start, CGFloat angle) {
 }
 
 - (void)resetChallenge {
+    self.pointListsForLazer=nil;
     self.challengeActive = ![_game.challenge isEqualToString:CHALLENGE_NONE];
-    self.challengeButton.hidden = !self.challengeActive;
 }
 
 - (IBAction)reset:(id)sender {
@@ -128,8 +139,8 @@ static LMGBeamRay beamRayMake(CGPoint start, CGFloat angle) {
     [self reset];
 }
 
-- (void)loadLevel:(int)levelNumber {
-    self.game.level = [[LMLevel alloc] initWithLevel:levelNumber];
+- (void)loadLevel:(int)levelNumber type:(LMLevelType)type {
+    self.game.level = [[LMLevel alloc] initWithLevel:levelNumber type:type];
     [self resetChallenge];
     [self checkpoint:@"Started"];
 }
@@ -170,7 +181,7 @@ static LMGBeamRay beamRayMake(CGPoint start, CGFloat angle) {
             nextLevel=NEXT_LEVEL_MESSAGE;
         }
         
-        [LMLevel completeLevel:self.game.levelIndex challenge:self.challengeActive];
+        [LMLevel completeLevel:self.game.levelIndex type:self.game.levelType challenge:self.challengeActive];
         
         UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"You Won!" message:message delegate:self cancelButtonTitle:nil otherButtonTitles:PLAY_AGAIN_MESSAGE, SELECT_LEVEL_MESSAGE, nextLevel, nil];
         self.alert=alert;
@@ -180,8 +191,9 @@ static LMGBeamRay beamRayMake(CGPoint start, CGFloat angle) {
 
 - (void)goToNextLevel {
     int currentLevel = self.game.levelIndex;
+    LMLevelType currentType = self.game.levelType;
     self.game=nil;
-    [self loadLevel:currentLevel+1];
+    [self loadLevel:currentLevel+1 type:currentType];
     [self reset];
 }
 
@@ -204,6 +216,7 @@ static LMGBeamRay beamRayMake(CGPoint start, CGFloat angle) {
 }
 
 - (void)reset {
+    self.pointListsForLazer=nil;
     self.changingObjects=nil;
     self.selectedObject=nil;
     for (id object in [self unchangingObjects]) {
@@ -502,7 +515,34 @@ static double angleFromPointToPoint(CGPoint point1, CGPoint point2) {
     }
 }
 
+- (BOOL)beamsOverlap {
+    for (LMLazer *lazer in self.pointListsForLazer) {
+        NSArray *pointList = self.pointListsForLazer[lazer];
+        for (LMLazer *otherLazer in self.pointListsForLazer) {
+            if (lazer!=otherLazer) {
+                NSArray *otherPointList = self.pointListsForLazer[otherLazer];
+                for (int pointIndex=0; pointIndex+1<pointList.count; pointIndex++) {
+                    CGPoint a = [(LMPoint *)pointList[pointIndex] point];
+                    CGPoint b = [(LMPoint *)pointList[pointIndex+1] point];
+                    for (int otherPointIndex=0; otherPointIndex+1<otherPointList.count; otherPointIndex++) {
+                        CGPoint c = [(LMPoint *)otherPointList[otherPointIndex] point];
+                        CGPoint d = [(LMPoint *)otherPointList[otherPointIndex+1] point];
+                        CGPoint intersection = intersectionOfSegments(a, b, c, d);
+                        if (intersection.x || intersection.y) {
+                            return YES;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return NO;
+}
+
 - (void)selectedObjectHasMovedOrRotated {
+    if (self.challengeActive && [self.game.challenge isEqualToString:CHALLENGE_DONT_CROSS_BEAMS] && [self beamsOverlap]) {
+        self.challengeActive=NO;
+    }
     [self.selectedGameView update];
     [self.highlightGameView update];
 }
@@ -574,7 +614,21 @@ static double angleFromPointToPoint(CGPoint point1, CGPoint point2) {
 - (void)viewDidAppear:(BOOL)animated {
     [self hideInfoViewAnimated:NO];//doesn't work in willappear, called too often in didlayoutsubviews
     [self fadeName];
+    [UIApplication sharedApplication].statusBarHidden=YES;
+    if ([self respondsToSelector:@selector(setNeedsStatusBarAppearanceUpdate)]) {
+        // iOS 7
+        [self performSelector:@selector(setNeedsStatusBarAppearanceUpdate)];
+    }
     [super viewDidAppear:animated];
+}
+
+- (BOOL)prefersStatusBarHidden {
+    return YES;
+}
+
+- (void)viewDidDisappear:(BOOL)animated {
+    [UIApplication sharedApplication].statusBarHidden=NO;
+    [super viewDidDisappear:animated];
 }
 
 - (void)presentName {
@@ -678,8 +732,36 @@ static double angleFromPointToPoint(CGPoint point1, CGPoint point2) {
     //selected.hidden=YES;
 }
 
+- (void)buttonPressed:(LMButtonView *)button {
+    if ([button.text isEqualToString:@"Menu"]) {
+        [self goToMenu:button];
+    } else if ([button.text isEqualToString:@"Reset"]) {
+        [self reset:button];
+    } else if ([button.text isEqualToString:@"Challenge"]) {
+        [self displayChallenge:button];
+    }
+}
+
 - (void)viewDidLoad
 {
+    CGSize menuSize = CGSizeMake(80, 35);
+    LMButtonView *menu = [[LMButtonView alloc] initWithFrame:CGRectMake(10, 10, menuSize.width, menuSize.height)];
+    menu.text=@"Menu";
+    menu.delegate=self;
+    [self.view insertSubview:menu belowSubview:self.infoView];
+    
+    CGSize resetSize = menuSize;
+    LMButtonView *reset = [[LMButtonView alloc] initWithFrame:CGRectMake(20+resetSize.width, 10, resetSize.width, resetSize.height)];
+    reset.text=@"Reset";
+    reset.delegate=self;
+    [self.view insertSubview:reset belowSubview:self.infoView];
+    
+    LMButtonView *challenge = [[LMButtonView alloc] initWithFrame:CGRectMake(30+menuSize.width+resetSize.width, 10, self.view.bounds.size.width-(40+menuSize.width+resetSize.width), menuSize.height)];
+    challenge.text=@"Challenge";
+    challenge.delegate=self;
+    [self.view insertSubview:challenge belowSubview:self.infoView];
+    self.challengeButton=challenge;
+    
     [self setUpGameViews];
     
     CGFloat totalWidth = self.view.bounds.size.width;
@@ -726,8 +808,6 @@ static double angleFromPointToPoint(CGPoint point1, CGPoint point2) {
     [super didReceiveMemoryWarning];
     // Dispose of any resources that can be recreated.
 }
-
-
 
 
 
@@ -1539,7 +1619,9 @@ static BOOL isRightAngle(double angle) {
         //decrease beamPower by the length of beam used
         beamPower -= distance;
     }
-    return [list copy];
+    NSArray *pointList = [list copy];
+    [self.pointListsForLazer setObject:pointList forKey:lazer];
+    return pointList;
 }
 
 static CGPoint centerOfRect(CGRect rect) {

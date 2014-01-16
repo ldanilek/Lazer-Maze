@@ -8,7 +8,7 @@
 
 #import "LMObject.h"
 
-@interface LMLazer : LMObject <LMSelectableObject, LMLinkableObject>
+@interface LMLazer : LMObject <LMSelectableObject, LMLinkableObject, NSCopying>
 
 //like a cookie!
 @property (nonatomic, strong) id beam;

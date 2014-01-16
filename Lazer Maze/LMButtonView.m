@@ -16,6 +16,24 @@
 
 @implementation LMButtonView
 
+- (NSString *)currentTitle {
+    return self.text;
+}
+
+- (UIColor *)textColor {
+    if (!_textColor) {
+        _textColor=[UIColor blackColor];
+    }
+    return _textColor;
+}
+
+- (UIFont *)font {
+    if (!_font) {
+        _font=[UIFont systemFontOfSize:20];
+    }
+    return _font;
+}
+
 - (id)initWithFrame:(CGRect)frame {
     if (self=[super initWithFrame:frame]) {
         //UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(tap:)];
@@ -50,7 +68,7 @@
     int cancel = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() ? IPAD_CANCEL_DISTANCE: CANCEL_DISTANCE;
     UITouch *touch = [touches anyObject];
     CGPoint touchplace = [touch locationInView:self];
-    self.depressed=sqrt(pow(touchplace.x-self.bounds.size.width/2, 2)+pow(touchplace.y-self.bounds.size.height/2, 2))<cancel;
+    self.depressed=CGRectContainsPoint(self.bounds, touchplace) || sqrt(pow(touchplace.x-self.bounds.size.width/2, 2)+pow(touchplace.y-self.bounds.size.height/2, 2))<cancel;
 }
 
 - (UIColor *)buttonColor {

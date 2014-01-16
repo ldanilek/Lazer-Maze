@@ -61,4 +61,13 @@
     return self;
 }
 
+- (id)copyWithZone:(NSZone *)zone {
+    LMLazer *lazer = [[self.class alloc] initWithLocationX:self.location.horizontalIndex y:self.location.verticalIndex atOrientation:self.orientation withColor:self.color];
+    lazer.angle=self.angle;
+    lazer.beam=self.beam;
+    lazer.objectTouched=self.objectTouched;
+    lazer.on=self.isOn;
+    return lazer;
+}
+
 @end
