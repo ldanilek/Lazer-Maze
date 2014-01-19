@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Instruction Rect</key>
+	<string>{{100,250},{210,130}}</string>
+	<key>Instruction Rect iPad</key>
+	<string>{{0,0},{300,100}}</string>
+	<key>Instruction</key>
+	<string>On a clear day, lazers don&apos;t disperse nearly as quickly. Unfortunately, you can&apos;t see them.</string>
+	<key>Goals</key>
+	<array>
+		<string>5,1,blue</string>
+	</array>
+	<key>Lazers</key>
+	<array>
+		<string>2,10,down,red</string>
+	</array>
+	<key>Name</key>
+	<string>Invisible</string>
+</dict>
+</plist>

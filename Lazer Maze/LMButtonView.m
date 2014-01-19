@@ -37,6 +37,7 @@
 - (id)initWithFrame:(CGRect)frame {
     if (self=[super initWithFrame:frame]) {
         //UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(tap:)];
+        self.backgroundColor=[UIColor clearColor];
     }
     return self;
 }

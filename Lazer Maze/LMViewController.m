@@ -139,13 +139,16 @@ static LMGBeamRay beamRayMake(CGPoint start, CGFloat angle) {
     [self reset];
 }
 
+#define FOGGINESS 0.25
+
 - (void)loadLevel:(int)levelNumber type:(LMLevelType)type {
     self.game.level = [[LMLevel alloc] initWithLevel:levelNumber type:type];
     [self resetChallenge];
     [self checkpoint:@"Started"];
+    self.view.backgroundColor=[UIColor blackColor];
 }
 
-#define WIN_MESSAGE @"Congratulations, you won!"
+#define WIN_MESSAGE @"Congratulations, you beat level %d."
 #define CHALLENGE_MESSAGE @"Congratulations, you won and completed the challenge!"
 
 - (void)checkChallengeActive {
@@ -172,12 +175,12 @@ static LMGBeamRay beamRayMake(CGPoint start, CGFloat angle) {
         
         [self checkChallengeActive];
         
-        NSString *message = WIN_MESSAGE;
+        NSString *message = [NSString stringWithFormat:WIN_MESSAGE, self.game.levelIndex];
         if (self.challengeActive) {
             message = CHALLENGE_MESSAGE;
         }
         NSString *nextLevel;
-        if (self.game.levelIndex<MAX_LEVEL) {
+        if ((self.game.levelIndex<MAX_LEVEL && self.game.levelType==LMLevelFoggy)||(self.game.levelIndex<MAX_CLEAR_LEVEL && self.game.levelType==LMLevelClear)) {
             nextLevel=NEXT_LEVEL_MESSAGE;
         }
         
@@ -705,8 +708,7 @@ static double angleFromPointToPoint(CGPoint point1, CGPoint point2) {
     self.gameView.frame=gameViewFrame;
     self.gameView.interpreter=self;
     self.gameView.type=DisplayChanging;
-    self.gameView.backgroundColor=[UIColor clearColor];
-    //self.gameView.hidden=YES;
+    
     
     LMView *unchanging = [[LMView alloc] initWithFrame:gameViewFrame type:DisplayUnchanging interpreter:self];
     [self.view insertSubview:unchanging belowSubview:self.gameView];
@@ -718,6 +720,10 @@ static double angleFromPointToPoint(CGPoint point1, CGPoint point2) {
     [self.view insertSubview:highlighted belowSubview:self.unchangingView];
     highlighted.alpha=.5;
     self.highlightGameView=highlighted;
+    self.highlightGameView.backgroundColor=[UIColor blackColor];
+    if (self.game.levelType==LMLevelFoggy) {
+        self.highlightGameView.backgroundColor=[UIColor colorWithWhite:FOGGINESS alpha:1];
+    }
     //highlighted.hidden=YES;
     
     if ([self grid]) {
@@ -1187,9 +1193,15 @@ static CGPoint intersectionOfRectangleWithBeam(CGPoint line1, CGPoint line2, CGF
         } else if (wall.orientation==OrientationRight) {
             start = CGPointMake(x+unitWidth, y);
             end = CGPointMake(x+unitWidth, y+unitHeight);
-        } else { //left
+        } else if (wall.orientation==OrientationLeft) { //left
             start = CGPointMake(x, y);
             end = CGPointMake(x, y+unitHeight);
+        } else if (wall.orientation==OrientationDiagonalTopToBottom) {
+            start = CGPointMake(x, y);
+            end = CGPointMake(x+unitWidth, y+unitHeight);
+        } else {
+            start = CGPointMake(x, y+unitHeight);
+            end = CGPointMake(x+unitWidth, y);
         }
         
         thickness = WALL_THICKNESS;
@@ -1385,8 +1397,8 @@ static CGPoint intersectionOfRectangleWithBeam(CGPoint line1, CGPoint line2, CGF
         [self.buttonsPressed addObject:object];
         [(LMButton *)object setActivated:YES];
         self.changingObjects=nil;
-        [self.gameView setNeedsDisplay];
-        [self.highlightGameView setNeedsDisplay];
+        [self.gameView performSelector:@selector(setNeedsDisplay) withObject:nil afterDelay:0];
+        [self.highlightGameView performSelector:@selector(setNeedsDisplay) withObject:nil afterDelay:0];
     } else if ([object isKindOfClass:[LMGoal class]]) {
         lazer.objectTouched=object;
         [self activateGoal:(LMGoal *)object];
@@ -1525,32 +1537,38 @@ static BOOL isRightAngle(double angle) {
     CGPoint rayStart = center;
     
     CGFloat beamPower = 0;
-    switch (lazer.color) {
-        case ColorBlue:
-            beamPower=BLUE_POWER;
-            break;
-            
-        case ColorGreen:
-            beamPower=GREEN_POWER;
-            break;
-            
-        case ColorYellow:
-            beamPower=YELLOW_POWER;
-            break;
-            
-        case ColorOrange:
-            beamPower=ORANGE_POWER;
-            break;
-            
-        case ColorRed:
-            beamPower=RED_POWER;
-            break;
-            
-        default:
-            NSLog(@"No Such Lazer Color");
-            abort();
+    if (self.game.levelType==LMLevelFoggy) {
+        switch (lazer.color) {
+            case ColorBlue:
+                beamPower=BLUE_POWER;
+                break;
+                
+            case ColorGreen:
+                beamPower=GREEN_POWER;
+                break;
+                
+            case ColorYellow:
+                beamPower=YELLOW_POWER;
+                break;
+                
+            case ColorOrange:
+                beamPower=ORANGE_POWER;
+                break;
+                
+            case ColorRed:
+                beamPower=RED_POWER;
+                break;
+                
+            default:
+                NSLog(@"No Such Lazer Color");
+                abort();
+        }
+        beamPower*=[self unitWidth]; //in pixel distance
+    } else if (self.game.levelType==LMLevelClear) {
+        beamPower = 50*[self unitWidth];
     }
-    beamPower*=[self unitWidth]; //in pixel distance
+    BOOL shouldContinue = self.game.levelType==LMLevelClear;
+    
     
     CGFloat angle = startAngle;
     LMColor lazerColor = lazer.color;
@@ -1570,7 +1588,7 @@ static BOOL isRightAngle(double angle) {
             //find distance between intersection and rayStart
             CGFloat distanceToIntersection = CGPointDistance(intersection, rayStart);
             //if this distance is greater than beamPower, go with the end of the beam as determined by beamPower
-            if (distanceToIntersection>beamPower) {
+            if (distanceToIntersection>beamPower && !shouldContinue) {
                 //no object was touched (fizzled out first). Stop beam when beamPower is 0
                 distance = beamPower;
                 
@@ -1601,6 +1619,7 @@ static BOOL isRightAngle(double angle) {
         } else {
             //no object was touched. Stop beam when beamPower is 0
             distance = beamPower;
+            
             
             rayEnd.x+=distance*cosf(angle);
             rayEnd.y+=distance*sinf(angle);
@@ -1653,6 +1672,9 @@ static CGPoint centerOfRect(CGRect rect) {
         //right
         [path moveToPoint:CGPointMake(radius, 0)];
         [path addLineToPoint:CGPointMake(radius-length, 0)];
+    } else if (self.game.levelType==LMLevelClear) {
+        [path moveToPoint:CGPointMake(radius+length, 0)];
+        [path addLineToPoint:CGPointMake(radius-length, 0)];
     }
     
     //bottom
@@ -1693,12 +1715,15 @@ static CGPoint centerOfRect(CGRect rect) {
         center.x+=protrusion*cos(lazer.angle);
         center.y+=protrusion*sin(lazer.angle);
         UIBezierPath *beam = [self beamPathForLazer:lazer center:center startAngle:lazer.angle];
-        lazer.beam = beam;
+        if (self.game.levelType==LMLevelFoggy || BETA) {
+            lazer.beam = beam;
+        }
     } else {
         id untouched = lazer.objectTouched;
         lazer.objectTouched=nil;
         [self lazerRemovedFromObject:untouched];
         lazer.beam=nil;
+        [self.pointListsForLazer removeObjectForKey:lazer];
     }
 }
 
@@ -1790,16 +1815,30 @@ static CGPoint centerOfRect(CGRect rect) {
                 height = WALL_THICKNESS;
                 y-=WALL_THICKNESS/2.0;
                 if (wall.orientation==OrientationBottom) y+=unitHeight;
-            } else {
+            } else if (wall.orientation==OrientationLeft||wall.orientation==OrientationRight) {
                 height = unitHeight;
                 width=WALL_THICKNESS;
                 x-=WALL_THICKNESS/2.0;
                 if (wall.orientation==OrientationRight) x+=unitWidth;
+            } else {
+                //x+=WALL_THICKNESS/2.;
+                width=WALL_THICKNESS;
+                height=sqrt(2)*unitHeight;
+                x=-WALL_THICKNESS/2.;
+                y=-sqrt(2)*unitHeight/2.;
             }
             
             CGRect rect = CGRectMake(x, y, width, height);
             path=[UIBezierPath bezierPathWithRect:rect];
             path.lineJoinStyle=kCGLineCapSquare;
+            
+            if (wall.orientation==OrientationDiagonalTopToBottom||wall.orientation==OrientationDiagonalBottomToTop) {
+                CGFloat angle = M_PI/4;
+                if (wall.orientation==OrientationDiagonalTopToBottom) angle*=-1;
+                [path applyTransform:CGAffineTransformMakeRotation(angle)];
+                [path applyTransform:CGAffineTransformMakeTranslation(unitWidth*(wall.location.horizontalIndex+.5), unitHeight*(wall.location.verticalIndex+.5))];
+            }
+            
         } else if ([object isMemberOfClass:[LMLazer class]]) {
             LMLazer *lazer = object;
             CGPoint center = [self centerOfObject:lazer];

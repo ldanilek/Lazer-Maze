@@ -146,10 +146,19 @@ enum LEVELS {
             LMWallSegment *wall = [[LMWallSegment alloc] initWithLocationX:x y:y atOrientation:orientation];
             [walls addObject:wall];
         };
+        void(^addColoredWall)(unsigned int, unsigned int, LMOrientation, LMColor) = ^(unsigned int x, unsigned int y, LMOrientation orientation, LMColor color) {
+            LMWallSegment *wall = [[LMWallSegment alloc] initWithLocationX:x y:y atOrientation:orientation withColor:color];
+            [walls addObject:wall];
+        };
         void(^addEncodedWall)(NSString *encodedWall) = ^(NSString *encodedWall) {
             NSArray *parts = [encodedWall componentsSeparatedByString:@","];
+            if (parts.count==3) {//white wall by default
+                addWall([parts[0] intValue], [parts[1] intValue], LMOrientationMakeFromString(parts[2]));
+            } else {
+                addColoredWall([parts[0] intValue], [parts[1] intValue], LMOrientationMakeFromString(parts[2]), LMColorMakeFromString(parts[3]));
+            }
             
-            addWall([parts[0] intValue], [parts[1] intValue], LMOrientationMakeFromString(parts[2]));
+            
         };
         
         //adds walls all around
@@ -1080,7 +1089,7 @@ enum LEVELS {
                 default:
                 {
                     NSDictionary *levelText = [self levelFile];
-                    NSArray *encodedMirrors = levelText[@"Mirror"];
+                    NSArray *encodedMirrors = levelText[@"Mirrors"];
                     for (NSString *encodedMirror in encodedMirrors) {
                         addEncodedMirror(encodedMirror);
                     }
@@ -1089,7 +1098,7 @@ enum LEVELS {
             }
         } else {
             NSDictionary *levelText = [self levelFile];
-            NSArray *encodedMirrors = levelText[@"Mirror"];
+            NSArray *encodedMirrors = levelText[@"Mirrors"];
             for (NSString *encodedMirror in encodedMirrors) {
                 addEncodedMirror(encodedMirror);
             }
@@ -1237,9 +1246,7 @@ enum LEVELS {
 }
 
 - (void)setLevelIndex:(int)levelIndex {
-    if (levelIndex<=MAX_LEVEL) {
-        _levelIndex=levelIndex;
-    }
+    _levelIndex=levelIndex;
 }
 
 - (void)resetLevel {
@@ -1292,19 +1299,22 @@ enum LEVELS {
 
 + (BOOL)resetAllLevels {
     for (int level = 1; level<=MAX_LEVEL; level++) {
-        for (int type=0; type<2; type++) {
-            [[NSUserDefaults standardUserDefaults] setBool:NO forKey:[self completionKeyForLevel:level type:type]];
-            [[NSUserDefaults standardUserDefaults] setBool:NO forKey:[self challengeKeyForLevel:level type:type]];
-        }
+        [[NSUserDefaults standardUserDefaults] setBool:NO forKey:[self completionKeyForLevel:level type:LMLevelFoggy]];
+        [[NSUserDefaults standardUserDefaults] setBool:NO forKey:[self challengeKeyForLevel:level type:LMLevelFoggy]];
+    }
+    for (int level=1; level<=MAX_CLEAR_LEVEL; level++) {
+        [[NSUserDefaults standardUserDefaults] setBool:NO forKey:[self completionKeyForLevel:level type:LMLevelClear]];
+        [[NSUserDefaults standardUserDefaults] setBool:NO forKey:[self challengeKeyForLevel:level type:LMLevelClear]];
     }
     return [[NSUserDefaults standardUserDefaults] synchronize];
 }
 
 + (BOOL)unlockAllLevels {
     for (int level = 1; level<=MAX_LEVEL; level++) {
-        for (int type=0; type<2; type++) {
-            [[NSUserDefaults standardUserDefaults] setBool:YES forKey:[self completionKeyForLevel:level type:type]];
-        }
+        [[NSUserDefaults standardUserDefaults] setBool:YES forKey:[self completionKeyForLevel:level type:LMLevelFoggy]];
+    }
+    for (int level=1; level<=MAX_CLEAR_LEVEL; level++) {
+        [[NSUserDefaults standardUserDefaults] setBool:YES forKey:[self completionKeyForLevel:level type:LMLevelClear]];
     }
     return [[NSUserDefaults standardUserDefaults] synchronize];
 }

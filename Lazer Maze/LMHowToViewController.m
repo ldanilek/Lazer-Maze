@@ -11,7 +11,7 @@
 #import "LMOptions.h"
 
 @interface LMHowToViewController () <LMButtonDelegate, UIAlertViewDelegate>
-
+@property int easterEggCount;
 @end
 
 @implementation LMHowToViewController
@@ -32,7 +32,7 @@
 - (void)viewDidLoad
 {
     if (self.type==LMHowToInfo) {
-        self.instructions.text = @"Lazer Maze is a game combining concepts about light into a fun format. Each level may contain the following objects:\n\n\tLazers\nA lazer of a certain color shoots a beam of light of that same color. Red (mostly harmless) lazers are always active, while other, more powerful lazers must be activated by buttons. Lazer beams bounce off objects of their color, or white, and are absorbed by objects of other colors. This absorbtion can cause things to happen. You can rotate lazers by tapping and dragging. Lazer beams fizzle out after a certain distance, depending on their wavelength.\n\n\tWalls\nA wall is an obstacle. It reflects lazer beams of all colors.\n\n\tButtons\nButtons are rectangles set in the middle of walls. A button can be activated by an absorbed lazer beam. A button will activate certain lazers or doors, depending on the particular button.\n\n\tMirrors\nA mirror is a movable, rotatable object which can be very useful for bouncing lazers. Move a mirror by dragging it; rotate it by dragging near it. Colored mirrors will be destroyed if touched by lazer beams of higher wavelength. For example, red mirrors will be destroyed by blue lazer beams.\n\n\tDoors\nDoors swing open and shut when activated by buttons.\n\n\tGoals\nGoals are activated by absorbed lazer beams. The object of the game is to activate all of the goals.\n\n\tShare and Enjoy Lazer Maze!";
+        self.instructions.text = @"Lazer Maze is a game combining concepts about light into a fun format. Each level may contain the following objects:\n\n\tLazers\nA lazer of a certain color shoots a beam of light of that same color. Red (mostly harmless) lazers are always active, while other, more powerful lazers must be activated by buttons. Lazer beams bounce off objects of their color, or white, and are absorbed by objects of other colors. This absorbtion can cause things to happen. You can rotate lazers by tapping and dragging. Lazer beams fizzle out after a certain distance, depending on their wavelength.\n\n\tWalls\nA wall is an obstacle. It reflects lazer beams but cannot be moved or rotated.\n\n\tButtons\nButtons are rectangles set in the middle of walls. A button can be activated by an absorbed lazer beam. A button will activate certain lazers or doors, depending on the particular button.\n\n\tMirrors\nA mirror is a movable, rotatable object which can be very useful for bouncing lazers. Move a mirror by dragging it; rotate it by dragging near it. Colored mirrors will be destroyed if touched by lazer beams of higher wavelength. For example, red mirrors will be destroyed by blue lazer beams.\n\n\tDoors\nDoors swing open and shut when activated by buttons.\n\n\tGoals\nGoals are activated by absorbed lazer beams. The object of the game is to activate all of the goals.\n\n\tShare and Enjoy Lazer Maze!";
         
     } else if (self.type==LMAboutPhysicsInfo) {
         
@@ -61,9 +61,12 @@
 }
 
 - (void)easterEgg:(UIGestureRecognizer *)gestureRecognizer {
+    if (self.easterEggCount==5) {
+        UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Would you like to unlock all Levels?" message:Nil delegate:self cancelButtonTitle:@"No" otherButtonTitles:@"Yes", nil];
+        [alert show];
+    }
     
-    UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Would you like to unlock all Levels?" message:Nil delegate:self cancelButtonTitle:@"No" otherButtonTitles:@"Yes", nil];
-    [alert show];
+    self.easterEggCount++;
 }
 
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {

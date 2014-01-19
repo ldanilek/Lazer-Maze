@@ -19,6 +19,16 @@
 
 @implementation LMGame
 
+- (LMLevelType)levelType {
+    return self.level.levelType;
+}
+
+- (void)setLevelType:(LMLevelType)levelType {
+    if (levelType!=self.level.levelType) {
+        self.level = [[LMLevel alloc] initWithLevel:self.levelIndex type:levelType];
+    }
+}
+
 - (void)setLevelIndex:(int)levelIndex {
     if (levelIndex!=self.level.levelIndex) {
         self.level = [[LMLevel alloc] initWithLevel:levelIndex type:self.levelType];

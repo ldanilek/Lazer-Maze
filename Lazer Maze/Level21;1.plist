@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Goals</key>
+	<array>
+		<string>0,7,red</string>
+		<string>1,5,orange</string>
+		<string>3,4,green</string>
+		<string>4,4,blue</string>
+		<string>5,4,blue</string>
+		<string>6,4,green</string>
+		<string>8,5,orange</string>
+		<string>9,7,red</string>
+	</array>
+	<key>Walls</key>
+	<array>
+		<string>0,11,left</string>
+		<string>0,10,left</string>
+		<string>7,9,bottom</string>
+		<string>2,9,bottom</string>
+	</array>
+	<key>Lazers</key>
+	<array>
+		<string>5,5,down,yellow</string>
+		<string>6,5,bottomleft,yellow</string>
+		<string>4,5,bottomright,yellow</string>
+		<string>4,6,right,yellow</string>
+		<string>6,6,left,yellow</string>
+		<string>4,7,topright,yellow</string>
+		<string>6,7,topleft,yellow</string>
+		<string>5,7,up,yellow</string>
+		<string>4,11,left,red</string>
+		<string>2,1,down,blue</string>
+		<string>7,1,down,blue</string>
+		<string>8,10,left,green</string>
+	</array>
+	<key>Buttons</key>
+	<array>
+		<string>7,9,bottom,yellow,0,1,2,3</string>
+		<string>2,9,bottom,yellow,4,5,6,7</string>
+		<string>0,11,left,green,11</string>
+		<string>0,10,left,blue,9,10</string>
+	</array>
+	<key>Name</key>
+	<string>Sunburst</string>
+</dict>
+</plist>

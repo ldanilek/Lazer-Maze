@@ -59,35 +59,41 @@
 - (void)viewDidLoad
 {
     randomize();
-    CGSize selectLevelButtonSize = CGSizeMake(200, 50);
-    CGFloat selectSpacing = 10;
-    CGSize doubleButtonSize = CGSizeMake(150, 40);
-    CGFloat doubleButtonY = self.view.bounds.size.height*3/4-doubleButtonSize.height/2;
-    CGFloat averageLevelPickerHeight = (doubleButtonY+[self titleLabel].bounds.size.height+[self titleLabel].bounds.origin.y)/2;
-    LMButtonView *selectLevelButton = [[LMButtonView alloc] initWithFrame:CGRectMake(self.view.bounds.size.width/2-selectLevelButtonSize.width/2, averageLevelPickerHeight-selectLevelButtonSize.height-selectSpacing/2, selectLevelButtonSize.width, selectLevelButtonSize.height)];
+    CGFloat fullWidth = 250;
+    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+        fullWidth = self.view.bounds.size.width-150;
+    }
+    CGFloat leftX = self.view.bounds.size.width/2-fullWidth/2;
+    CGFloat buttonHeight = 50;
+    CGFloat doubleButtonY = self.view.bounds.size.height*3/4-buttonHeight/2;
+    CGFloat bottomTitleY = [self titleLabel].bounds.size.height+[self titleLabel].bounds.origin.y;
+    CGFloat averageLevelPickerHeight = (doubleButtonY+bottomTitleY)/2;
+    CGFloat selectSpacing = (doubleButtonY-2*buttonHeight-bottomTitleY)/3;
+    CGFloat doubleWidth = (self.view.bounds.size.width-2*leftX-20)/2;
+    
+    LMButtonView *selectLevelButton = [[LMButtonView alloc] initWithFrame:CGRectMake(leftX, averageLevelPickerHeight-buttonHeight-selectSpacing/2, fullWidth, buttonHeight)];
     selectLevelButton.text = LEVEL_SELECT_TITLE;
     [self.view addSubview:selectLevelButton];
     selectLevelButton.delegate=self;
     
-    LMButtonView *clearLevelButton = [[LMButtonView alloc] initWithFrame:CGRectMake(self.view.bounds.size.width/2-selectLevelButtonSize.width/2, averageLevelPickerHeight+selectSpacing/2, selectLevelButtonSize.width, selectLevelButtonSize.height)];
+    LMButtonView *clearLevelButton = [[LMButtonView alloc] initWithFrame:CGRectMake(self.view.bounds.size.width/2-fullWidth/2, averageLevelPickerHeight+selectSpacing/2, fullWidth, buttonHeight)];
     clearLevelButton.text = CLEAR_LEVELS_SELECT_TITLE;
     [self.view addSubview:clearLevelButton];
     clearLevelButton.delegate=self;
     
-    LMButtonView *optionsButton = [[LMButtonView alloc] initWithFrame:CGRectMake(self.view.bounds.size.width/4-doubleButtonSize.width/2, doubleButtonY, doubleButtonSize.width, doubleButtonSize.height)];
+    LMButtonView *optionsButton = [[LMButtonView alloc] initWithFrame:CGRectMake(leftX, doubleButtonY, doubleWidth, buttonHeight)];
     optionsButton.text=OPTIONS_TITLE;
     optionsButton.delegate=self;
     [self.view addSubview:optionsButton];
     optionsButton.buttonColor=[UIColor blueColor];
     
-    LMButtonView *howToButton = [[LMButtonView alloc] initWithFrame:CGRectMake(self.view.bounds.size.width*3/4-doubleButtonSize.width/2, doubleButtonY, doubleButtonSize.width, doubleButtonSize.height)];
+    LMButtonView *howToButton = [[LMButtonView alloc] initWithFrame:CGRectMake(self.view.bounds.size.width-leftX-doubleWidth, doubleButtonY, doubleWidth, buttonHeight)];
     howToButton.text=HOW_TO_PLAY_TITLE;
     howToButton.delegate=self;
     [self.view addSubview:howToButton];
     howToButton.buttonColor=[UIColor redColor];
     
-    CGSize aboutPhysSize = CGSizeMake(300, 40);
-    LMButtonView *aboutPhysButton = [[LMButtonView alloc] initWithFrame:CGRectMake(self.view.bounds.size.width/2-aboutPhysSize.width/2, self.view.bounds.size.height*7/8-aboutPhysSize.height/2, aboutPhysSize.width, aboutPhysSize.height)];
+    LMButtonView *aboutPhysButton = [[LMButtonView alloc] initWithFrame:CGRectMake(self.view.bounds.size.width/2-fullWidth/2, self.view.bounds.size.height*7/8-buttonHeight/2, fullWidth, buttonHeight)];
     aboutPhysButton.text=ABOUT_PHYSICS_TITLE;
     aboutPhysButton.delegate=self;
     [self.view addSubview:aboutPhysButton];

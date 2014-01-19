@@ -11,7 +11,11 @@
 @implementation LMLazer
 
 - (void)turnOn {
-    self.on=YES;
+    self.activations++;
+}
+
+- (BOOL)isOn {
+    return self.activations!=0;
 }
 
 - (void)setColor:(LMColor)color {
@@ -21,7 +25,7 @@
 }
 
 - (void)setOrientation:(LMOrientation)orientation {
-    if (orientation==OrientationBottom||orientation==OrientationTop||OrientationLeft==orientation||OrientationRight==orientation) {
+    if (orientation==OrientationBottom||orientation==OrientationTop||OrientationLeft==orientation||OrientationRight==orientation||OrientationTopLeft==orientation||OrientationTopRight==orientation||OrientationBottomLeft==orientation||OrientationBottomRight==orientation) {
         super.orientation=orientation;
     }
     if (orientation==OrientationRight) {
@@ -36,10 +40,22 @@
     if (orientation==OrientationDown) {
         self.angle=M_PI/2;
     }
+    if (orientation==OrientationBottomLeft) {
+        self.angle=3*M_PI/4;
+    }
+    if (orientation==OrientationBottomRight) {
+        self.angle=M_PI/4;
+    }
+    if (orientation==OrientationTopLeft) {
+        self.angle=5*M_PI/4;
+    }
+    if (orientation==OrientationTopRight) {
+        self.angle=7*M_PI/4;
+    }
 }
 
 - (void)turnOff {
-    self.on=NO;
+    self.activations--;
 }
 
 - (void)setAngle:(double)angle {
@@ -55,7 +71,7 @@
 - (id)initWithLocationX:(unsigned int)x y:(unsigned int)y atOrientation:(LMOrientation)orientation withColor:(LMColor)color {
     if (self=[super initWithLocationX:x y:y atOrientation:orientation withColor:color]) {
         if (self.color==ColorRed) {
-            self.on=YES;
+            self.activations=1;
         }
     }
     return self;
@@ -66,8 +82,12 @@
     lazer.angle=self.angle;
     lazer.beam=self.beam;
     lazer.objectTouched=self.objectTouched;
-    lazer.on=self.isOn;
+    lazer.activations=self.activations;
     return lazer;
+}
+
+- (NSString *)description {
+    return [super.description stringByAppendingFormat:@" on:%d", self.isOn];
 }
 
 @end

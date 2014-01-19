@@ -20,7 +20,7 @@
     //[TestFlight setDeviceIdentifier:[[UIDevice currentDevice] uniqueIdentifier]];
 #pragma clang diagnostic pop
     
-    [TestFlight takeOff:@"2554fc209656d9c251f14714c832d396_OTYxNDUyMDEyLTA2LTAyIDEzOjEwOjU2LjE0ODcyNQ"];
+    //[TestFlight takeOff:@"2554fc209656d9c251f14714c832d396_OTYxNDUyMDEyLTA2LTAyIDEzOjEwOjU2LjE0ODcyNQ"];
 #endif
     application.statusBarStyle=UIStatusBarStyleDefault;
     

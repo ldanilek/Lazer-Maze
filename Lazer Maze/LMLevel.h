@@ -14,7 +14,8 @@
 #define CHALLENGE_RIGHT_ANGLES @"Solve level with all lazers at right angles"
 #define CHALLENGE_DONT_CROSS_BEAMS @"Don't cross the beams!"
 
-#define MAX_LEVEL 20
+#define MAX_LEVEL 40
+#define MAX_CLEAR_LEVEL 20
 
 typedef enum {
     LMLevelClear,

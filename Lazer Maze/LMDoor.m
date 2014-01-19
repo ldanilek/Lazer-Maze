@@ -11,6 +11,8 @@
 @interface LMDoor ()
 
 @property BOOL opening;
+@property (nonatomic) int activations;
+- (void)setOpen:(BOOL)open;
 
 @end
 
@@ -47,7 +49,7 @@
 
 
 - (void)open {
-    self.open=YES;
+    self.activations++;
 }
 
 #define DURATION .8
@@ -110,8 +112,17 @@
     self.angle = angleFromCornerToCorner(self.hinge, self.swingingCorner);
 }
 
+- (void)setActivations:(int)activations {
+    _activations=activations;
+    if (activations==0) {
+        [self setOpen:NO];
+    } else {
+        [self setOpen:YES];
+    }
+}
+
 - (void)close {
-    self.open=NO;
+    self.activations--;
 }
 
 - (void)setAngle:(double)angle {

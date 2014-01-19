@@ -63,6 +63,7 @@
             subview.hidden=YES;
         }
     }
+    
     int buttonCountHoriz = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() ? IPAD_BUTTON_COUNT_HORIZ : BUTTON_COUNT_HORIZ;
     int buttonCountVert = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() ? IPAD_BUTTON_COUNT_VERT : BUTTON_COUNT_VERT;
     int buttonWidth = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() ? IPAD_BUTTON_WIDTH : BUTTON_WIDTH;
@@ -73,18 +74,28 @@
     
     int horizSpacing = (self.view.frame.size.width - sidePad*2 - buttonWidth)/(buttonCountHoriz-1) - buttonWidth;
     int vertSpacing = (self.view.frame.size.height - topPad - bottomPad - buttonHeight)/(buttonCountVert-1) - buttonHeight;
-    for (int buttonHorizIndex = 0; buttonHorizIndex<buttonCountHoriz; buttonHorizIndex++) {
-        CGFloat x = sidePad+buttonHorizIndex*(horizSpacing+buttonWidth);
-        for (int buttonVertIndex=0; buttonVertIndex<buttonCountVert; buttonVertIndex++) {
-            CGFloat y = topPad+buttonVertIndex*(vertSpacing+buttonHeight);
-            LMButtonView *button = [[LMButtonView alloc] initWithFrame:CGRectMake(x, y, buttonWidth, buttonHeight)];
-            button.delegate=self;
-            button.text=[NSString stringWithFormat:@"%d", buttonVertIndex*buttonCountHoriz+buttonHorizIndex+1];
-            button.textColor=[UIColor blackColor];
-            button.font=[UIFont systemFontOfSize:15+10*(UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM())];
-            [self.view addSubview:button];
+    
+    CGFloat scrollHeight = self.view.bounds.size.height-topPad-bottomPad;
+    UIScrollView *scrollView = [[UIScrollView alloc] initWithFrame:CGRectMake(0, topPad, self.view.bounds.size.width, scrollHeight)];
+    int buttonPages = (self.levelType==LMLevelClear?MAX_CLEAR_LEVEL:MAX_LEVEL)/20;
+    scrollView.contentSize = CGSizeMake(self.view.bounds.size.width*buttonPages, scrollHeight);
+    scrollView.pagingEnabled=YES;
+    for (int buttonPage = 0; buttonPage<buttonPages; buttonPage++) {
+        for (int buttonHorizIndex = 0; buttonHorizIndex<buttonCountHoriz; buttonHorizIndex++) {
+            CGFloat x = sidePad+buttonHorizIndex*(horizSpacing+buttonWidth) + buttonPage*self.view.bounds.size.width;
+            for (int buttonVertIndex=0; buttonVertIndex<buttonCountVert; buttonVertIndex++) {
+                CGFloat y = buttonVertIndex*(vertSpacing+buttonHeight);
+                LMButtonView *button = [[LMButtonView alloc] initWithFrame:CGRectMake(x, y, buttonWidth, buttonHeight)];
+                button.delegate=self;
+                button.text=[NSString stringWithFormat:@"%d", buttonVertIndex*buttonCountHoriz+buttonHorizIndex+1+20*buttonPage];
+                button.textColor=[UIColor blackColor];
+                button.font=[UIFont systemFontOfSize:15+10*(UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM())];
+                [scrollView addSubview:button];
+            }
         }
     }
+    [self.view addSubview:scrollView];
+    
 }
 
 - (void)viewWillAppear:(BOOL)animated {

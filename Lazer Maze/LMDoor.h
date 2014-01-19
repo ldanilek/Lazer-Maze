@@ -11,7 +11,7 @@
 @interface LMDoor : LMObject <LMLinkableObject>
 
 @property (nonatomic) double angle;
-@property (nonatomic, getter = isOpen) BOOL open;
+@property (nonatomic, readonly, getter = isOpen) BOOL open;
 
 @property (nonatomic) LMOrientation closedOrientation;
 @property (nonatomic) LMOrientation openOrientation;

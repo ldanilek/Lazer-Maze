@@ -61,11 +61,7 @@
 #if BETA
     UIButton *unlockButton = [UIButton buttonWithType:UIButtonTypeRoundedRect];
     CGRect frame = self.resetProgressButton.frame;
-    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
-        frame.origin.x+=150;
-    } else {
-        frame.origin.y-=80;
-    }
+    frame.origin.y-=80;
     
     unlockButton.frame = frame;
     [unlockButton setTitle:@"Unlock Levels" forState:UIControlStateNormal];

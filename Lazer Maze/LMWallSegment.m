@@ -11,18 +11,24 @@
 @implementation LMWallSegment
 
 - (void)setColor:(LMColor)color {
-    if (color==ColorLightGray||color==ColorDarkGray||color==ColorWhite) {
+    //if (color==ColorLightGray||color==ColorDarkGray||color==ColorWhite) {
         super.color=color;
-    }
+    //}
 }
 
 - (void)setOrientation:(LMOrientation)orientation {
-    if (orientation==OrientationBottom||orientation==OrientationTop||OrientationLeft==orientation||OrientationRight==orientation) {
+    if (orientation==OrientationBottom||orientation==OrientationTop||OrientationLeft==orientation||OrientationRight==orientation||OrientationDiagonalBottomToTop==orientation||OrientationDiagonalTopToBottom==orientation) {
         super.orientation=orientation;
     }
 }
 
 - (double)reflectingAngle {
+    if (self.orientation==OrientationDiagonalTopToBottom) {
+        return M_PI/4;
+    }
+    if (self.orientation==OrientationDiagonalBottomToTop) {
+        return M_PI*3/4;
+    }
     if (self.orientation==OrientationBottom||self.orientation==OrientationTop) {
         return 0;
     } else {

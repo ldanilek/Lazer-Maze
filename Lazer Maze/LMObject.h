@@ -89,6 +89,15 @@ static LMOrientation LMOrientationMakeFromString(NSString *orientationString) {
             return OrientationDiagonalBottomToTop;
         }
     } else {//not diagonal
+        if ([lower containsSubstring:@"topleft"]) {
+            return OrientationTopLeft;
+        } else if ([lower containsSubstring:@"topright"]) {
+            return OrientationTopRight;
+        } else if ([lower containsSubstring:@"bottomleft"]) {
+            return OrientationBottomLeft;
+        } else if ([lower containsSubstring:@"bottomright"]) {
+            return OrientationBottomRight;
+        }
         if ([lower containsSubstring:@"up"]||[lower containsSubstring:@"top"]) {
             return OrientationUp;
         } else if ([lower containsSubstring:@"down"]||[lower containsSubstring:@"bottom"]) {

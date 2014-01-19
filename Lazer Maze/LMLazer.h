@@ -14,7 +14,8 @@
 @property (nonatomic, strong) id beam;
 
 @property (nonatomic) double angle;
-@property (atomic, getter = isOn) BOOL on;
+@property (atomic) int activations;//if activated by 2 buttons, this will be 2. lazer is only on if this is 0
+@property (readonly, nonatomic, getter = isOn) BOOL on;
 
 @property (nonatomic, weak) id objectTouched;//button or goal
 
