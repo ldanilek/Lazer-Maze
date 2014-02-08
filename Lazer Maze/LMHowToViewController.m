@@ -42,7 +42,8 @@
     self.instructions.editable=NO;
     
     LMButtonView *menu = [[LMButtonView alloc] initWithFrame:CGRectMake(10, 30, 60, 30)];
-    menu.font=[UIFont systemFontOfSize:16];
+    menu.font=[UIFont fontWithName:LAZER_MAZE_FONT size:16];
+    self.instructions.font = [UIFont fontWithName:LAZER_MAZE_FONT size:UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()? 29:19];
     [self.view addSubview:menu];
     menu.delegate=self;
     menu.text=@"Menu";

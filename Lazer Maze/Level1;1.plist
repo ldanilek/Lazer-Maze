@@ -5,7 +5,7 @@
 	<key>Instruction</key>
 	<string>Tap on a lazer to select it. Then drag to rotate it. Circles are goals. Hit them with lazer beams.</string>
 	<key>Instruction Rect iPad</key>
-	<string>{{300,700},{320,90}}</string>
+	<string>{{300,700},{350,90}}</string>
 	<key>Instruction Rect</key>
 	<string>{{10,200},{200,130}}</string>
 	<key>Surround</key>

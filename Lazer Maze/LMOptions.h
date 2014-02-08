@@ -18,5 +18,6 @@
 + (BOOL)unlockLevels;
 + (BOOL)snapAngle;
 + (BOOL)setSnapAngle:(BOOL)snap;
++ (BOOL)halfRotating;
 
 @end

@@ -5,11 +5,12 @@
 	<key>Buttons</key>
 	<array>
 		<string>3,5,left,blue,1,2</string>
-		<string>2,5,right,blue,1,2</string>
+		<string>2,5,top,blue,1,2</string>
 	</array>
 	<key>Walls</key>
 	<array>
 		<string>0,1,bottom,blue</string>
+		<string>2,5,top</string>
 		<string>3,5,left</string>
 		<string>1,1,bottom,blue</string>
 		<string>3,1,top,blue</string>

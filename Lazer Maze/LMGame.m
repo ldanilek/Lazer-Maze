@@ -14,10 +14,17 @@
 #import "LMMirror.h"
 #import "LMButton.h"
 #import "LMGoal.h"
+#import "LMDoor.h"
 
 #import "LMLevel.h"
 
 @implementation LMGame
+
+- (void)update:(double)timestep {
+    for (LMDoor *door in self.doors) {
+        [door move:timestep];
+    }
+}
 
 - (LMLevelType)levelType {
     return self.level.levelType;

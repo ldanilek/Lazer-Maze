@@ -7,9 +7,8 @@
 //
 
 #import "LMObject.h"
+#define GOAL_ACTIVATED_NOTIFICATION @"Goal was activated"
 
-@interface LMGoal : LMObject
-
-@property (nonatomic, getter = isActivated) BOOL activated;
+@interface LMGoal : LMObject <LMActivatibleObject>
 
 @end

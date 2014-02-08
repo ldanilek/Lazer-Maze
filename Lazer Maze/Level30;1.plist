@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Goals</key>
+	<array>
+		<string>4,1,blue</string>
+	</array>
+	<key>Doors</key>
+	<array>
+		<string>4,2,top,left,red</string>
+	</array>
+	<key>Buttons</key>
+	<array>
+		<string>7,3,left,blue,1</string>
+		<string>5,4,top,blue,1</string>
+		<string>5,3,top,red,d0</string>
+		<string>5,2,left,green,2,3</string>
+		<string>0,7,bottom,yellow,4</string>
+		<string>3,2,right,orange,5</string>
+	</array>
+	<key>Lazers</key>
+	<array>
+		<string>7,2,up,red</string>
+		<string>7,10,right,blue</string>
+		<string>5,7,up,green</string>
+		<string>0,3,down,green</string>
+		<string>4,6,up,yellow</string>
+		<string>3,6,down,orange</string>
+	</array>
+	<key>Walls</key>
+	<array>
+		<string>5,2,top</string>
+		<string>6,2,top</string>
+		<string>5,2,left</string>
+		<string>4,2,left</string>
+		<string>5,2,bottom</string>
+		<string>6,2,bottom</string>
+		<string>5,3,bottom</string>
+		<string>6,3,bottom</string>
+		<string>6,3,right</string>
+		<string>0,7,bottom</string>
+	</array>
+</dict>
+</plist>

@@ -10,114 +10,65 @@
 
 @interface LMDoor ()
 
-@property BOOL opening;
 @property (nonatomic) int activations;
-- (void)setOpen:(BOOL)open;
 
 @end
 
+#define DOOR_THICKNESS 7/76.8
+
 @implementation LMDoor
-
-#define ANIMATING 50 //frames in total
-
-- (void)changeAngle:(NSArray *)info {
-    double timeInterval = [info[3] doubleValue];
-    double timeTotal = [info[2] doubleValue];
-    double startAngle = [info[0] doubleValue];
-    double endAngle = [info[1] doubleValue];
-    double totalChangeNeeded = endAngle-startAngle;
-    double dCOverdT = totalChangeNeeded/timeTotal;
-    double angleChange = dCOverdT*timeInterval;
     
-    [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_UPDATE_CHANGING object:self];
-    LMOrientation destOrientation = [info[4] intValue];
-    if ((self.opening&&destOrientation==self.closedOrientation) || (!self.opening && destOrientation==self.openOrientation)) {
-        return;
-    } else {
-        self.angle+=angleChange;
+- (CGPoint)hingePoint {
+    //center
+    CGFloat x=self.location.horizontalIndex+.5;
+    CGFloat y=self.location.verticalIndex+.5;
+    CGFloat xDistToCorners = .5;
+    CGFloat yDistToCorners = .5;
+    if (self.hinge==OrientationTopLeft) {
+        x-=xDistToCorners;
+        y-=yDistToCorners;
+    } else if (self.hinge==OrientationTopRight) {
+        x+=xDistToCorners;
+        y-=yDistToCorners;
+    } else if (self.hinge==OrientationBottomLeft) {
+        x-=xDistToCorners;
+        y+=yDistToCorners;
+    } else if (self.hinge==OrientationBottomRight) {
+        x+=xDistToCorners;
+        y+=yDistToCorners;
     }
-    if ((startAngle<self.angle&&self.angle<endAngle) || (endAngle<self.angle&&self.angle<startAngle)) {
-        [self performSelector:@selector(changeAngle:) withObject:info afterDelay:timeInterval];
-    } else {
-        self.orientation=destOrientation;
-    }
+    return CGPointMake(x, y);
+}
+    
+- (CGFloat)thicknessWithEndpoints:(CGPoint *)end1 :(CGPoint *)end2 {
+    double xDifference = cos(self.angle);
+    double yDifference = sin(self.angle);
+    CGPoint hingePoint = [self hingePoint];
+    *end1=hingePoint;
+    *end2 = CGPointMake(hingePoint.x+xDifference, hingePoint.y-yDifference);
+    
+    return DOOR_THICKNESS;
 }
 
-- (void)changeAngle:(double)angle1 toAngle:(double)angle2 duration:(double)time finalOrientation:(LMOrientation)orientation {
-    [self changeAngle:@[@(angle1),@(angle2),@(time),@(time/ANIMATING),@(orientation)]];
-}
+#define DTHETA_DT 10
 
+- (void)move:(double)timestep {
+    double angleChange = DTHETA_DT*timestep*self.angleDirection;
+    if (self.activations==0) {
+        angleChange*=-1;
+    }
+    self.angle+=angleChange;
+    if (self.angle>self.maxAngle) self.angle=self.maxAngle;
+    if (self.angle<self.minAngle) self.angle=self.minAngle;
+}
 
 - (void)open {
     self.activations++;
 }
 
-#define DURATION .8
-
-- (void)setOpen:(BOOL)open {
-    _open=open;
-    BOOL opening = self.opening;
-    if (open) {
-        self.opening=YES;
-        [self animateOrientationChange:self.openOrientation withDuration:DURATION wasOpening:opening];
-    } else {
-        self.opening=NO;
-        [self animateOrientationChange:self.closedOrientation withDuration:DURATION wasOpening:opening];
-    }
-}
-
-- (double)angleInOrientation:(LMOrientation)orientation {
-    LMOrientation startOrientation = self.orientation;
-    double startAngle = self.angle;
-    self.orientation=orientation;
-    double angleResult = self.angle;
-    self.orientation=startOrientation;
-    self.angle=startAngle;
-    return angleResult;
-}
-
-- (void)animateOrientationChange:(LMOrientation)newOrientation withDuration:(double)time wasOpening:(BOOL)opening {
-    double startAngle = self.angle;
-    if (startAngle!=[self angleInOrientation:self.orientation]) {
-        LMOrientation currentOrientation = self.openOrientation;
-        if (!opening) {
-            currentOrientation = self.closedOrientation;
-        }
-        startAngle = [self angleInOrientation:currentOrientation];
-    }
-    
-    [self changeAngle:startAngle toAngle:[self angleInOrientation:newOrientation] duration:time finalOrientation:newOrientation];
-}
-
 - (void)setColor:(LMColor)color {
     if (color==ColorRed||color==ColorBlue||color==ColorYellow||color==ColorOrange||color==ColorGreen) {
         super.color=color;
-    }
-}
-
-- (void)setOrientation:(LMOrientation)orientation {
-    if (orientation==OrientationBottom||orientation==OrientationTop||OrientationLeft==orientation||OrientationRight==orientation) {
-        super.orientation=orientation;
-        self.angle=angleFromCornerToCorner(self.hinge, self.swingingCorner);
-    }
-}
-
-- (void)setOpenOrientation:(LMOrientation)openOrientation {
-    _openOrientation=openOrientation;
-    self.angle = angleFromCornerToCorner(self.hinge, self.swingingCorner);
-}
-
-- (void)setClosedOrientation:(LMOrientation)closedOrientation {
-    _closedOrientation = closedOrientation;
-    self.angle = angleFromCornerToCorner(self.hinge, self.swingingCorner);
-}
-
-- (void)setActivations:(int)activations {
-    _activations=activations;
-    if (activations==0) {
-        [self setOpen:NO];
-    } else {
-        [self setOpen:YES];
     }
 }
 
@@ -129,62 +80,112 @@
     _angle=angle;
 }
 
-- (BOOL)hingesBetweenOrientations:(LMOrientation)one :(LMOrientation)two {
-    return (self.closedOrientation==one && self.openOrientation==two) || (self.closedOrientation==two && self.openOrientation==one);
-}
+@synthesize hinge=_hinge;
 
-- (LMOrientation)swingingCorner {
+//sets hinge, angle, minAngle, and maxAngle
+- (void)setClosedOrientation:(LMOrientation)closed openOrientation:(LMOrientation)open {
+    BOOL(^hinges)(LMOrientation, LMOrientation) = ^BOOL(LMOrientation one, LMOrientation two) {
+        return (one==closed&&two==open)||(two==closed&&one==open);
+    };
+    if (hinges(OrientationTop, OrientationRight)) {
+        _hinge = OrientationTopRight;
+    } else if (hinges(OrientationTop, OrientationLeft)) {
+        _hinge = OrientationTopLeft;
+    } else if (hinges(OrientationBottom, OrientationLeft)) {
+        _hinge = OrientationBottomLeft;
+    } else if (hinges(OrientationBottom, OrientationRight)) {
+        _hinge = OrientationBottomRight;
+    } else {
+        _hinge = OrientationCenter;
+    }
+    
+    //find swinging corner
+    LMOrientation swingingCorner = OrientationCenter;
     switch (self.hinge) {
         case OrientationBottomLeft:{
-            if (self.orientation==OrientationBottom)return OrientationBottomRight;
-            if (self.orientation==OrientationLeft)return OrientationTopLeft;
+            if (closed==OrientationBottom)swingingCorner= OrientationBottomRight;
+            if (closed==OrientationLeft)swingingCorner= OrientationTopLeft;
             break;
         }
-            
+        
         case OrientationBottomRight:{
-            if (self.orientation==OrientationBottom)return OrientationBottomLeft;
-            if (self.orientation==OrientationRight)return OrientationTopRight;
+            if (closed==OrientationBottom)swingingCorner= OrientationBottomLeft;
+            if (closed==OrientationRight)swingingCorner= OrientationTopRight;
             break;
         }
         
         case OrientationTopRight:{
-            if (self.orientation==OrientationTop)return OrientationTopLeft;
-            if (self.orientation==OrientationRight)return OrientationBottomRight;
+            if (closed==OrientationTop)swingingCorner= OrientationTopLeft;
+            if (closed==OrientationRight)swingingCorner= OrientationBottomRight;
             break;
         }
         
         case OrientationTopLeft:{
-            if (self.orientation==OrientationTop)return OrientationTopRight;
-            if (self.orientation==OrientationLeft)return OrientationBottomLeft;
+            if (closed==OrientationTop)swingingCorner= OrientationTopRight;
+            if (closed==OrientationLeft)swingingCorner= OrientationBottomLeft;
             break;
         }
-            
         default:
+        break;
+    }
+    
+    //find place corner will be swinging to
+    LMOrientation futureSwingingCorner = OrientationCenter;
+    switch (self.hinge) {
+        case OrientationBottomLeft:{
+            if (open==OrientationBottom)futureSwingingCorner= OrientationBottomRight;
+            if (open==OrientationLeft)futureSwingingCorner= OrientationTopLeft;
             break;
+        }
+        
+        case OrientationBottomRight:{
+            if (open==OrientationBottom)futureSwingingCorner= OrientationBottomLeft;
+            if (open==OrientationRight)futureSwingingCorner= OrientationTopRight;
+            break;
+        }
+        
+        case OrientationTopRight:{
+            if (open==OrientationTop)futureSwingingCorner= OrientationTopLeft;
+            if (open==OrientationRight)futureSwingingCorner= OrientationBottomRight;
+            break;
+        }
+        
+        case OrientationTopLeft:{
+            if (open==OrientationTop)futureSwingingCorner= OrientationTopRight;
+            if (open==OrientationLeft)futureSwingingCorner= OrientationBottomLeft;
+            break;
+        }
+        default:
+        break;
     }
-    return OrientationCenter;
-}
-
-- (LMOrientation)hinge {
-    if ([self hingesBetweenOrientations:OrientationTop :OrientationRight]) {
-        return OrientationTopRight;
+    
+    //now set angle
+    double angle1 =angleFromCornerToCorner(_hinge, swingingCorner);
+    
+    //now set max and min angles
+    double angle2 = angleFromCornerToCorner(self.hinge, futureSwingingCorner);
+    if (abs(angle1-angle2)>M_PI_2+.01) {
+        angle1+=M_PI*2;
+        if (abs(angle1-angle2)>M_PI_2+.01) {
+            angle1-=4*M_PI;
+        }
     }
-    if ([self hingesBetweenOrientations:OrientationTop :OrientationLeft]) {
-        return OrientationTopLeft;
+    self.angle=angle1;
+    
+    if (angle1>angle2) {
+        _maxAngle=angle1;
+        _minAngle=angle2;
+        _angleDirection=-1;
+    } else {
+        _minAngle=angle1;
+        _maxAngle=angle2;
+        _angleDirection=1;
     }
-    if ([self hingesBetweenOrientations:OrientationBottom :OrientationLeft]) {
-        return OrientationBottomLeft;
-    }
-    if ([self hingesBetweenOrientations:OrientationBottom :OrientationRight]) {
-        return OrientationBottomRight;
-    }
-    return OrientationCenter;
 }
 
 - (id)initWithLocationX:(unsigned int)x y:(unsigned int)y atOrientation:(LMOrientation)orientation openOrientation:(LMOrientation)open withColor:(LMColor)color {
     if (self=[super initWithLocationX:x y:y atOrientation:orientation withColor:color]) {
-        self.closedOrientation=orientation;
-        self.openOrientation=open;
+        [self setClosedOrientation:orientation openOrientation:open];
     }
     return self;
 }
@@ -195,6 +196,18 @@
 
 - (void)turnOff {
     [self close];
+}
+
+- (BOOL)activated {
+    return self.activations>0;
+}
+
+- (NSUInteger)hash {
+    return [super hash]^[[NSNumber numberWithDouble:self.angle] hash];
+}
+
+- (BOOL)isEqual:(LMDoor *)object {
+    return [super isEqual:object] && self.angle==[object angle] && self.minAngle==[object minAngle] && self.maxAngle==[object maxAngle];
 }
 
 - (double)reflectingAngle {

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Goals</key>
+	<array>
+		<string>3,7,blue</string>
+	</array>
+	<key>Name</key>
+	<string>Descendants of Jim</string>
+	<key>Buttons</key>
+	<array>
+		<string>7,8,top,green,1</string>
+		<string>7,3,top,orange,2,d0,d1,d3,d4</string>
+	</array>
+	<key>Lazers</key>
+	<array>
+		<string>7,11,left,red</string>
+		<string>7,7,down,green</string>
+		<string>1,4,left,orange</string>
+	</array>
+	<key>Doors</key>
+	<array>
+		<string>1,6,top,left,orange</string>
+		<string>3,6,top,right,orange</string>
+		<string>4,5,left,bottom,orange</string>
+		<string>2,6,top,left,orange</string>
+		<string>2,6,top,right,orange</string>
+	</array>
+	<key>Walls</key>
+	<array>
+		<string>0,4,bottom-top</string>
+		<string>0,5,top-bottom</string>
+		<string>1,4,top</string>
+		<string>2,4,top</string>
+		<string>3,4,top-bottom</string>
+		<string>4,4,bottom-top</string>
+		<string>2,5,bottom</string>
+		<string>4,6,top-bottom</string>
+		<string>7,3,top</string>
+		<string>7,7,bottom</string>
+		<string>6,7,top-bottom</string>
+		<string>8,7,bottom-top</string>
+		<string>6,6,bottom-top</string>
+		<string>8,6,top-bottom</string>
+		<string>7,8,left</string>
+		<string>7,8,right</string>
+		<string>7,9,left</string>
+		<string>7,9,right</string>
+		<string>7,10,left</string>
+		<string>7,10,right</string>
+		<string>7,11,right</string>
+		<string>7,11,bottom</string>
+		<string>7,11,left</string>
+		<string>0,9,top-bottom,blue</string>
+		<string>0,8,top-bottom,blue</string>
+		<string>1,9,bottom-top,blue</string>
+		<string>1,8,bottom-top,blue</string>
+		<string>2,9,top-bottom,blue</string>
+		<string>2,8,top-bottom,blue</string>
+		<string>3,9,bottom-top,blue</string>
+		<string>3,8,bottom-top,blue</string>
+		<string>4,9,top-bottom,blue</string>
+		<string>4,8,top-bottom,blue</string>
+		<string>5,9,bottom-top,blue</string>
+		<string>5,8,bottom-top,blue</string>
+	</array>
+</dict>
+</plist>

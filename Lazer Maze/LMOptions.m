@@ -50,4 +50,8 @@
     return [LMLevel unlockAllLevels];
 }
 
++ (BOOL)halfRotating {
+    return NO;
+}
+
 @end

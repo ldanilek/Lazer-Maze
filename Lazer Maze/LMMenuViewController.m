@@ -59,12 +59,13 @@
 - (void)viewDidLoad
 {
     randomize();
-    CGFloat fullWidth = 250;
+    CGFloat fullWidth = 260;
     if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
         fullWidth = self.view.bounds.size.width-150;
     }
+    UIFont *font = [UIFont fontWithName:LAZER_MAZE_FONT size:20+10*(UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM())];
     CGFloat leftX = self.view.bounds.size.width/2-fullWidth/2;
-    CGFloat buttonHeight = 50;
+    CGFloat buttonHeight = 50+50*(UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM());
     CGFloat doubleButtonY = self.view.bounds.size.height*3/4-buttonHeight/2;
     CGFloat bottomTitleY = [self titleLabel].bounds.size.height+[self titleLabel].bounds.origin.y;
     CGFloat averageLevelPickerHeight = (doubleButtonY+bottomTitleY)/2;
@@ -75,29 +76,42 @@
     selectLevelButton.text = LEVEL_SELECT_TITLE;
     [self.view addSubview:selectLevelButton];
     selectLevelButton.delegate=self;
+    selectLevelButton.radius=20;
+    selectLevelButton.font=font;
+    selectLevelButton.buttonColor=[UIColor colorWithWhite:.5 alpha:1];
     
     LMButtonView *clearLevelButton = [[LMButtonView alloc] initWithFrame:CGRectMake(self.view.bounds.size.width/2-fullWidth/2, averageLevelPickerHeight+selectSpacing/2, fullWidth, buttonHeight)];
     clearLevelButton.text = CLEAR_LEVELS_SELECT_TITLE;
     [self.view addSubview:clearLevelButton];
     clearLevelButton.delegate=self;
+    clearLevelButton.radius=20;
+    clearLevelButton.font=font;
+    clearLevelButton.buttonColor=[UIColor colorWithRed:102/255. green:204/255. blue:1 alpha:1];
+    clearLevelButton.starColor=[UIColor whiteColor];
     
     LMButtonView *optionsButton = [[LMButtonView alloc] initWithFrame:CGRectMake(leftX, doubleButtonY, doubleWidth, buttonHeight)];
     optionsButton.text=OPTIONS_TITLE;
     optionsButton.delegate=self;
     [self.view addSubview:optionsButton];
     optionsButton.buttonColor=[UIColor blueColor];
+    optionsButton.radius=20;
+    optionsButton.font=font;
     
     LMButtonView *howToButton = [[LMButtonView alloc] initWithFrame:CGRectMake(self.view.bounds.size.width-leftX-doubleWidth, doubleButtonY, doubleWidth, buttonHeight)];
     howToButton.text=HOW_TO_PLAY_TITLE;
     howToButton.delegate=self;
     [self.view addSubview:howToButton];
     howToButton.buttonColor=[UIColor redColor];
+    howToButton.radius=20;
+    howToButton.font=font;
     
     LMButtonView *aboutPhysButton = [[LMButtonView alloc] initWithFrame:CGRectMake(self.view.bounds.size.width/2-fullWidth/2, self.view.bounds.size.height*7/8-buttonHeight/2, fullWidth, buttonHeight)];
     aboutPhysButton.text=ABOUT_PHYSICS_TITLE;
     aboutPhysButton.delegate=self;
     [self.view addSubview:aboutPhysButton];
     aboutPhysButton.buttonColor=[UIColor greenColor];
+    aboutPhysButton.radius=20;
+    aboutPhysButton.font=font;
     
     [super viewDidLoad];
 	// Do any additional setup after loading the view.

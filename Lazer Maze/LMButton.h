@@ -8,9 +8,9 @@
 
 #import "LMObject.h"
 
-@interface LMButton : LMObject
+@interface LMButton : LMObject <LMActivatibleObject>
+
 
 @property (nonatomic, strong) NSSet *linkedObjects; // must be LMObject <LMLinkableObject> *
-@property (nonatomic, getter = isActivated) BOOL activated;
 
 @end

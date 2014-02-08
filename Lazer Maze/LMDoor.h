@@ -10,17 +10,21 @@
 
 @interface LMDoor : LMObject <LMLinkableObject>
 
-@property (nonatomic) double angle;
-@property (nonatomic, readonly, getter = isOpen) BOOL open;
-
-@property (nonatomic) LMOrientation closedOrientation;
-@property (nonatomic) LMOrientation openOrientation;
+@property (nonatomic) double angle;//this is the most important part, for drawing, collisions, etc. Stored orientation doesn't get anything.
+//angle is set by the setOrientation method.
+@property (nonatomic, readonly, getter = isActivated) BOOL activated;
 
 - (void)open;
 - (void)close;
 
-- (LMOrientation)hinge;
-- (LMOrientation)swingingCorner;
+@property (nonatomic, readonly) LMOrientation hinge;
+
+//these values are set on init
+@property (nonatomic, readonly) double minAngle;
+@property (nonatomic,readonly) double maxAngle;
+@property (nonatomic, readonly) double angleDirection;//1 or -1
+
+- (void)move:(double)timestep;
 
 - (id)initWithLocationX:(unsigned int)x y:(unsigned int)y atOrientation:(LMOrientation)orientation openOrientation:(LMOrientation)open withColor:(LMColor)color;//designated initializer
 

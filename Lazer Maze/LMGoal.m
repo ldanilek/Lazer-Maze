@@ -8,10 +8,51 @@
 
 #import "LMGoal.h"
 
+#define GOAL_RADIUS 8./32
+#define GOAL_HIGHLIGHT 4./32
+
 @implementation LMGoal
+    
+@synthesize activations=_activations;
+- (BOOL)isActivated {
+    return self.activations>0;
+}
+- (void)deactivate {
+    self.activations--;
+}
+- (void)activate {
+    self.activations++;
+    if (self.activations==1) {
+        [[NSNotificationCenter defaultCenter] postNotificationName:GOAL_ACTIVATED_NOTIFICATION object:self];
+    }
+}
+    
+- (CGFloat)drawnRadius {
+    return GOAL_RADIUS;
+}
+    
+- (double)reflectingAngleAtPoint:(CGPoint)point {
+    //circle, find angle of tangent at point
+    CGPoint center = CGPointMake(self.location.horizontalIndex+.5, self.location.verticalIndex+.5);
+    double slopeOfRadius = (center.y-point.y)/(center.x-point.x);
+    double perpendicularSlope = -1/slopeOfRadius;
+    double angle = atan(perpendicularSlope);
+    return angle;
+}
+    
+- (CGPoint)pointWhereBeamHits:(LMGBeamRay)beam {
+    CGPoint beamStart = beam.start;
+    CGPoint beamEnd = endOfBeam(beam);
+    CGPoint center = CGPointMake(self.location.horizontalIndex+.5, self.location.verticalIndex+.5);
+    return intersectionOfSegmentAndCircle(beamStart, beamEnd, center, GOAL_RADIUS);
+}
 
 - (BOOL)absorbtionDoesSomething {
     return YES;
+}
+    
+- (CGFloat)highlightRadius {
+    return GOAL_RADIUS+GOAL_HIGHLIGHT;
 }
 
 - (void)setColor:(LMColor)color {

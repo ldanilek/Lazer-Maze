@@ -23,6 +23,8 @@
 @property (nonatomic, strong) UIColor *textColor;
 @property (nonatomic, strong) UIColor *buttonColor;
 @property (nonatomic, strong) UIFont *font;
+@property (nonatomic) double radius;
+@property (nonatomic, strong) UIColor *starColor;
 
 - (NSString *)currentTitle;
 

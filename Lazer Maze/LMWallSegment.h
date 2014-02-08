@@ -8,7 +8,16 @@
 
 #import "LMObject.h"
 
+typedef enum {
+    LMWall,
+    LMWindow,
+    LMReflectiveWindow
+} LMWallType;
+
 @interface LMWallSegment : LMObject
 
+@property LMWallType wallType;
+
+//designated is init
 
 @end

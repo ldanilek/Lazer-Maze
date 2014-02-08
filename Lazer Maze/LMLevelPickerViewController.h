@@ -13,5 +13,7 @@
 
 - (IBAction)menu:(id)sender;
 @property (nonatomic) LMLevelType levelType;
+@property (nonatomic) IBOutlet UIPageControl *pager;
+@property (nonatomic) IBOutlet UIScrollView *scrollView;
 
 @end

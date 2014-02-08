@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Mirrors</key>
+	<array>
+		<string>4,7,top-bottom,green</string>
+		<string>4,6,bottom-top,yellow</string>
+	</array>
+	<key>Buttons</key>
+	<array>
+		<string>1,10,top,green,3</string>
+		<string>2,10,top,yellow,2</string>
+		<string>0,9,left,yellow,5</string>
+		<string>3,9,right,green,4</string>
+	</array>
+	<key>Lazers</key>
+	<array>
+		<string>0,11,right,red</string>
+		<string>3,11,left,red</string>
+		<string>1,9,left,yellow</string>
+		<string>2,9,right,green</string>
+		<string>0,7,right,green</string>
+		<string>0,6,right,yellow</string>
+	</array>
+	<key>Walls</key>
+	<array>
+		<string>0,11,left</string>
+		<string>0,10,left</string>
+		<string>1,10,top</string>
+		<string>2,10,top</string>
+		<string>0,10,top</string>
+		<string>3,10,top</string>
+		<string>3,10,right</string>
+		<string>3,11,right</string>
+		<string>0,9,left</string>
+		<string>0,8,left</string>
+		<string>0,8,top</string>
+		<string>1,8,top</string>
+		<string>2,8,top</string>
+		<string>3,8,top</string>
+		<string>3,8,right</string>
+		<string>3,9,right</string>
+		<string>4,11,bottom</string>
+		<string>4,11,right</string>
+		<string>4,10,right</string>
+		<string>4,9,right</string>
+		<string>4,8,right</string>
+		<string>4,7,right</string>
+		<string>4,6,right</string>
+		<string>4,5,right</string>
+		<string>4,4,right</string>
+		<string>4,3,right</string>
+		<string>4,2,right</string>
+		<string>4,2,top</string>
+		<string>4,2,left</string>
+		<string>4,3,left</string>
+		<string>4,4,left</string>
+		<string>4,5,left</string>
+		<string>3,6,top</string>
+		<string>2,6,top</string>
+		<string>1,6,top</string>
+		<string>0,6,top</string>
+	</array>
+</dict>
+</plist>

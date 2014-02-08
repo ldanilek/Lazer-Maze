@@ -12,11 +12,15 @@
 #import "LMLevel.h"
 #import "LMButtonView.h"
 
-@interface LMLevelPickerViewController () <LMButtonDelegate>
+@interface LMLevelPickerViewController () <LMButtonDelegate, UIScrollViewDelegate>
 
 @end
 
 @implementation LMLevelPickerViewController
+
+- (void)scrollViewDidEndDecelerating:(UIScrollView *)scrollView {
+    self.pager.currentPage = scrollView.contentOffset.x/self.view.bounds.size.width;
+}
 
 - (void)buttonPressed:(LMButtonView *)button {
     if ([button.text isEqualToString:@"Menu"]) {
@@ -43,16 +47,16 @@
 
 #define BUTTON_COUNT_HORIZ 4
 #define BUTTON_COUNT_VERT 5
-#define BUTTON_WIDTH 30
-#define BUTTON_HEIGHT 40
+#define BUTTON_WIDTH 40
+#define BUTTON_HEIGHT 50
 #define TOP_PAD 92
 #define BOTTOM_PAD 30
 #define SIDE_PAD 30
 
 #define IPAD_BUTTON_COUNT_HORIZ 4
 #define IPAD_BUTTON_COUNT_VERT 5
-#define IPAD_BUTTON_WIDTH 60
-#define IPAD_BUTTON_HEIGHT 80
+#define IPAD_BUTTON_WIDTH 100
+#define IPAD_BUTTON_HEIGHT 120
 #define IPAD_TOP_PAD 92
 #define IPAD_BOTTOM_PAD 60
 #define IPAD_SIDE_PAD 60
@@ -89,26 +93,49 @@
                 button.delegate=self;
                 button.text=[NSString stringWithFormat:@"%d", buttonVertIndex*buttonCountHoriz+buttonHorizIndex+1+20*buttonPage];
                 button.textColor=[UIColor blackColor];
-                button.font=[UIFont systemFontOfSize:15+10*(UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM())];
+                double fontsize =15+25*(UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM());
+                button.font=[UIFont fontWithName:LAZER_MAZE_FONT size:fontsize];
+                if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+                    button.radius=40;
+                }
+                //1-(buttonVertIndex+buttonHorizIndex)/7.
+                if (self.levelType==LMLevelClear) {
+                    button.buttonColor=[UIColor colorWithRed:buttonVertIndex/4. green:buttonVertIndex/4. blue:1 alpha:1];
+                }
+                else {
+                    button.buttonColor=[UIColor colorWithRed:0 green:(buttonHorizIndex-buttonVertIndex+4)/7. blue:(buttonVertIndex+buttonHorizIndex)/7. alpha:1];
+                }
                 [scrollView addSubview:button];
             }
         }
     }
+    scrollView.showsHorizontalScrollIndicator=NO;
+    UIPageControl *pager = [[UIPageControl alloc] initWithFrame:CGRectMake(0, self.view.bounds.size.height-40, self.view.bounds.size.width, 40)];
+    pager.numberOfPages=buttonPages;
+    pager.currentPage=0;
+    [pager addTarget:self action:@selector(changePages) forControlEvents:UIControlEventValueChanged];
+    self.pager=pager;
+    pager.hidesForSinglePage=YES;
+    [self.view addSubview:pager];
     [self.view addSubview:scrollView];
-    
+    scrollView.delegate=self;
+    self.scrollView=scrollView;
+}
+
+- (void)changePages {
+    [self.scrollView scrollRectToVisible:CGRectMake(self.view.bounds.size.width*self.pager.currentPage, 0, self.view.bounds.size.width, self.view.bounds.size.height) animated:YES];
 }
 
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
-    for (LMButtonView *button in self.view.subviews) {
+    for (LMButtonView *button in self.scrollView.subviews) {
         if ([button isKindOfClass:[LMButtonView class]]&&![button.text isEqualToString:@"Menu"]) {
             BOOL available = [LMLevel completedLevel:[[button text] intValue]-1 type:self.levelType];
             [button setUserInteractionEnabled:available];
-            button.alpha=1-ABS(1-available)/2.0;
+            button.alpha=1-ABS(1-available);
             BOOL challengeComplete = [LMLevel completedChallengeForLevel:[[button text] intValue] type:self.levelType];
             if (challengeComplete) {
-                button.textColor=[UIColor darkGrayColor];
-                button.buttonColor=[UIColor yellowColor];
+                button.starColor=[UIColor yellowColor];
             }
             [button setNeedsDisplay];
         }
@@ -119,7 +146,7 @@
 {
     [super viewDidLoad];
     LMButtonView *menu = [[LMButtonView alloc] initWithFrame:CGRectMake(10, 30, 60, 30)];
-    menu.font=[UIFont systemFontOfSize:16];
+    menu.font =[UIFont fontWithName:LAZER_MAZE_FONT size:16];
     menu.text=@"Menu";
     menu.delegate=self;
     [self.view addSubview:menu];

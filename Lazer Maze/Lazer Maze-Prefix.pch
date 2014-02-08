@@ -29,3 +29,5 @@ static void randomize(void) {
         rand();
     }
 }
+
+#define LAZER_MAZE_FONT @"Arial Rounded MT Bold"

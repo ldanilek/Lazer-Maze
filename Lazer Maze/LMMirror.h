@@ -7,10 +7,12 @@
 //
 
 #import "LMObject.h"
+#define NOTIFICATION_MIRROR_OVERLOADED @"A mirror just overloaded! the notification's object is the mirror that overloaded."
 
 @interface LMMirror : LMObject <LMSelectableObject>
 
 @property (nonatomic) double angle;
 @property (nonatomic) CGPoint centerPoint;
+- (void)overload;
 
 @end

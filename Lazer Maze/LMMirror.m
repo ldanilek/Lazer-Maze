@@ -9,6 +9,22 @@
 #import "LMMirror.h"
 
 @implementation LMMirror
+    
+- (void)overload {
+    [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_MIRROR_OVERLOADED object:self];
+}
+    
+#define MIRROR_LENGTH 53/76.8
+#define MIRROR_THICKNESS 3/76.8
+    
+- (CGFloat)thicknessWithEndpoints:(CGPoint *)end1 :(CGPoint *)end2 {
+    double xDifference = MIRROR_LENGTH/2*cos(self.angle);
+    double yDifference = MIRROR_LENGTH/2*sin(self.angle);
+    *end1 = CGPointMake(self.centerPoint.x+xDifference, self.centerPoint.y+yDifference);
+    *end2 = CGPointMake(self.centerPoint.x-xDifference, self.centerPoint.y-yDifference);
+    
+    return MIRROR_THICKNESS;
+}
 
 - (void)setOrientation:(LMOrientation)orientation {
     if (orientation==OrientationDiagonalBottomToTop||orientation==OrientationDiagonalTopToBottom) {
@@ -34,6 +50,11 @@
         angle+=M_PI;
     }
     _angle=roundAngle(angle);
+}
+    
+- (void)setLocation:(LMLocation)location {
+    super.location=location;
+    self.centerPoint=CGPointMake(location.horizontalIndex+.5, location.verticalIndex+.5);
 }
 
 @end

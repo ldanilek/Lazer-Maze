@@ -40,4 +40,8 @@
 
 - (void)resetGame;
 
+//moves doors, updates buttons and activated things.
+//I am changing where these things take place so I can easily calculate where a superposition is occuring and stop instantly when the game is won.
+- (void)update:(double)timestep;
+
 @end
