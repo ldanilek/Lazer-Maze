@@ -10,7 +10,7 @@
 
 @interface LMDoor ()
 
-@property (nonatomic) int activations;
+//@property (nonatomic) double activations;
 
 @end
 
@@ -212,6 +212,27 @@
 
 - (double)reflectingAngle {
     return M_PI-self.angle;
+}
+
+- (id)copyWithZone:(NSZone *)zone {
+    LMDoor *door = [super copyWithZone:zone];
+    door.angle = self.angle;
+    door.activations=self.activations;
+    return door;
+}
+
+- (void)encodeWithCoder:(NSCoder *)aCoder {
+    [super encodeWithCoder:aCoder];
+    [aCoder encodeDouble:self.angle forKey:@"angle"];
+    [aCoder encodeDouble:self.activations forKey:@"activations"];
+}
+
+- (id)initWithCoder:(NSCoder *)aDecoder {
+    if (self=[super initWithCoder:aDecoder]) {
+        self.angle=[aDecoder decodeDoubleForKey:@"angle"];
+        self.activations=[aDecoder decodeDoubleForKey:@"activations"];
+    }
+    return self;
 }
 
 @end

@@ -14,7 +14,7 @@
 #import "LMLevel.h"
 
 //Main Model Object
-@interface LMGame : NSObject
+@interface LMGame : NSObject <NSCopying, NSCoding>
 
 @property (strong, nonatomic) LMLevel *level;
 @property (nonatomic) LMLevelType levelType;//set this before setting level index

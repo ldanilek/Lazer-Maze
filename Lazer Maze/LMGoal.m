@@ -61,4 +61,22 @@
     }
 }
 
+- (id)copyWithZone:(NSZone *)zone {
+    LMGoal *goal = [super copyWithZone:zone];
+    goal.activations=self.activations;
+    return goal;
+}
+
+- (void)encodeWithCoder:(NSCoder *)aCoder {
+    [super encodeWithCoder:aCoder];
+    [aCoder encodeDouble:self.activations forKey:@"activations"];
+}
+
+- (id)initWithCoder:(NSCoder *)aDecoder {
+    if (self=[super initWithCoder:aDecoder]) {
+        self.activations=[aDecoder decodeDoubleForKey:@"activations"];
+    }
+    return self;
+}
+
 @end

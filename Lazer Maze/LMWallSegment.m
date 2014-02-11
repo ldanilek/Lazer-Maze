@@ -76,4 +76,22 @@
     return self;
 }
 
+- (void)encodeWithCoder:(NSCoder *)aCoder {
+    [super encodeWithCoder:aCoder];
+    [aCoder encodeInt:self.wallType forKey:@"type"];
+}
+
+- (id)initWithCoder:(NSCoder *)aDecoder {
+    if (self=[super initWithCoder:aDecoder]) {
+        self.wallType=[aDecoder decodeIntForKey:@"type"];
+    }
+    return self;
+}
+
+- (id)copyWithZone:(NSZone *)zone {
+    LMWallSegment *wall = [super copyWithZone:zone];
+    wall.wallType=self.wallType;
+    return wall;
+}
+
 @end

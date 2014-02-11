@@ -14,7 +14,7 @@ typedef enum {
     LMReflectiveWindow
 } LMWallType;
 
-@interface LMWallSegment : LMObject
+@interface LMWallSegment : LMObject <NSCopying>
 
 @property LMWallType wallType;
 

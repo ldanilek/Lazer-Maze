@@ -88,17 +88,36 @@
 - (void)changeActivated:(BOOL)activated {
     if (activated) {
         for (LMObject <LMLinkableObject> * object in self.linkedObjects) {
-            [object turnOn];
+            [object addActivation:self.activations];
+            //[object turnOn];
         }
     } else {
         for (LMObject <LMLinkableObject> * object in self.linkedObjects) {
-            [object turnOff];
+            [object removeActivation:self.activations];
         }
     }
 }
 
 - (void)touchWithBeamOfColor:(LMColor)color {
     
+}
+
+- (id)copyWithZone:(NSZone *)zone {
+    return [NSKeyedUnarchiver unarchiveObjectWithData:[NSKeyedArchiver archivedDataWithRootObject:self]];
+}
+
+- (void)encodeWithCoder:(NSCoder *)aCoder {
+    [super encodeWithCoder:aCoder];
+    [aCoder encodeDouble:self.activations forKey:@"activations"];
+    [aCoder encodeObject:self.linkedObjects forKey:@"linked"];
+}
+
+- (id)initWithCoder:(NSCoder *)aDecoder {
+    if (self=[super initWithCoder:aDecoder]) {
+        self.activations=[aDecoder decodeDoubleForKey:@"activations"];
+        self.linkedObjects=[aDecoder decodeObjectForKey:@"linked"];
+    }
+    return self;
 }
 
 @end

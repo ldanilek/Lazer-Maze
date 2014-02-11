@@ -9,13 +9,30 @@
 #import "LMObject.h"
 
 @implementation LMPoint
+
+- (id)copyWithZone:(NSZone *)zone {
+    LMPoint *point = [[self.class alloc] init];
+    point.point=self.point;
+    return point;
+}
     
 + (LMPoint *)point:(CGPoint)point {
-    LMPoint *lmPoint = [[LMPoint alloc] init];
+    LMPoint *lmPoint = [[self alloc] init];
     lmPoint.point=point;
     return lmPoint;
 }
     
+- (id)initWithCoder:(NSCoder *)aDecoder {
+    if (self=[super init]) {
+        self.point = [(NSValue *)[aDecoder decodeObjectForKey:@"point"] CGPointValue];
+    }
+    return self;
+}
+    
+- (void)encodeWithCoder:(NSCoder *)aCoder {
+    [aCoder encodeObject:[NSValue valueWithCGPoint:self.point] forKey:@"point"];
+}
+
 @end
 
 @implementation LMObject
@@ -125,6 +142,25 @@
 
 - (NSString *)description {
     return [NSString stringWithFormat:@"%@ at (%u, %u) orientation:%d color:%d", NSStringFromClass(self.class), self.location.horizontalIndex, self.location.verticalIndex, self.orientation, self.color];
+}
+
+- (id)copyWithZone:(NSZone *)zone {
+    LMObject *obj = [[self.class alloc] initWithLocationX:self.location.horizontalIndex y:self.location.verticalIndex atOrientation:self.orientation withColor:self.color];
+    return obj;
+}
+
+- (void)encodeWithCoder:(NSCoder *)aCoder {
+    [aCoder encodeInt:self.location.horizontalIndex forKey:@"x"];
+    [aCoder encodeInt:self.location.verticalIndex forKey:@"y"];
+    [aCoder encodeInt:self.orientation forKey:@"orientation"];
+    [aCoder encodeInt:self.color forKey:@"color"];
+}
+
+- (id)initWithCoder:(NSCoder *)aDecoder {
+    if (self=[self initWithLocationX:[aDecoder decodeIntForKey:@"x"] y:[aDecoder decodeIntForKey:@"y"] atOrientation:[aDecoder decodeIntForKey:@"orientation"] withColor:[aDecoder decodeIntForKey:@"color"]]) {
+        
+    }
+    return self;
 }
 
 - (BOOL)isEqual:(LMObject *)object {

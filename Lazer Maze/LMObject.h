@@ -74,7 +74,7 @@ static CGPoint betterIntersectionWithBeam(CGPoint intersection1, CGPoint interse
     }
 }
 
-@interface LMPoint : NSObject
+@interface LMPoint : NSObject <NSCopying, NSCoding>
     
     @property (nonatomic) CGPoint point;
 + (LMPoint *)point:(CGPoint)point;
@@ -221,14 +221,17 @@ static LMColor LMColorMakeFromString(NSString *colorString) {
     }
 }
 
-@protocol LMLinkableObject <NSObject>
+//like lazer and door
+@protocol LMLinkableObject <NSObject, NSCoding, NSCopying>
 
-- (void)turnOn;
-- (void)turnOff;
+- (void)removeActivation:(double)activation;
+- (void)addActivation:(double)activation;
+@property (atomic) double activations;
 
 @end
 
-@protocol LMSelectableObject <NSObject>//can be selected and therefore possibly rotated and changed
+//lazer and mirror
+@protocol LMSelectableObject <NSObject, NSCopying, NSCoding>//can be selected and therefore possibly rotated and changed
 @required
 
 
@@ -240,7 +243,8 @@ static LMColor LMColorMakeFromString(NSString *colorString) {
 
 @end
 
-@protocol LMActivatibleObject <NSObject>
+//like button and goal
+@protocol LMActivatibleObject <NSObject, NSCopying, NSCoding>
 
 - (void)activate;
 - (void)deactivate;
@@ -248,13 +252,13 @@ static LMColor LMColorMakeFromString(NSString *colorString) {
     
 @optional
 //recommended. essentially private
-@property (atomic) int activations;
+@property (atomic) double activations;
 
 @end
 
 
 
-@interface LMObject : NSObject
+@interface LMObject : NSObject <NSCopying, NSCoding>
 
 @property LMColor color;
 @property LMOrientation orientation;
@@ -265,6 +269,7 @@ static LMColor LMColorMakeFromString(NSString *colorString) {
 
 - (id)initWithLocationX:(unsigned int)x y:(unsigned int)y atOrientation:(LMOrientation)orientation;
 - (id)initWithLocationX:(unsigned int)x y:(unsigned int)y atOrientation:(LMOrientation)orientation withColor:(LMColor)color;//designated initializer
+//also allowed to call [super initWithCoder:]
 - (double)reflectingAngle;
 - (double)reflectingAngleAtPoint:(CGPoint)point;
 

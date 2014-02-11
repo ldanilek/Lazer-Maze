@@ -188,6 +188,13 @@
     return self;
 }
 
+- (id)copyWithZone:(NSZone *)zone {
+    //don't just reload from level
+    LMGame *game = [[self.class alloc] init];
+    //game
+    return game;
+}
+
 - (NSString *)challenge {
     return [self.level challenge];
 }

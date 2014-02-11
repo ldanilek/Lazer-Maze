@@ -57,4 +57,25 @@
     self.centerPoint=CGPointMake(location.horizontalIndex+.5, location.verticalIndex+.5);
 }
 
+- (id)copyWithZone:(NSZone *)zone {
+    LMMirror *mirror = [super copyWithZone:zone];
+    mirror.centerPoint=self.centerPoint;
+    mirror.angle = self.angle;
+    return mirror;
+}
+
+- (void)encodeWithCoder:(NSCoder *)aCoder {
+    [super encodeWithCoder:aCoder];
+    [aCoder encodeObject:[LMPoint point:self.centerPoint] forKey:@"centerPoint"];
+    [aCoder encodeDouble:self.angle forKey:@"angle"];
+}
+
+- (id)initWithCoder:(NSCoder *)aDecoder {
+    if (self=[super initWithCoder:aDecoder]) {
+        self.angle=[aDecoder decodeDoubleForKey:@"angle"];
+        self.centerPoint=[(LMPoint *)[aDecoder decodeObjectForKey:@"centerPoint"] point];
+    }
+    return self;
+}
+
 @end

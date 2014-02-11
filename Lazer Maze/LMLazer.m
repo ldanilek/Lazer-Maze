@@ -101,6 +101,11 @@
 #define GREEN_POWER 9
 #define ORANGE_POWER 7
 #define RED_POWER 5
+
+//array of @[beamPoints, superposition]'s
+- (NSArray *)superPositionBeamLists:(NSOrderedSet *)objects gameType:(int)gameType {
+    //uses function beamPointsWithObjects:gameType
+}
     
 - (NSArray *)beamPointsWithObjects:(NSOrderedSet *)objects gameType:(int)gameType {
     if (!self.isOn) {
@@ -304,12 +309,15 @@
     return CGPointDistance(beamStart, intersectCircularPart)<CGPointDistance(beamStart, intersectRectangularPart) ? intersectCircularPart : intersectRectangularPart;
 }
 
-- (void)turnOn {
-    self.activations++;
+- (void)addActivation:(double)activation {
+    self.activations+=activation;
+}
+- (void)removeActivation:(double)activation {
+    self.activations-=activation;
 }
 
 - (BOOL)isOn {
-    return self.activations!=0;
+    return self.activations>0;
 }
 
 - (void)setColor:(LMColor)color {
@@ -375,12 +383,30 @@
 }
 
 - (id)copyWithZone:(NSZone *)zone {
-    LMLazer *lazer = [[self.class alloc] initWithLocationX:self.location.horizontalIndex y:self.location.verticalIndex atOrientation:self.orientation withColor:self.color];
+    LMLazer *lazer = [super copyWithZone:zone];
     lazer.angle=self.angle;
     lazer.pointList=self.pointList;
     lazer.objectTouched=self.objectTouched;
     lazer.activations=self.activations;
     return lazer;
+}
+
+- (id)initWithCoder:(NSCoder *)aDecoder {
+    if (self=[super initWithCoder:aDecoder]) {
+        self.angle=[aDecoder decodeDoubleForKey:@"angle"];
+        self.pointList = [aDecoder decodeObjectForKey:@"pointList"];
+        self.objectTouched=[aDecoder decodeObjectForKey:@"touched"];
+        self.activations=[aDecoder decodeDoubleForKey:@"activations"];
+    }
+    return self;
+}
+
+- (void)encodeWithCoder:(NSCoder *)aCoder {
+    [super encodeWithCoder:aCoder];
+    [aCoder encodeDouble:self.angle forKey:@"angle"];
+    [aCoder encodeObject:self.pointList forKey:@"pointList"];
+    [aCoder encodeObject:self.objectTouched forKey:@"touched"];;
+    [aCoder encodeDouble:self.activations forKey:@"activations"];
 }
 
 - (NSString *)description {
