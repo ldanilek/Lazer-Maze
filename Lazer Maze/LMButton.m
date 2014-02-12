@@ -14,19 +14,19 @@
 - (BOOL)isActivated {
     return self.activations>0;
 }
-- (void)deactivate {
-    self.activations--;
-    if (!self.isActivated) {
-        [self changeActivated:NO];
+- (void)removeActivation:(double)activation {
+    self.activations-=activation;
+    for (LMObject <LMLinkableObject> * object in self.linkedObjects) {
+        [object removeActivation:activation];
     }
 }
-- (void)activate {
-    self.activations++;
-    if (self.activations==1) {
-        [self changeActivated:YES];
+- (void)addActivation:(double)activation {
+    self.activations+=activation;
+    for (LMObject <LMLinkableObject> * object in self.linkedObjects) {
+        [object addActivation:activation];
     }
 }
-    
+
 #define BUTTON_LENGTH 50/76.8
 #define BUTTON_THICKNESS 10./76.8
 #define BUTTON_HIGHLIGHT 3/32.
@@ -82,19 +82,6 @@
         return 0;
     } else {
         return M_PI/2;
-    }
-}
-
-- (void)changeActivated:(BOOL)activated {
-    if (activated) {
-        for (LMObject <LMLinkableObject> * object in self.linkedObjects) {
-            [object addActivation:self.activations];
-            //[object turnOn];
-        }
-    } else {
-        for (LMObject <LMLinkableObject> * object in self.linkedObjects) {
-            [object removeActivation:self.activations];
-        }
     }
 }
 

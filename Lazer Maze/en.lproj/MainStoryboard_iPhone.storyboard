@@ -177,18 +177,6 @@
                         <rect key="frame" x="0.0" y="20" width="320" height="460"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <subviews>
-                            <view contentMode="scaleToFill" id="3wa-QA-uNF" customClass="LMView">
-                                <rect key="frame" x="0.0" y="186" width="320" height="274"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMinY="YES"/>
-                                <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
-                                <gestureRecognizers/>
-                                <connections>
-                                    <outlet property="interpreter" destination="2" id="6RO-iQ-feL"/>
-                                    <outletCollection property="gestureRecognizers" destination="epS-JM-RV6" appends="YES" id="Kg1-z2-YNY"/>
-                                    <outletCollection property="gestureRecognizers" destination="3Sg-WB-Cuj" appends="YES" id="os8-rQ-exd"/>
-                                    <outletCollection property="gestureRecognizers" destination="D9U-eI-Jvh" appends="YES" id="Uwi-Ox-av6"/>
-                                </connections>
-                            </view>
                             <view hidden="YES" contentMode="scaleToFill" horizontalCompressionResistancePriority="1000" verticalCompressionResistancePriority="1000" id="a5O-50-EWp">
                                 <rect key="frame" x="0.0" y="62" width="320" height="140"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
@@ -204,36 +192,41 @@
                                 <color key="backgroundColor" white="0.0" alpha="1" colorSpace="calibratedWhite"/>
                             </view>
                         </subviews>
-                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
+                        <color key="backgroundColor" white="0.66666666666666663" alpha="1" colorSpace="calibratedWhite"/>
                     </view>
                     <navigationItem key="navigationItem" id="3bc-Io-Sf2"/>
                     <connections>
-                        <outlet property="gameView" destination="3wa-QA-uNF" id="rxI-rl-NKy"/>
                         <outlet property="infoView" destination="a5O-50-EWp" id="X35-fG-xPC"/>
                         <outlet property="typeLabel" destination="d6y-i1-mVY" id="OHZ-sz-gba"/>
+                        <segue destination="CRt-U5-ahD" kind="modal" identifier="gameover" modalTransitionStyle="flipHorizontal" id="8Qh-N2-vup"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="4" sceneMemberID="firstResponder"/>
-                <tapGestureRecognizer id="epS-JM-RV6">
-                    <connections>
-                        <action selector="tapOnView:" destination="2" id="FFS-Gy-cvb"/>
-                        <outlet property="delegate" destination="2" id="J2R-FZ-4D6"/>
-                    </connections>
-                </tapGestureRecognizer>
-                <panGestureRecognizer minimumNumberOfTouches="1" id="3Sg-WB-Cuj">
-                    <connections>
-                        <action selector="panOnGameView:" destination="2" id="QDB-qc-cqM"/>
-                        <outlet property="delegate" destination="2" id="6Zl-l5-92K"/>
-                    </connections>
-                </panGestureRecognizer>
-                <rotationGestureRecognizer id="D9U-eI-Jvh">
-                    <connections>
-                        <action selector="rotationGesture:" destination="2" id="LLR-QP-Z0u"/>
-                        <outlet property="delegate" destination="2" id="h6d-6p-aUQ"/>
-                    </connections>
-                </rotationGestureRecognizer>
             </objects>
             <point key="canvasLocation" x="88" y="72"/>
+        </scene>
+        <!--Game Over View Controller-->
+        <scene sceneID="UDK-jo-iZX">
+            <objects>
+                <viewController id="CRt-U5-ahD" customClass="LMGameOverViewController" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="NaQ-KH-1oq">
+                        <rect key="frame" x="0.0" y="20" width="320" height="460"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                        <subviews>
+                            <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="You won the game!" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="0tX-rX-tfJ">
+                                <rect key="frame" x="87" y="20" width="147" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="M1r-p5-qbI" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="512" y="72"/>
         </scene>
     </scenes>
     <simulatedMetricsContainer key="defaultSimulatedMetrics">

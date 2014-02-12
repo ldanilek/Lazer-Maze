@@ -42,12 +42,12 @@
 }
     
 - (CGFloat)drawnRadius {
-    [NSException raise:@"Must Overwrite" format:@"%s", __PRETTY_FUNCTION__];
+    //[NSException raise:@"Must Overwrite" format:@"%s", __PRETTY_FUNCTION__];
     return 0;
 }
     
 - (CGFloat)highlightRadius {
-    [NSException raise:@"Must Overwrite" format:@"%s", __PRETTY_FUNCTION__];
+    //[NSException raise:@"Must Overwrite" format:@"%s", __PRETTY_FUNCTION__];
     return 0;
 }
     
@@ -64,6 +64,9 @@
     CGPoint start;
     CGPoint end;
     CGFloat thickness = [self thicknessWithEndpoints:&start :&end];
+    if (!thickness) {
+        return nil;
+    }
     CGFloat angle = atan2(start.y-end.y, start.x-end.x)+M_PI_2;
     return @[[LMPoint point:CGPointMake(start.x+thickness*cos(angle)/2, start.y+thickness*sin(angle)/2)], [LMPoint point:CGPointMake(start.x-thickness*cos(angle)/2, start.y-thickness*sin(angle)/2)], [LMPoint point:CGPointMake(end.x-thickness*cos(angle)/2, end.y-thickness*sin(angle)/2)],[LMPoint point:CGPointMake(end.x+thickness*cos(angle)/2, end.y+thickness*sin(angle)/2)]];
 }
@@ -92,11 +95,11 @@
 }
     
 - (CGFloat)thicknessWithEndpoints:(CGPoint *)end1 :(CGPoint *)end2 {
-    [NSException raise:@"Overwrite Required" format:@"%s", __PRETTY_FUNCTION__];
+    //[NSException raise:@"Overwrite Required" format:@"%s", __PRETTY_FUNCTION__];
     return 0;
 }
 - (CGFloat)highlightedThicknessWithEndpoints:(CGPoint *)end1 :(CGPoint *)end2 {
-    [NSException raise:@"Overwrite Required" format:@"%s", __PRETTY_FUNCTION__];
+    //[NSException raise:@"Overwrite Required" format:@"%s", __PRETTY_FUNCTION__];
     return 0;
 }
 

@@ -17,12 +17,12 @@
 - (BOOL)isActivated {
     return self.activations>0;
 }
-- (void)deactivate {
-    self.activations--;
+- (void)removeActivation:(double)activation {
+    self.activations-=activation;
 }
-- (void)activate {
-    self.activations++;
-    if (self.activations==1) {
+- (void)addActivation:(double)activation {
+    self.activations+=activation;
+    if (self.activations>=1) {
         [[NSNotificationCenter defaultCenter] postNotificationName:GOAL_ACTIVATED_NOTIFICATION object:self];
     }
 }

@@ -53,13 +53,13 @@
 #define BOTTOM_PAD 30
 #define SIDE_PAD 30
 
-#define IPAD_BUTTON_COUNT_HORIZ 4
-#define IPAD_BUTTON_COUNT_VERT 4
 #define IPAD_BUTTON_WIDTH 100
 #define IPAD_BUTTON_HEIGHT 120
 #define IPAD_TOP_PAD 92
 #define IPAD_BOTTOM_PAD 60
 #define IPAD_SIDE_PAD 60
+
+#define BUTTONS_PER_PAGE BUTTON_COUNT_HORIZ*BUTTON_COUNT_HORIZ
 
 - (void)createButtons {
     for (UIButton *subview in self.view.subviews) {
@@ -68,8 +68,8 @@
         }
     }
     
-    int buttonCountHoriz = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() ? IPAD_BUTTON_COUNT_HORIZ : BUTTON_COUNT_HORIZ;
-    int buttonCountVert = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() ? IPAD_BUTTON_COUNT_VERT : BUTTON_COUNT_VERT;
+    int buttonCountHoriz = BUTTON_COUNT_HORIZ;
+    int buttonCountVert = BUTTON_COUNT_VERT;
     int buttonWidth = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() ? IPAD_BUTTON_WIDTH : BUTTON_WIDTH;
     int buttonHeight = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() ? IPAD_BUTTON_HEIGHT  : BUTTON_HEIGHT;
     int topPad = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() ? IPAD_TOP_PAD : TOP_PAD;
@@ -81,7 +81,9 @@
     
     CGFloat scrollHeight = self.view.bounds.size.height-topPad-bottomPad;
     UIScrollView *scrollView = [[UIScrollView alloc] initWithFrame:CGRectMake(0, topPad, self.view.bounds.size.width, scrollHeight)];
-    int buttonPages = (self.levelType==LMLevelClear?MAX_CLEAR_LEVEL:MAX_LEVEL)/20;
+    int totalButtonCount = self.levelType==LMLevelClear?MAX_CLEAR_LEVEL:MAX_LEVEL;
+    int buttonsPerPage = BUTTONS_PER_PAGE;
+    int buttonPages = totalButtonCount/buttonsPerPage;
     scrollView.contentSize = CGSizeMake(self.view.bounds.size.width*buttonPages, scrollHeight);
     scrollView.pagingEnabled=YES;
     for (int buttonPage = 0; buttonPage<buttonPages; buttonPage++) {
@@ -91,7 +93,7 @@
                 CGFloat y = buttonVertIndex*(vertSpacing+buttonHeight);
                 LMButtonView *button = [[LMButtonView alloc] initWithFrame:CGRectMake(x, y, buttonWidth, buttonHeight)];
                 button.delegate=self;
-                button.text=[NSString stringWithFormat:@"%d", buttonVertIndex*buttonCountHoriz+buttonHorizIndex+1+20*buttonPage];
+                button.text=[NSString stringWithFormat:@"%d", buttonVertIndex*buttonCountHoriz+buttonHorizIndex+1+buttonsPerPage*buttonPage];
                 button.textColor=[UIColor blackColor];
                 double fontsize =15+25*(UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM());
                 button.font=[UIFont fontWithName:LAZER_MAZE_FONT size:fontsize];

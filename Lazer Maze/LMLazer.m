@@ -42,9 +42,9 @@
     
 - (void)setObjectTouched:(id)objectTouched {
     if (objectTouched!=_objectTouched) {
-        [_objectTouched deactivate];
+        [_objectTouched removeActivation:self.activations];
         _objectTouched=objectTouched;
-        [objectTouched activate];
+        [objectTouched addActivation:self.activations];
     }
 }
     

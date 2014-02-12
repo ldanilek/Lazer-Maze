@@ -226,6 +226,8 @@ static LMColor LMColorMakeFromString(NSString *colorString) {
 
 - (void)removeActivation:(double)activation;
 - (void)addActivation:(double)activation;
+
+//private
 @property (atomic) double activations;
 
 @end
@@ -246,12 +248,11 @@ static LMColor LMColorMakeFromString(NSString *colorString) {
 //like button and goal
 @protocol LMActivatibleObject <NSObject, NSCopying, NSCoding>
 
-- (void)activate;
-- (void)deactivate;
+- (void)addActivation:(double)activation;
+- (void)removeActivation:(double)activation;
 @property (nonatomic, readonly, getter = isActivated) BOOL activated;
-    
-@optional
-//recommended. essentially private
+
+//private
 @property (atomic) double activations;
 
 @end
@@ -280,7 +281,8 @@ static LMColor LMColorMakeFromString(NSString *colorString) {
 - (CGFloat)thicknessWithEndpoints:(CGPoint *)end1 :(CGPoint *)end2;
 //only for highlightable rectangular objects. must be overwritten
 - (CGFloat)highlightedThicknessWithEndpoints:(CGPoint *)end1 :(CGPoint *)end2;
-    
+
+//does not throw exception. can return 0
 - (NSArray *)drawnCorners;
 - (NSArray *)highlightCorners;
 - (CGFloat)drawnRadius;

@@ -11,10 +11,16 @@
 @class LMObject;
 @protocol LMSelectableObject;
 
+#define NOTIFICATION_CHALLENGE_CHANGED @"Note: the challenge status has changed"
+
 #import "LMLevel.h"
 
 //Main Model Object
 @interface LMGame : NSObject <NSCopying, NSCoding>
+
+//designated initializer is init
+
+- (BOOL)gameComplete;
 
 @property (strong, nonatomic) LMLevel *level;
 @property (nonatomic) LMLevelType levelType;//set this before setting level index
@@ -30,10 +36,15 @@
 @property (nonatomic, strong) NSOrderedSet *goals;
 @property (nonatomic, strong) NSOrderedSet *doors;
 
+@property (nonatomic) BOOL challengeActive;
+- (void)resetChallenge;
 - (NSString *)challenge;
 
 @property (strong, nonatomic) LMObject <LMSelectableObject> *selectedObject;
+//send these through game so it automatically checks if game is over
 - (void)changeAngleTo:(double)angle;
+- (void)changeAngleBy:(double)angle;
+- (void)changePointTo:(CGPoint)centerPoint;
 
 - (void)destroyObject:(LMObject *)object;
 - (void)createObject:(LMObject *)object;
@@ -45,3 +56,9 @@
 - (void)update:(double)timestep;
 
 @end
+
+static BOOL isRightAngle(double angle) {
+#define RIGHT_VARIANCE .01
+    double cosine = ABS(cos(angle));
+    return cosine<RIGHT_VARIANCE||(ABS(1-cosine)<RIGHT_VARIANCE);
+}

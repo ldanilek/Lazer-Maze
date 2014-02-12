@@ -27,8 +27,8 @@
 
 - (void)loadLevel:(int)levelNumber type:(LMLevelType)type;
 
-@property (nonatomic, weak) IBOutlet LMButtonView *challengeButton;
+@property (nonatomic, strong) IBOutlet LMButtonView *challengeButton;
 
-@property (nonatomic, weak) IBOutlet UIView *nameView;
+@property (nonatomic, strong) IBOutlet UIView *nameView;
 
 @end

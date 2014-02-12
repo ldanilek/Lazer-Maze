@@ -10,13 +10,21 @@
 
 @interface LMDoor ()
 
-//@property (nonatomic) double activations;
-
 @end
 
 #define DOOR_THICKNESS 7/76.8
 
 @implementation LMDoor
+
+@synthesize activations=_activations;
+
+- (void)addActivation:(double)activation {
+    self.activations+=activation;
+}
+
+- (void)removeActivation:(double)activation {
+    self.activations-=activation;
+}
     
 - (CGPoint)hingePoint {
     //center

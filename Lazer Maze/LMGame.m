@@ -20,6 +20,36 @@
 
 @implementation LMGame
 
+- (void)setChallengeActive:(BOOL)challengeActive {
+    if (_challengeActive!=challengeActive) {
+        _challengeActive=challengeActive;
+        [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_CHALLENGE_CHANGED object:self];
+    }
+}
+
+//after checking, then sets challengeActive, but only if complete.
+- (BOOL)gameComplete {
+    for (LMGoal *goal in self.goals) {
+        if (![goal isActivated]) {
+            return NO;
+        }
+    }
+    
+    if ([self.challenge isEqualToString:CHALLENGE_RIGHT_ANGLES]) {
+        self.challengeActive=YES;
+        for (LMLazer *lazer in self.lazers) {
+            if (lazer.isOn) {
+                self.challengeActive=self.challengeActive&&isRightAngle(lazer.angle);
+            }
+        }
+        for (LMMirror *mirror in self.mirrors) {
+            self.challengeActive=self.challengeActive&&isRightAngle(mirror.angle+M_PI/4);
+        }
+    }
+    
+    return YES;
+}
+
 - (void)update:(double)timestep {
     for (LMDoor *door in self.doors) {
         [door move:timestep];
@@ -176,8 +206,14 @@
 }
 
 - (void)changeAngleTo:(double)angle {
-    if ([self.selectedObject respondsToSelector:@selector(setAngle:)]) {
+    if (![self gameComplete] && [self.selectedObject respondsToSelector:@selector(setAngle:)]) {
         [(LMLazer *)self.selectedObject setAngle:angle];
+    }
+}
+
+- (void)changePointTo:(CGPoint)centerPoint {
+    if (![self gameComplete] && [self.selectedObject respondsToSelector:@selector(setCenterPoint:)]) {
+        [(LMMirror *)self.selectedObject setCenterPoint:centerPoint];
     }
 }
 
@@ -188,6 +224,7 @@
     return self;
 }
 
+//shallow copy
 - (id)copyWithZone:(NSZone *)zone {
     //don't just reload from level
     LMGame *game = [[self.class alloc] init];
@@ -195,8 +232,41 @@
     return game;
 }
 
+- (id)initWithCoder:(NSCoder *)aDecoder {
+    if (self=[self init]) {
+        self.goals=[aDecoder decodeObjectForKey:@"goals"];
+        self.lazers=[aDecoder decodeObjectForKey:@"lazers"];
+        self.buttons=[aDecoder decodeObjectForKey:@"buttons"];
+        self.walls=[aDecoder decodeObjectForKey:@"walls"];
+        self.mirrors=[aDecoder decodeObjectForKey:@"mirrors"];
+        self.doors=[aDecoder decodeObjectForKey:@"doors"];
+        self.selectedObject=[aDecoder decodeObjectForKey:@"selected"];
+        self.levelIndex=[aDecoder decodeIntegerForKey:@"levelIndex"];
+        self.levelType =[aDecoder decodeIntegerForKey:@"levelType"];
+        self.challengeActive = [aDecoder decodeBoolForKey:@"challengeActive"];
+    }
+    return self;
+}
+
+- (void)encodeWithCoder:(NSCoder *)aCoder {
+    [aCoder encodeObject:self.goals forKey:@"goals"];
+    [aCoder encodeObject:self.lazers forKey:@"lazers"];
+    [aCoder encodeObject:self.buttons forKey:@"buttons"];
+    [aCoder encodeObject:self.walls forKey:@"walls"];
+    [aCoder encodeObject:self.doors forKey:@"doors"];
+    [aCoder encodeObject:self.mirrors forKey:@"mirrors"];
+    [aCoder encodeObject:self.selectedObject forKey:@"selected"];
+    [aCoder encodeInteger:self.levelIndex forKey:@"levelIndex"];
+    [aCoder encodeInteger:self.levelType forKey:@"levelType"];
+    [aCoder encodeBool:self.challengeActive forKey:@"challengeActive"];
+}
+
 - (NSString *)challenge {
     return [self.level challenge];
+}
+
+- (void)resetChallenge {
+    self.challengeActive = ![self.challenge isEqualToString:CHALLENGE_NONE];
 }
 
 - (void)resetGame {//only lazers and mirrors have changed

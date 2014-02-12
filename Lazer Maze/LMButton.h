@@ -10,7 +10,6 @@
 
 @interface LMButton : LMObject <LMActivatibleObject>
 
-
 @property (nonatomic, strong) NSSet *linkedObjects; // must be LMObject <LMLinkableObject> *
 
 @end

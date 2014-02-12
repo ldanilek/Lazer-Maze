@@ -22,7 +22,6 @@ typedef enum {
 
 - (NSArray *)pathColorsForView:(LMView *)view;
 - (UIBezierPath *)strokedPathForView:(LMView *)view index:(int)n; //only if changing (this is the crosshairs and the beams)
-- (BOOL)gameIsOver;
 - (NSArray *)strokedPathColorsForView:(LMView *)view;
 - (NSString *)identifierForIndex:(int)index forView:(LMView *)view;//color blind string
 

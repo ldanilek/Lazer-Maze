@@ -29,16 +29,12 @@
 }
 
 - (void)update {
-    if (![self.interpreter gameIsOver]) {
-        if (self.changing) {
-            [self setNeedsDisplay];
-        } else {
-            if (!self.hasDrawn) {
-                [self setNeedsDisplay];
-            } else {
-                NSLog(@"don't update");
-            }
-        }
+    if (self.changing) {
+        [self setNeedsDisplay];
+    } else if (!self.hasDrawn) {
+        [self setNeedsDisplay];
+    } else {
+        NSLog(@"don't update");
     }
 }
 
