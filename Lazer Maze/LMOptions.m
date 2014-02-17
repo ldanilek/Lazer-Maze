@@ -15,24 +15,6 @@
 
 @implementation LMOptions
 
-+ (BOOL)snapAngle {
-    return [[NSUserDefaults standardUserDefaults] boolForKey:SNAP_ANGLE];
-}
-
-+ (BOOL)setSnapAngle:(BOOL)snap {
-    [[NSUserDefaults standardUserDefaults] setBool:snap forKey:SNAP_ANGLE];
-    return [[NSUserDefaults standardUserDefaults] synchronize];
-}
-
-+ (BOOL)grid {
-    return [[NSUserDefaults standardUserDefaults] boolForKey:GRID_KEY];
-}
-
-+ (BOOL)setGrid:(BOOL)grid {
-    [[NSUserDefaults standardUserDefaults] setBool:grid forKey:GRID_KEY];
-    return [[NSUserDefaults standardUserDefaults] synchronize];
-}
-
 + (BOOL)colorBlind {
     return [[NSUserDefaults standardUserDefaults] boolForKey:COLOR_BLIND_KEY];
 }

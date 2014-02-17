@@ -10,14 +10,10 @@
 
 @interface LMOptions : NSObject
 
-+ (BOOL)grid;
-+ (BOOL)setGrid:(BOOL)grid;
 + (BOOL)colorBlind;
 + (BOOL)setColorBlind:(BOOL)colorBlind;
 + (BOOL)resetProgress;
 + (BOOL)unlockLevels;
-+ (BOOL)snapAngle;
-+ (BOOL)setSnapAngle:(BOOL)snap;
 + (BOOL)halfRotating;
 
 @end

@@ -18,6 +18,8 @@
 
 @interface LMGameOverViewController : UIViewController
 
+@property (strong) UIImage *completedGameScreenshot;
 @property (nonatomic, weak) id <LMGameOverPresenter> delegate;
+@property (weak, nonatomic) UIImageView *screenshot;
 
 @end

@@ -13,7 +13,6 @@ typedef enum {
     DisplaySelected,
     DisplayChanging,
     DisplayUnchanging,
-    DisplayGrid,
 } ViewType;
 
 @class LMView;
@@ -21,7 +20,7 @@ typedef enum {
 @protocol InterpreterProtocol <NSObject>
 
 - (NSArray *)pathColorsForView:(LMView *)view;
-- (UIBezierPath *)strokedPathForView:(LMView *)view index:(int)n; //only if changing (this is the crosshairs and the beams)
+- (NSSet *)strokedPathsForView:(LMView *)view index:(int)n; //only if changing (this is the crosshairs and the beams)
 - (NSArray *)strokedPathColorsForView:(LMView *)view;
 - (NSString *)identifierForIndex:(int)index forView:(LMView *)view;//color blind string
 

@@ -10,21 +10,39 @@
 
 @interface LMLazer : LMObject <LMSelectableObject, LMLinkableObject, NSCopying>
 
-//like a cookie!
 - (BOOL)beamOverlapsWith:(LMLazer *)otherLazer;
 
-//a beam is represented by NSArrays of LMPoints
-- (NSArray *)beamPointsWithObjects:(NSOrderedSet *)objects gameType:(int)gameType;
-- (NSArray *)superPositionBeamLists:(NSOrderedSet *)objects gameType:(int)gameType;//a lazer can have multiple superposition beams. This is an array of them.
+- (void)recalculateBeamSegmentsWithObjects:(NSOrderedSet *)allObjects gameType:(int)gameType;
+@property (strong, nonatomic) NSSet *beamSegments;
 
 @property (nonatomic) double angle;
-@property (atomic) double activations;//if activated by 2 fully pressed buttons, this will be 2. lazer is only on if this is 0
 @property (readonly, nonatomic, getter = isOn) BOOL on;
 
-@property (nonatomic, weak) id <LMActivatibleObject> objectTouched;//button or goal
-    
-@property (nonatomic, strong) NSArray *pointList;
-    
-- (BOOL)color:(LMColor)color bounceOffColor:(LMColor)objectColor;
+- (double)activationPower;//superposition value. This is the same as activations, but limited to between 0 and 1
+
+@end
+
+
+//a beam segment is a segment of lazer beam. it knows where it starts, where it ends, and what it actually is.
+//given a startpoint and other initial data, a beam zsegment can calculate all subsequent reflecting and branching beams
+@interface LMBeamSegment : NSObject/* <NSCoding, NSCopying>*/
+
+//these properties are initial values
+@property CGPoint startPoint;
+@property double startAngle;
+@property (strong) NSSet *startObjects;//object(s) beam starts at. do not interact with this object in any way. ignore intersections with it
+@property double superposition;//chance that the path of the beam is valid. this decreases when beams branch or are partially absorbed
+@property double maxLength;
+@property LMColor color;
+
+//these properties are calculated by the go: method
+@property CGPoint endPoint;
+@property (strong) NSSet *endObjects;//object(s) beam ends at. this is the object that might be activated
+
+- (NSSet *)go:(NSOrderedSet *)allObjects;//returns a set of LMBeamSegments branching off from self. includes self in set.
+
+- (double)length;
+- (BOOL)bounceOffObject:(LMObject *)object;
+@property (nonatomic, strong, readonly) NSSet *activatedObjects;//a subset of endObjects where each object is absorbant and activatible
 
 @end

@@ -24,7 +24,8 @@
 @property (nonatomic,readonly) double maxAngle;
 @property (nonatomic, readonly) double angleDirection;//1 or -1
 
-- (void)move:(double)timestep;
+//returns YES if door moves
+- (BOOL)move:(double)timestep;
 
 - (id)initWithLocationX:(unsigned int)x y:(unsigned int)y atOrientation:(LMOrientation)orientation openOrientation:(LMOrientation)open withColor:(LMColor)color;//designated initializer
 

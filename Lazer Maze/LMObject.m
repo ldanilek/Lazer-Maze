@@ -36,7 +36,19 @@
 @end
 
 @implementation LMObject
-    
+
+- (BOOL)reflectsAndTransmits {
+    return NO;
+}
+
+- (BOOL)isTransparent {
+    return NO;
+}
+
+- (BOOL)isTranslucent {
+    return NO;
+}
+
 - (LMPoint *)drawnCenter {
     return [LMPoint point:CGPointMake(self.location.horizontalIndex+.5, self.location.verticalIndex+.5)];
 }

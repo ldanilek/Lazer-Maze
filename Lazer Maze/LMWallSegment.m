@@ -94,4 +94,12 @@
     return wall;
 }
 
+- (BOOL)isTranslucent {
+    return self.wallType==LMTintedWindow;
+}
+
+- (BOOL)isTransparent {
+    return self.wallType==LMWindow;
+}
+
 @end

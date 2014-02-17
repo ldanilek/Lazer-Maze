@@ -16,10 +16,21 @@
 
 @implementation LMDoor
 
+- (BOOL)reflectsAndTransmits {
+    return NO;
+#warning CALCULATE_DOOR
+}
+
 @synthesize activations=_activations;
 
 - (void)addActivation:(double)activation {
     self.activations+=activation;
+}
+
+- (void)setActivations:(double)activations {
+    if (activations>=0) {
+        _activations=activations;
+    }
 }
 
 - (void)removeActivation:(double)activation {
@@ -58,9 +69,10 @@
     return DOOR_THICKNESS;
 }
 
-#define DTHETA_DT 10
+#define DTHETA_DT 30
 
-- (void)move:(double)timestep {
+- (BOOL)move:(double)timestep {
+    double oldAngle = self.angle;
     double angleChange = DTHETA_DT*timestep*self.angleDirection;
     if (self.activations==0) {
         angleChange*=-1;
@@ -68,6 +80,7 @@
     self.angle+=angleChange;
     if (self.angle>self.maxAngle) self.angle=self.maxAngle;
     if (self.angle<self.minAngle) self.angle=self.minAngle;
+    return oldAngle!=self.angle;
 }
 
 - (void)open {

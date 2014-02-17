@@ -20,6 +20,13 @@
 
 @implementation LMGame
 
+- (void)deselectObject:(LMObject<LMSelectableObject> *)obj {
+    if (obj==self.selectedObject) {
+        self.selectedObject=nil;
+        [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_UPDATE_CHANGING object:self];
+    }
+}
+
 - (void)setChallengeActive:(BOOL)challengeActive {
     if (_challengeActive!=challengeActive) {
         _challengeActive=challengeActive;
@@ -50,10 +57,18 @@
     return YES;
 }
 
-- (void)update:(double)timestep {
-    for (LMDoor *door in self.doors) {
-        [door move:timestep];
+- (void)updateDueToChanges {
+    for (LMLazer *lazer in self.lazers) {
+        [lazer recalculateBeamSegmentsWithObjects:self.allObjects gameType:self.levelType];
     }
+}
+
+- (void)update:(double)timestep {
+    BOOL moved = NO;
+    for (LMDoor *door in self.doors) {
+        moved = moved || [door move:timestep];
+    }
+    if (moved) [self updateDueToChanges];
 }
 
 - (LMLevelType)levelType {
@@ -208,12 +223,21 @@
 - (void)changeAngleTo:(double)angle {
     if (![self gameComplete] && [self.selectedObject respondsToSelector:@selector(setAngle:)]) {
         [(LMLazer *)self.selectedObject setAngle:angle];
+        [self updateDueToChanges];
+    }
+}
+
+- (void)changeAngleBy:(double)angleChange {
+    if (![self gameComplete] && [self.selectedObject respondsToSelector:@selector(setAngle:)]) {
+        [(LMLazer *)self.selectedObject setAngle:[(LMLazer *)self.selectedObject angle]+angleChange];
+        [self updateDueToChanges];
     }
 }
 
 - (void)changePointTo:(CGPoint)centerPoint {
     if (![self gameComplete] && [self.selectedObject respondsToSelector:@selector(setCenterPoint:)]) {
         [(LMMirror *)self.selectedObject setCenterPoint:centerPoint];
+        [self updateDueToChanges];
     }
 }
 

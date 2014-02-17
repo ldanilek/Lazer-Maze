@@ -30,6 +30,8 @@
 #import "LMDoor.h"
 #import "LMGameOverViewController.h"
 
+#import "UIImage+Crop.h"
+
 
 
 @interface LMViewController () <InterpreterProtocol, LMButtonDelegate, LMGameOverPresenter>
@@ -85,10 +87,6 @@
     [self goToNextLevel];
 }
 
-- (BOOL)grid {
-    return [LMOptions grid];
-}
-
 - (BOOL)colorBlind {
     return YES;
 }
@@ -109,6 +107,9 @@
     if ([sender superview]) { //if pressed by button on screen, not programmatically called
         [self checkpoint:@"Quit"];
     }
+    
+    [[NSNotificationCenter defaultCenter] removeObserver:self];//this is necessary to make sure running games do not trigger dead games' goalActivated:, which can cause a GameOver method to be called on a dead game view controller.
+    //unfortunately, there is no viewDidUnload method anymore, so I put it here, because all reversions to the menu happen through here.
     
     [self.presentingViewController dismissViewControllerAnimated:YES completion:nil];
 }
@@ -160,6 +161,7 @@
     [self.highlightGameView setNeedsDisplay];
     [self.game resetChallenge];
     [self setObjectCenters];
+    [self.game updateDueToChanges];//turn on red lazers
 }
 
 - (int)width {
@@ -179,7 +181,6 @@
 - (CGFloat)unitHeight {
     if (!_unitHeight) {
         _unitHeight = self.gameView.bounds.size.height/[self height];
-        NSLog(@"unitheight:%g",_unitHeight);
     }
     return _unitHeight;
 }
@@ -187,7 +188,6 @@
 - (CGFloat)unitWidth {
     if (!_unitWidth) {
         _unitWidth=self.gameView.bounds.size.width/[self width];
-        NSLog(@"unitwidth:%g",_unitWidth);
     }
     return _unitWidth;
 }
@@ -208,17 +208,9 @@
 }
 
 - (IBAction)rotationGesture:(UIRotationGestureRecognizer *)rotation {
-    if (![self.game gameComplete]) {
-        LMObject <LMSelectableObject> *object = self.selectedObject;
-        if ([object respondsToSelector:@selector(setAngle:)]) {
-            double oldAngle = object.angle;
-            object.angle=object.angle+rotation.rotation;
-            rotation.rotation-=(object.angle-oldAngle);//decreases rotation by amount angle increased.
-            //this is because angle rounds to one of the 4 cardinal directions if close enough,
-            //This way it's easy to get a rotation started again past a cardinal direction, but it's still easy to stop at a cardinal direction.
-        }
-        [self.gameView update];
-    }
+    [self.game changeAngleBy:rotation.rotation];
+    rotation.rotation=0;
+    [self.gameView update];
 }
 
 #define MAX_DISTANCE_FROM_TOUCH 30
@@ -300,16 +292,21 @@
     return point;
 }
 
+#define DESELECT_DELAY 1
+
 - (IBAction)panOnGameView:(UIPanGestureRecognizer *)pan {
     
     //started
     if (pan.state==UIGestureRecognizerStateBegan) {
+        //don't deselect in the middle
+        [NSObject cancelPreviousPerformRequestsWithTarget:self.game];
+        
         //find object at start of pan
         LMLocation startLocation = [self locationOfPoint:self.firstTouch];
         LMObject <LMSelectableObject> *objectAtPoint = [self selectableObjectAtPoint:self.firstTouch];
         
         double distanceToSelected = CGPointDistance(self.firstTouch, [self centerOfObject:self.selectedObject]);
-        double crosshairsRadius = self.crosshairsRadius*1.3;
+        double crosshairsRadius = self.crosshairsRadius*1.3;//radius of accepting touches
         
         BOOL moveTouched = [objectAtPoint respondsToSelector:@selector(setCenterPoint:)];
         BOOL rotateTouched = [objectAtPoint respondsToSelector:@selector(setAngle:)];
@@ -345,7 +342,7 @@
             CGPoint translation = [pan translationInView:pan.view];
             CGPoint currentPoint = [self translateToScreenUnits:self.selectedObject.centerPoint];
             CGPoint newPoint = CGPointMake(currentPoint.x+translation.x, currentPoint.y+translation.y);
-            self.selectedObject.centerPoint=[self translateToModelUnits:newPoint];
+            [self.game changePointTo:[self translateToModelUnits:newPoint]];
             
         } else if (self.rotating) {//rotate
             CGPoint start = self.firstTouch;
@@ -371,9 +368,8 @@
                 angleDifference/=2;
             }
             
-            
             double angleBeforeRotate = self.selectedObject.angle;
-            self.selectedObject.angle+=angleDifference;
+            [self.game changeAngleBy:angleDifference];
             if (angleBeforeRotate!=self.selectedObject.angle) {//changed angle
                 self.firstTouch=end;
             }
@@ -382,14 +378,12 @@
         
     //done. this might not get called before the end of the game
     } else if (pan.state==UIGestureRecognizerStateEnded) {
-        if (self.moving) {
-            //if grid, snap to grid
-            if ([self grid]) {
-                self.selectedObject.location = [self locationOfPoint:[self translateToScreenUnits:self.selectedObject.centerPoint]];
-                self.selectedObject.centerPoint = [self translateToModelUnits:[self centerOfObject:self.selectedObject calculateFromLocation:YES]];
-            }
-        } else if (self.rotating) {
+        if (!self.moving && self.rotating) {
             self.crosshairsRadius=0;//reset to default
+        }
+        //if was rotating, deselect after a certain time. this is due to people's tendency to rotate and then want to drag one nearby. With moving of mirrors this is not a problem and it's common for someone to move a mirror, wait a bit, and then rotate the mirror
+        if (self.rotating) {
+            [self.game performSelector:@selector(deselectObject:) withObject:self.game.selectedObject afterDelay:DESELECT_DELAY];
         }
         //no more moving or rotating
         self.moving=NO;
@@ -398,7 +392,9 @@
     //reset translation
     [pan setTranslation:CGPointZero inView:pan.view];
     //update the view
-    [self selectedObjectHasMovedOrRotated];
+    if (![self.game gameComplete]) {
+        [self selectedObjectHasMovedOrRotated];
+    }
     
     if ([self.game.challenge isEqualToString:CHALLENGE_DONT_USE_MIRRORS]&&[self.selectedObject isKindOfClass:[LMMirror class]]) {
         self.game.challengeActive = NO;
@@ -489,16 +485,13 @@
 }
 
 - (void)viewDidAppear:(BOOL)animated {
-    if (![self.game gameComplete]) {
-        [self hideInfoViewAnimated:NO];//doesn't work in willappear, called too often in didlayoutsubviews
-        [self fadeName];
-        [UIApplication sharedApplication].statusBarHidden=YES;
-        if ([self respondsToSelector:@selector(setNeedsStatusBarAppearanceUpdate)]) {
-            // iOS 7
-            [self performSelector:@selector(setNeedsStatusBarAppearanceUpdate)];
-        }
+    [self hideInfoViewAnimated:NO];//doesn't work in willappear, called too often in didlayoutsubviews
+    [self fadeName];
+    [UIApplication sharedApplication].statusBarHidden=YES;
+    if ([self respondsToSelector:@selector(setNeedsStatusBarAppearanceUpdate)]) {
+        // iOS 7
+        [self performSelector:@selector(setNeedsStatusBarAppearanceUpdate)];
     }
-    
     [super viewDidAppear:animated];
 }
 
@@ -521,6 +514,7 @@
     if (![self.game gameComplete]) {
         [self presentName];
     }
+    [self.game updateDueToChanges];
     [super viewWillAppear:animated];
 }
 
@@ -614,14 +608,9 @@
     }
     //highlighted.hidden=YES;
     
-    if ([self grid]) {
-        LMView *gridView = [[LMView alloc] initWithFrame:gameViewFrame type:DisplayGrid interpreter:self];
-        [self.view insertSubview:gridView belowSubview:self.highlightGameView];
-        self.gridView=gridView;
-    }
-    
     LMView *selected = [[LMView alloc] initWithFrame:gameViewFrame type:DisplaySelected interpreter:self];
     [self.view insertSubview:selected aboveSubview:self.gameView];
+    selected.backgroundColor=[UIColor clearColor];
     self.selectedGameView=selected;
     //selected.hidden=YES;
 }
@@ -636,7 +625,7 @@
     }
 }
 
-#define RUN_LOOP_WAIT 0.02
+#define RUN_LOOP_WAIT 0.008
 
 - (void)viewDidLoad
 {
@@ -690,6 +679,9 @@
     
     [[NSNotificationCenter defaultCenter] addObserverForName:NOTIFICATION_UPDATE_CHANGING object:nil queue:[[NSOperationQueue alloc] init] usingBlock:^(NSNotification *note) {
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            if (![self.game gameComplete]) {
+                [self.game updateDueToChanges];
+            }
             self.changingObjects=nil;
             [self.gameView setNeedsDisplay];
             [self.selectedGameView setNeedsDisplay];
@@ -704,10 +696,13 @@
 }
 
 - (void)update {
-    [self.game update:RUN_LOOP_WAIT];
-    self.changingObjects=nil;
-    [self.gameView setNeedsDisplay];
-    [self.selectedGameView setNeedsDisplay];
+    if (![self.game gameComplete]) {
+        [self.game update:RUN_LOOP_WAIT];
+        self.changingObjects=nil;
+        [self.gameView setNeedsDisplay];
+        [self.selectedGameView setNeedsDisplay];
+    }
+    
     [self performSelector:@selector(update) withObject:nil afterDelay:RUN_LOOP_WAIT];
 }
 
@@ -817,48 +812,63 @@
     LMObject *object = note.object;
     self.changingObjects=nil;
     [self.game destroyObject:object];
-    
+    /*
     if ([self.selectedObject respondsToSelector:@selector(setObjectTouched:)]) {
         [(LMLazer *)self.selectedObject setObjectTouched:nil];
         //[self setBeamForLazer:(LMLazer *)self.selectedObject];
     }
-    
+    */
     [self.gameView performSelector:@selector(setNeedsDisplay) withObject:nil afterDelay:0];
     [self.selectedGameView performSelector:@selector(setNeedsDisplay) withObject:nil afterDelay:0];
 }
 
-
-
-#define GAME_OVER_DELAY .5 //even though this is zero, it helps by running on the next run of the run loop
-
+#define GAME_OVER_DELAY 0 //even though this is zero, it helps by running on the next run of the run loop
 
 - (void)gameOver {
     //the user has won the game!
-
+    
     [LMLevel completeLevel:self.game.levelIndex type:self.game.levelType challenge:self.game.challengeActive];
     [self performSegueWithIdentifier:@"gameover" sender:nil];
 }
 
+//code from http://stackoverflow.com/questions/13007512/how-to-take-a-round-screen-shot
+- (UIImage *)screenShot
+{
+    UIGraphicsBeginImageContext(CGSizeMake(self.view.bounds.size.width, self.view.bounds.size.height));
+    [self.view.window.layer renderInContext:UIGraphicsGetCurrentContext()];
+    UIImage *viewImage = UIGraphicsGetImageFromCurrentImageContext();
+    UIGraphicsEndImageContext();
+    UIImage *croppedImage = [viewImage crop:self.gameView.frame];
+    return croppedImage;
+}
+
 - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
     if ([segue.identifier isEqualToString:@"gameover"]) {
-        [segue.destinationViewController setDelegate:self];
+        LMGameOverViewController *destination = segue.destinationViewController;
+        destination.completedGameScreenshot=[self screenShot];
+        [destination setDelegate:self];
     }
 }
 
 - (void)goalWasActivated {
+    [self.selectedGameView setNeedsDisplay];
+    [self.highlightGameView setNeedsDisplay];
     if ([self.game gameComplete]) {//every goal is activated
+        [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(gameOver) object:nil];
         [self performSelector:@selector(gameOver) withObject:nil afterDelay:GAME_OVER_DELAY];
     }
-    [self.highlightGameView setNeedsDisplay];
 }
 
 #define LINE_WIDTH 2
+
+- (CGPoint)screenLocation:(CGPoint)modelCoordinates {
+    modelCoordinates.x*=[self unitWidth];
+    modelCoordinates.y*=[self unitHeight];
+    return modelCoordinates;
+}
     
 - (CGPoint)multipliedPoint:(LMPoint *)pointLM {
-    CGPoint point = pointLM.point;
-    point.x*=[self unitWidth];
-    point.y*=[self unitHeight];
-    return point;
+    return [self screenLocation:pointLM.point];
 }
 
 
@@ -960,50 +970,36 @@ static CGPoint centerOfRect(CGRect rect) {
 
 - (UIBezierPath *)pathForObject:(LMObject *)object {
     UIBezierPath *path = [UIBezierPath bezierPath];
-    @try {
-        NSArray *points = [object drawnCorners];
-        [path moveToPoint:[self multipliedPoint:points[0]]];
-        for (LMPoint *pt in points) {
-            [path addLineToPoint:[self multipliedPoint:pt]];
-        }
+    NSArray *points = [object drawnCorners];
+    if (!points) {
+        return path;
     }
-    @catch (NSException *exception) {
-        
+    [path moveToPoint:[self multipliedPoint:points[0]]];
+    for (LMPoint *pt in points) {
+        [path addLineToPoint:[self multipliedPoint:pt]];
     }
     return path;
 }
 
-- (NSArray *)gridPaths {
-    CGFloat unitWidth = [self unitWidth];
-    CGFloat unitHeight = [self unitHeight];
-    NSMutableSet *mutablePaths = [NSMutableSet set];
-    for (int n=1; n<[self width]; n++) {
+//returns a set of UIBezierPaths to stroke with lazer color
+- (NSSet *)beamsForLazer:(LMLazer *)lazer {
+    NSSet *segments = lazer.beamSegments;
+    NSMutableSet *paths = [NSMutableSet setWithCapacity:segments.count];
+    for (LMBeamSegment *segment in segments) {
+        //only use startPoint, endPoint, and superposition for drawing
         UIBezierPath *path = [UIBezierPath bezierPath];
-        [path moveToPoint:CGPointMake(n*unitWidth, 0)];
-        [path addLineToPoint:CGPointMake(n*unitWidth, self.gameView.bounds.size.height)];
-        [mutablePaths addObject:path];
-    }
-    for (int n=1; n<[self height]; n++) {
-        UIBezierPath *path = [UIBezierPath bezierPath];
-        [path moveToPoint:CGPointMake(0, n*unitHeight)];
-        [path addLineToPoint:CGPointMake(self.gameView.bounds.size.width, n*unitHeight)];
-        [mutablePaths addObject:path];
-    }
-    return [mutablePaths allObjects];
-}
-
-- (UIBezierPath *)beamForLazer:(LMLazer *)lazer {
-    NSArray *beamPoints = [lazer beamPointsWithObjects:self.game.allObjects gameType:self.game.levelType];
-    UIBezierPath *path;
-    if (beamPoints) {
-        path = [UIBezierPath bezierPath];
-        [path moveToPoint:[self multipliedPoint:beamPoints[0]]];
-        for (LMPoint *pt in beamPoints) {
-            [path addLineToPoint:[self multipliedPoint:pt]];
+        [path moveToPoint:[self screenLocation:segment.startPoint]];
+        [path addLineToPoint:[self screenLocation:segment.endPoint]];
+        if (segment.superposition<1) {
+            //find fraction
+            CGFloat fraction = 1./segment.superposition;
+            CGFloat dash[] = {1., fraction};
+            [path setLineDash:dash count:2 phase:0];
         }
+        path.lineWidth=LINE_WIDTH;
+        [paths addObject:path];
     }
-    path.lineWidth=LINE_WIDTH;
-    return path;
+    return [paths copy];
 }
 
 - (NSArray *)strokedPathColorsForView:(LMView *)view {
@@ -1013,48 +1009,37 @@ static CGPoint centerOfRect(CGRect rect) {
         paths = [NSMutableArray array];
         colors = [NSMutableArray array];
         for (LMLazer *lazer in self.game.lazers) {
-            UIBezierPath *beam = [self beamForLazer:lazer];
-            if (beam) {
-                [paths addObject:beam];
-                [colors addObject:[self colorForObject:lazer]];
+            NSSet *beams = [self beamsForLazer:lazer];
+            for (UIBezierPath *beam in beams) {
+                if (beam) {
+                    [paths addObject:beam];
+                    [colors addObject:[self colorForObject:lazer]];
+                }
             }
         }
-    }
-    if (view.type==DisplayGrid) {
-        return [self gridPathColors];
     }
     return paths?@[[paths copy], [colors copy]]:nil;
 }
 
-- (UIBezierPath *)strokedPathForView:(LMView *)view index:(int)n {
-    UIBezierPath *path;
+- (NSSet *)strokedPathsForView:(LMView *)view index:(int)n {
+    NSMutableSet *paths = [NSMutableSet set];
     if (view.type==DisplaySelected) {
         id object = self.selectedObject;
-        path = [self strokedPathForObject:self.selectedObject];
+        [paths addObject:[self strokedPathForObject:self.selectedObject]];
         if ([object isKindOfClass:[LMLazer class]]) {
-            if ([object isOn]) {
-                UIBezierPath *beam = [self beamForLazer:object];
-                if (!path) {
-                    path = beam;
-                } else {
-                    [path appendPath:beam];
-                }
-            } else {
-                [object setPointList:nil];
-            }
+            NSSet *beams = [self beamsForLazer:object];
+            [paths addObjectsFromArray:[beams allObjects]];
         }
     } else if (view.type==DisplayChanging && ![self.selectedObject isKindOfClass:[LMMirror class]]) {//lazer beams, only if mirror is not selected
         if (n<[self changingObjects].count) {
             id object = [self changingObjects][n];
             if ([object isKindOfClass:[LMLazer class]]) {
-                if ([object isOn]) {
-                    path = [self beamForLazer:object];
-                }
+                [paths addObjectsFromArray:[[self beamsForLazer:object] allObjects]];
             }
         }
     }
     
-    return path;
+    return [paths copy];
 }
 
 - (NSArray *)pathColorsForView:(LMView *)view {
@@ -1065,10 +1050,6 @@ static CGPoint centerOfRect(CGRect rect) {
             
         case DisplaySelected:
             return [self selectedPathColors];
-            break;
-            
-        case DisplayGrid:
-            return nil;//[self gridPathColors]; (stroke intead)
             break;
             
         case DisplayUnchanging:
@@ -1099,18 +1080,6 @@ static CGPoint centerOfRect(CGRect rect) {
             [colors addObject:color];
         }
     }
-    return @[[paths copy], [colors copy]];
-}
-
-//grid paths
-- (NSArray *)gridPathColors {
-    NSArray *paths = [self gridPaths];
-    NSMutableArray *colors = [NSMutableArray arrayWithCapacity:paths.count];
-    
-    for (id path in paths) {
-        [colors addObject:[UIColor darkGrayColor]];//dark gray
-    }
-    
     return @[[paths copy], [colors copy]];
 }
 

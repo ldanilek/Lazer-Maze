@@ -25,21 +25,11 @@
 }
 
 - (void)viewWillAppear:(BOOL)animated {
-    self.grid.on=[LMOptions grid];
     self.colorBlind.on=[LMOptions colorBlind];
-    self.snapAngle.on=[LMOptions snapAngle];
-}
-
-- (IBAction)gridChanged:(id)sender {
-    [LMOptions setGrid:self.grid.isOn];
 }
 
 - (IBAction)colorBlindChanged:(id)sender {
     [LMOptions setColorBlind:self.colorBlind.isOn];
-}
-
-- (IBAction)snapChanged:(id)sender {
-    [LMOptions setSnapAngle:[sender isOn]];
 }
 
 - (IBAction)menu:(id)sender {

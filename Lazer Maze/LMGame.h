@@ -45,6 +45,7 @@
 - (void)changeAngleTo:(double)angle;
 - (void)changeAngleBy:(double)angle;
 - (void)changePointTo:(CGPoint)centerPoint;
+- (void)deselectObject:(LMObject <LMSelectableObject> *)obj;//called after a delay, so obj might not be selected
 
 - (void)destroyObject:(LMObject *)object;
 - (void)createObject:(LMObject *)object;
@@ -54,6 +55,7 @@
 //moves doors, updates buttons and activated things.
 //I am changing where these things take place so I can easily calculate where a superposition is occuring and stop instantly when the game is won.
 - (void)update:(double)timestep;
+- (void)updateDueToChanges;
 
 @end
 

@@ -146,8 +146,9 @@ enum LEVELS {
             LMWallSegment *wall = [[LMWallSegment alloc] initWithLocationX:x y:y atOrientation:orientation];
             [walls addObject:wall];
         };
-        void(^addColoredWall)(unsigned int, unsigned int, LMOrientation, LMColor) = ^(unsigned int x, unsigned int y, LMOrientation orientation, LMColor color) {
+        void(^addColoredWall)(unsigned int, unsigned int, LMOrientation, LMColor, LMWallType) = ^(unsigned int x, unsigned int y, LMOrientation orientation, LMColor color, LMWallType wallType) {
             LMWallSegment *wall = [[LMWallSegment alloc] initWithLocationX:x y:y atOrientation:orientation withColor:color];
+            wall.wallType=wallType;
             [walls addObject:wall];
         };
         void(^addEncodedWall)(NSString *encodedWall) = ^(NSString *encodedWall) {
@@ -155,7 +156,11 @@ enum LEVELS {
             if (parts.count==3) {//white wall by default
                 addWall([parts[0] intValue], [parts[1] intValue], LMOrientationMakeFromString(parts[2]));
             } else {
-                addColoredWall([parts[0] intValue], [parts[1] intValue], LMOrientationMakeFromString(parts[2]), LMColorMakeFromString(parts[3]));
+                LMWallType wallType=LMWall;
+                if (parts.count==5) {
+                    wallType=LMWallTypeMakeFromString(parts[4]);
+                }
+                addColoredWall([parts[0] intValue], [parts[1] intValue], LMOrientationMakeFromString(parts[2]), LMColorMakeFromString(parts[3]), wallType);
             }
             
             

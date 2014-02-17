@@ -268,6 +268,13 @@ static LMColor LMColorMakeFromString(NSString *colorString) {
 
 - (BOOL)absorbtionDoesSomething;
 
+
+//translucent creates a superposition for everthing it doesn't reflect
+- (BOOL)isTranslucent;//should be able to be calculated. for example, for tinted windows.
+//transparent transmits everything it doesn't reflect
+- (BOOL)isTransparent;//usually intrinsic property. for example, for windows.
+- (BOOL)reflectsAndTransmits;//for door.
+
 - (id)initWithLocationX:(unsigned int)x y:(unsigned int)y atOrientation:(LMOrientation)orientation;
 - (id)initWithLocationX:(unsigned int)x y:(unsigned int)y atOrientation:(LMOrientation)orientation withColor:(LMColor)color;//designated initializer
 //also allowed to call [super initWithCoder:]
@@ -290,46 +297,6 @@ static LMColor LMColorMakeFromString(NSString *colorString) {
 - (LMPoint *)drawnCenter;
 
 @end
-
-#define ANGLE_ROUNDING_PROXIMITY .05
-
-static double roundAngle(double angleInRadians) {
-    if ([LMOptions snapAngle]) {
-        BOOL(^reallyClose)(double) = ^(double number) {
-            double difference = ABS(number-angleInRadians);
-            return (BOOL)(difference<ANGLE_ROUNDING_PROXIMITY);
-        };
-        if (reallyClose(0)) {
-            return 0;
-        }
-        if (reallyClose(M_PI/2)) {
-            return M_PI/2;
-        }
-        if (reallyClose(M_PI)) {
-            return M_PI;
-        }
-        if (reallyClose(3*M_PI/2)) {
-            return 3*M_PI/2;
-        }
-        if (reallyClose(M_PI/4)) {
-            return M_PI/4;
-        }
-        if (reallyClose(3*M_PI/4)) {
-            return 3*M_PI/4;
-        }
-        if (reallyClose(5*M_PI/4)) {
-            return 5*M_PI/4;
-        }
-        if (reallyClose(7*M_PI/4)) {
-            return 7*M_PI/4;
-        }
-        if (reallyClose(2*M_PI)) {
-            return 2*M_PI;
-        }
-    }
-    
-    return angleInRadians;
-}
 
 #pragma mark - INTERSECTIONS
 

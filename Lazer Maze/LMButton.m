@@ -14,6 +14,11 @@
 - (BOOL)isActivated {
     return self.activations>0;
 }
+- (void)setActivations:(double)activations {
+    if (activations>=0) {
+        _activations=activations;
+    }
+}
 - (void)removeActivation:(double)activation {
     self.activations-=activation;
     for (LMObject <LMLinkableObject> * object in self.linkedObjects) {

@@ -72,8 +72,10 @@
         [color set];
         [path fill];
         
-        UIBezierPath *strokePath = [self.interpreter strokedPathForView:self index:n];
-        [strokePath stroke];
+        NSSet *strokePaths = [self.interpreter strokedPathsForView:self index:n];
+        for (UIBezierPath *strokePath in strokePaths) {
+            [strokePath stroke];
+        }
         
         NSString *identifier = [self.interpreter identifierForIndex:n forView:self];
         if (identifier) {

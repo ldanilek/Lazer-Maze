@@ -49,7 +49,7 @@
     while (angle<0) {
         angle+=M_PI;
     }
-    _angle=roundAngle(angle);
+    _angle=angle;
 }
     
 - (void)setLocation:(LMLocation)location {

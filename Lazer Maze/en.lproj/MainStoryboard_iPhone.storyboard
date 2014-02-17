@@ -50,20 +50,6 @@
                                 <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="calibratedRGB"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" text="Grid:" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="Uy6-vw-rRL">
-                                <rect key="frame" x="89" y="98" width="102" height="33"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" name="ArialRoundedMTBold" family="Arial Rounded MT Bold" pointSize="22"/>
-                                <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="calibratedRGB"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <switch opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" id="ScX-rB-gWB">
-                                <rect key="frame" x="199" y="104" width="79" height="27"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <connections>
-                                    <action selector="gridChanged:" destination="8Qp-sA-wNv" eventType="valueChanged" id="TcL-zk-Rty"/>
-                                </connections>
-                            </switch>
                             <switch opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" id="U5T-iL-xug">
                                 <rect key="frame" x="199" y="165" width="79" height="27"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
@@ -78,27 +64,11 @@
                                 <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="calibratedRGB"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <switch opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" id="Cbh-E7-3j6">
-                                <rect key="frame" x="199" y="219" width="79" height="27"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <connections>
-                                    <action selector="snapChanged:" destination="8Qp-sA-wNv" eventType="valueChanged" id="oW7-MZ-dZG"/>
-                                </connections>
-                            </switch>
-                            <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" text="Snap Angles:" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="VAw-55-geA">
-                                <rect key="frame" x="45" y="217" width="146" height="32"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" name="ArialRoundedMTBold" family="Arial Rounded MT Bold" pointSize="22"/>
-                                <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="calibratedRGB"/>
-                                <nil key="highlightedColor"/>
-                            </label>
                         </subviews>
                         <color key="backgroundColor" white="0.0" alpha="1" colorSpace="calibratedWhite"/>
                     </view>
                     <connections>
                         <outlet property="colorBlind" destination="U5T-iL-xug" id="k0z-QE-bPN"/>
-                        <outlet property="grid" destination="ScX-rB-gWB" id="OAg-eS-XHu"/>
-                        <outlet property="snapAngle" destination="Cbh-E7-3j6" id="uUN-x1-1jp"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="axj-YK-xfU" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -198,7 +168,7 @@
                     <connections>
                         <outlet property="infoView" destination="a5O-50-EWp" id="X35-fG-xPC"/>
                         <outlet property="typeLabel" destination="d6y-i1-mVY" id="OHZ-sz-gba"/>
-                        <segue destination="CRt-U5-ahD" kind="modal" identifier="gameover" modalTransitionStyle="flipHorizontal" id="8Qh-N2-vup"/>
+                        <segue destination="CRt-U5-ahD" kind="modal" identifier="gameover" modalTransitionStyle="crossDissolve" id="8Qh-N2-vup"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="4" sceneMemberID="firstResponder"/>

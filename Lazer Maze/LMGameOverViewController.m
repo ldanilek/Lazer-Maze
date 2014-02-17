@@ -9,6 +9,8 @@
 #import "LMGameOverViewController.h"
 #import "LMButtonView.h"
 
+#import <Social/Social.h>
+
 @interface LMGameOverViewController () <LMButtonDelegate>
 
 @end
@@ -27,11 +29,11 @@
 #define WIN_MESSAGE @"Congratulations, you beat level %d."
 #define CHALLENGE_MESSAGE @"Congratulations, you won and completed the challenge!"
 
-#define PLAY_AGAIN_MESSAGE @"Play Again"
-#define SELECT_LEVEL_MESSAGE @"Select Level"
-#define NEXT_LEVEL_MESSAGE @"Next Level"
+#define PLAY_AGAIN_MESSAGE @"Replay"
+#define SELECT_LEVEL_MESSAGE @"Levels"
+#define NEXT_LEVEL_MESSAGE @"Next"
+#define FACEBOOK_MESSAGE @"Facebook"
 
-#define BUTTON_WIDTH 200
 #define BUTTON_HEIGHT 50
 
 - (void)buttonPressed:(LMButtonView *)button {
@@ -43,27 +45,75 @@
         [self.delegate selectLevel];
     } else if ([buttonPressed isEqualToString:NEXT_LEVEL_MESSAGE]) {
         [self.delegate nextLevel];
+    } else if ([buttonPressed isEqualToString:FACEBOOK_MESSAGE]) {
+        [self postToFacebook:button];
     }
 }
 
 - (void)viewDidLoad
 {
-    CGFloat middleX = self.view.bounds.size.width/2;
-    for (int i=0; i<3; i++) {
-        LMButtonView *button = [[LMButtonView alloc] initWithFrame:CGRectMake(middleX-BUTTON_WIDTH/2, 50+(BUTTON_HEIGHT+20)*i, BUTTON_WIDTH, BUTTON_HEIGHT)];
-        button.text=@[NEXT_LEVEL_MESSAGE, SELECT_LEVEL_MESSAGE, PLAY_AGAIN_MESSAGE][i];
-        button.delegate=self;
-        [self.view addSubview:button];
-    }
     [super viewDidLoad];
-    self.view.backgroundColor=[UIColor blueColor];
-	// Do any additional setup after loading the view.
+    
+    self.view.backgroundColor=[UIColor blackColor];
+    
+    UIImageView *screenshot = [[UIImageView alloc] initWithImage:self.completedGameScreenshot];
+    screenshot.contentMode=UIViewContentModeScaleAspectFit;
+    [self.view addSubview:screenshot];
+    CGPoint center = screenshot.center;
+    center.y=self.view.bounds.size.height-screenshot.bounds.size.height/2;
+    screenshot.center=center;
+    self.screenshot=screenshot;
 }
 
-- (void)didReceiveMemoryWarning
-{
-    [super didReceiveMemoryWarning];
-    // Dispose of any resources that can be recreated.
+#define SIDE_PADDING 40
+#define SIDE_BETWEEN_BUTTONS 30
+#define TOP_PADDING 40
+#define TOP_BETWEEN_BUTTONS 30
+
+- (void)viewDidAppear:(BOOL)animated {
+    CGFloat width = self.view.bounds.size.width;
+    CGFloat maxY;
+    BOOL facebookAvailable = [SLComposeViewController isAvailableForServiceType:SLServiceTypeFacebook];
+    NSMutableSet *buttons = [NSMutableSet set];
+    for (int i=0; i<3+facebookAvailable; i++) {
+        CGFloat x = SIDE_PADDING;
+        CGFloat buttonWidth = (width-2*SIDE_PADDING-SIDE_BETWEEN_BUTTONS)/2.;
+        if (i%2) x = width-SIDE_PADDING-buttonWidth;
+        if (!facebookAvailable && i==2) buttonWidth = width-2*SIDE_PADDING;
+        LMButtonView *button = [[LMButtonView alloc] initWithFrame:CGRectMake(x, TOP_PADDING+(BUTTON_HEIGHT+TOP_BETWEEN_BUTTONS)*(i/2), buttonWidth, BUTTON_HEIGHT)];
+        maxY=MAX(maxY, button.frame.origin.y+button.frame.size.height);
+        button.text=@[PLAY_AGAIN_MESSAGE, NEXT_LEVEL_MESSAGE, SELECT_LEVEL_MESSAGE, FACEBOOK_MESSAGE][i];
+        button.delegate=self;
+        [buttons addObject:button];
+        button.alpha=0;
+        [self.view addSubview:button];
+    }
+    
+    CGRect frame = self.screenshot.frame;
+    CGFloat freeSpace = self.view.bounds.size.height-maxY;
+    frame.size.height = freeSpace*.8;//reduce it a bit so things don't look squased
+    frame.origin.y=maxY+freeSpace*.1;
+    
+#define SCREENSHOT_ANIMATE_DURATION 1.
+    [UIView animateWithDuration:SCREENSHOT_ANIMATE_DURATION animations:^{
+        self.screenshot.frame=frame;
+        self.screenshot.transform=CGAffineTransformMakeRotation(.05);//rotate a bit
+        for (LMButtonView *button in buttons) {
+            button.alpha=1;
+        }
+    } completion:^(BOOL complete){
+        
+    }];
+}
+
+//http://www.appcoda.com/ios-programming-101-integrate-twitter-and-facebook-sharing-in-ios-6/
+- (IBAction)postToFacebook:(id)sender {
+    if([SLComposeViewController isAvailableForServiceType:SLServiceTypeFacebook]) {
+        SLComposeViewController *controller = [SLComposeViewController composeViewControllerForServiceType:SLServiceTypeFacebook];
+        
+        [controller setInitialText:@"First post from my iPhone app"];
+        [self presentViewController:controller animated:YES completion:Nil];
+    }
 }
 
 @end

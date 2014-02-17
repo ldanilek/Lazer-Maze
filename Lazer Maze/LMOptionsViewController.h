@@ -10,14 +10,10 @@
 
 @interface LMOptionsViewController : UIViewController <UIAlertViewDelegate>
 
-@property (weak, nonatomic) IBOutlet UISwitch *grid;
-- (IBAction)gridChanged:(id)sender;
 @property (weak, nonatomic) IBOutlet UISwitch *colorBlind;
 - (IBAction)colorBlindChanged:(id)sender;
 - (IBAction)menu:(id)sender;
 - (IBAction)resetProgress:(id)sender;
 @property (weak, nonatomic) IBOutlet UIView *resetProgressButton;
-@property (weak, nonatomic) IBOutlet UISwitch *snapAngle;
-- (IBAction)snapChanged:(id)sender;
 
 @end

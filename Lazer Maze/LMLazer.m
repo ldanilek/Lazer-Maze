@@ -21,16 +21,23 @@
 @end
 
 @implementation LMLazer
-    
+
+@synthesize activations=_activations;
+- (void)setActivations:(double)activations {
+    if (activations>=0) {
+        _activations=activations;
+    }
+}
+
 - (BOOL)beamOverlapsWith:(LMLazer *)otherLazer {
-    NSArray *pointList = self.pointList;
-    NSArray *otherPointList = otherLazer.pointList;
-    for (int pointIndex=0; pointIndex+1<pointList.count; pointIndex++) {
-        CGPoint a = [(LMPoint *)pointList[pointIndex] point];
-        CGPoint b = [(LMPoint *)pointList[pointIndex+1] point];
-        for (int otherPointIndex=0; otherPointIndex+1<otherPointList.count; otherPointIndex++) {
-            CGPoint c = [(LMPoint *)otherPointList[otherPointIndex] point];
-            CGPoint d = [(LMPoint *)otherPointList[otherPointIndex+1] point];
+    NSSet *beams = self.beamSegments;
+    NSSet *otherBeams = otherLazer.beamSegments;
+    for (LMBeamSegment *beam in beams) {
+        CGPoint a = beam.startPoint;
+        CGPoint b = beam.endPoint;
+        for (LMBeamSegment *otherBeam in otherBeams) {
+            CGPoint c = otherBeam.startPoint;
+            CGPoint d = otherBeam.endPoint;
             CGPoint intersection = intersectionOfSegments(a, b, c, d);
             if (intersection.x || intersection.y) {
                 return YES;
@@ -39,15 +46,7 @@
     }
     return NO;
 }
-    
-- (void)setObjectTouched:(id)objectTouched {
-    if (objectTouched!=_objectTouched) {
-        [_objectTouched removeActivation:self.activations];
-        _objectTouched=objectTouched;
-        [objectTouched addActivation:self.activations];
-    }
-}
-    
+
 - (CGFloat)drawnRadius {
     return LAZER_RADIUS;
 }
@@ -74,55 +73,41 @@
         }
     }
 }
-    
-- (BOOL)color:(LMColor)color bounceOffColor:(LMColor)objectColor {
-    return color==objectColor||(objectColor==ColorLightGray)||(objectColor==ColorWhite);
-}
-    
-    //bounce an angle off of many objects at once
-- (double)reflectAngle:(double)angle offObjects:(NSSet *)objects atPoint:(CGPoint)point {
-    //remove duplicates, a and a should not exist together
-    NSMutableSet *angles = [NSMutableSet setWithCapacity:objects.count];
-    for (LMObject *object in objects) {
-        [angles addObject:[NSNumber numberWithDouble:[object reflectingAngleAtPoint:point]]];
-    }
-    
-    for (NSNumber *angleNumber in angles) {
-        CGFloat bounceAngle = [angleNumber floatValue];
-        CGFloat difference = angle-bounceAngle;
-        angle = bounceAngle-difference;
-    }
-    
-    return angle;
-}
-    
+
 #define YELLOW_POWER 8
 #define BLUE_POWER 11
 #define GREEN_POWER 9
 #define ORANGE_POWER 7
 #define RED_POWER 5
 
-//array of @[beamPoints, superposition]'s
-- (NSArray *)superPositionBeamLists:(NSOrderedSet *)objects gameType:(int)gameType {
-    //uses function beamPointsWithObjects:gameType
-}
-    
-- (NSArray *)beamPointsWithObjects:(NSOrderedSet *)objects gameType:(int)gameType {
-    if (!self.isOn) {
-        self.pointList=nil;
-        return nil;
+//Lazer Should create an a set of @[point1, point2, objectTouched, superposition]'s given only allObjects and gameType
+//represent superposition as thickness, faintness, or dashed line
+//find by moving from lazer start to the first intersection with the first object. There, determine what to do.
+//If the object has a bouncy color (white or same as lazer), then calculate all beams originating from a reflected position. If beam should also transmit (for example, on a negative-feedback door), then also calculate all beams originating from a transmitted position, exculding for the first beam any further intersections whith the negative-feedback door.
+//Actually, all beams should not intersect with the thing they reflect off of / transmit through for one segment after the reflection / transmission.
+//if the object has an absorbant color, decide what to do. If object is opaque, stop calculation. If object is transparent (LMWindow), then transmit with no loss in superposition. If object is translucent (LMTintedWindow), then transmit with 50% loss in superposition.
+//this whole thing should be in a recursive function somewhere, adding to an NSMutableSet of @[point1, point2, superposition]'s. Don't do any combination-calculation or pre-division into absorbant, reflective, etc. Instead, figure out what to do at the time when an intersection is reached.
+//call the recursive function with a given superposition value. From there, divide it by 2 or let it remain the same, depending on the type of object it hits.
+//what to do if lazer hits intersection of different-type objects, or even same-type objects?
+//if any object in intersection is 100% absorbant, then stop beam.
+//if objects in intersection are transparent, ignore them when bouncing/calculating bounce angle.
+
+//start at a certain point, heading in a certain direction, with a certain power and superposition. find all superposition beams that branch off from this beam.
+//given reflective objects, which just reflect, absorbant objects, which just absorb and unknown objects, which might do something else or a combination
+
+//calculates a set of LMBeamSegments and stores it in beamSegments
+//uses the calculated objectsTouched to reset the activations of all objects touched
+- (void)recalculateBeamSegmentsWithObjects:(NSOrderedSet *)allObjects gameType:(int)gameType {
+    double startPower = self.activationPower;//when reset buttons, don't want to decrease self's power
+    //reset all activated things
+    int initialActivatedThingsCount = 0;
+    for (LMBeamSegment *beamSegment in self.beamSegments) {
+        NSSet *activated = [beamSegment activatedObjects];
+        initialActivatedThingsCount+=activated.count;
+        for (LMObject <LMActivatibleObject> *object in activated) {
+            [object removeActivation:beamSegment.superposition/activated.count];
+        }
     }
-    CGPoint center = CGPointMake(self.location.horizontalIndex+.5, self.location.verticalIndex+.5);
-    double radius = LAZER_RADIUS;
-    double protrusion = LAZER_PROTRUSION;
-    protrusion+=radius+.02;//add protrusion and a bit (so lazer doesn't bounce off itself)
-    center.x+=protrusion*cos(self.angle);
-    center.y+=protrusion*sin(self.angle);
-    CGFloat startAngle = self.angle;
-    BOOL noObjectTouched = YES;
-    NSMutableArray *list = [NSMutableArray array];
-    [list addObject:[LMPoint point:center]];
-    CGPoint rayStart = center;
     
     CGFloat beamPower = 0;
     if (gameType==LMLevelFoggy) {
@@ -153,134 +138,54 @@
         }
     } else if (gameType==LMLevelClear) {
         beamPower = 50;
+    } else {
+        abort();
     }
-    BOOL shouldContinue = gameType==LMLevelClear;
     
+    //create an LMBeamSegment
+    LMBeamSegment *beamSegment = [[LMBeamSegment alloc] init];
+    beamSegment.maxLength=beamPower;
+    beamSegment.startAngle=self.angle;
+    beamSegment.startPoint=CGPointMake(self.location.horizontalIndex+.5, self.location.verticalIndex+.5);
+    beamSegment.color=self.color;
+    beamSegment.startObjects=[NSSet setWithObject:self];
+    beamSegment.superposition=startPower;
     
-    CGFloat angle = startAngle;
-    LMColor lazerColor = self.color;
+    self.beamSegments = [beamSegment go:allObjects];
     
-    //implement ray casting
-    while (beamPower>0) { //still have power. power can be removed by distance and absorbtion
-        
-        //make a ray
-        LMGBeamRay ray = beamRayMake(rayStart, angle);
-        CGPoint intersection;
-        CGPoint rayEnd = rayStart;
-        CGFloat distance; //distance between rayStart and rayEnd
-        NSSet *objectsTouched = [self objectsTouchedByBeam:ray atPoint:&intersection objects:objects];
-        LMObject *objectTouched = [objectsTouched anyObject];
-        
-        if (objectTouched) {
-            //find distance between intersection and rayStart
-            CGFloat distanceToIntersection = CGPointDistance(intersection, rayStart);
-            //if this distance is greater than beamPower, go with the end of the beam as determined by beamPower
-            if (distanceToIntersection>beamPower && !shouldContinue) {
-                //no object was touched (fizzled out first). Stop beam when beamPower is 0
-                distance = beamPower;
-                
-                rayEnd.x+=distance*cosf(angle);
-                rayEnd.y+=distance*sinf(angle);
-                
-            } else { //object was touched
-                rayEnd = intersection;
-                
-                //check if should bounce
-                BOOL shouldBounce = YES;
-                for (LMObject *maybeBouncyObject in objectsTouched) { //must bounce off all objects touched
-                    shouldBounce = shouldBounce && [self color:lazerColor bounceOffColor:maybeBouncyObject.color];
-                }
-                if (shouldBounce) {
-                    distance = distanceToIntersection;
-                    //bounce angle off of every object touched
-                    angle = [self reflectAngle:angle offObjects:objectsTouched atPoint:intersection];
-                    
-                } else {
-                    //don't bounce, get absorbed
-                    distance = beamPower;
-                    //absorbtion makes things happen
-                    if ([objectTouched conformsToProtocol:@protocol(LMActivatibleObject)]) {
-                        noObjectTouched=NO;
-                        self.objectTouched = (id <LMActivatibleObject>)objectTouched;
-                    }
-                    if ([objectTouched isKindOfClass:[LMMirror class]] && lazerColor<objectTouched.color) {
-                        [(LMMirror *)objectTouched overload];
-                    }
-                }
+    //set activations
+    int finalActivatedThingsCount = 0;
+    for (LMBeamSegment *beamSegment in self.beamSegments) {
+        NSSet *activated = [beamSegment activatedObjects];
+        finalActivatedThingsCount+=activated.count;
+        for (LMObject <LMActivatibleObject> *object in activated) {
+            [object addActivation:beamSegment.superposition/activated.count];
+        }
+        for (LMObject *objectTouched in beamSegment.endObjects) {
+            if ([objectTouched isKindOfClass:[LMMirror class]] && self.color<objectTouched.color) {
+                [(LMMirror *)objectTouched overload];
             }
-            
-        } else {
-            //no object was touched. Stop beam when beamPower is 0
-            distance = beamPower;
-            
-            rayEnd.x+=distance*cosf(angle);
-            rayEnd.y+=distance*sinf(angle);
         }
-        
-        //set rayStart and add to array of points
-        [list addObject:[LMPoint point:rayEnd]];
-        rayStart = rayEnd;
-        
-        if (objectTouched && beamPower>0) {
-            rayStart.y+=UNCHECKED_BOUNCE_DISTANCE * sinf(angle);
-            rayStart.x+=UNCHECKED_BOUNCE_DISTANCE * cosf(angle);
-            [list addObject:[LMPoint point:rayStart]];
-        }
-        
-        //decrease beamPower by the length of beam used
-        beamPower -= distance;
     }
-    NSArray *pointList = [list copy];
-    self.pointList=pointList;
     
-    if (noObjectTouched) {
-        self.objectTouched=nil;
+    if (initialActivatedThingsCount!=finalActivatedThingsCount) {
+        [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_UPDATE_CHANGING object:self];
     }
-    if (gameType==LMLevelFoggy) {
-        return pointList;
-    }
-    return nil;
 }
-    
-    //returns NSSet * of LMObjects and CGPoint * of intersection
-- (NSSet *)objectsTouchedByBeam:(LMGBeamRay)beam atPoint:(CGPoint *)outputPoint objects:(NSOrderedSet *)allObjects {
-    
-    NSMutableSet *objectsTouched = [NSMutableSet setWithCapacity:allObjects.count];
-    LMObject *touchedClosest;
-    CGPoint pointOfTouch;
-    CGFloat distanceToTouch = MAXFLOAT;//big number. for any closer touches, reset this number
-    
-    for (LMObject *object in allObjects) {
-        CGPoint point = [object pointWhereBeamHits:beam];
-        if (point.x||point.y) {
-            //touched object
-            //calculate distance between this new object and the beam start
-            CGFloat newDistance = CGPointDistance(point, beam.start);
-            
-            CGFloat difference = distanceToTouch-newDistance;
-            
-            //if the distances are almost equal, add both to the set
-            if (ABS(difference)<UNCHECKED_BOUNCE_DISTANCE) {
-                [objectsTouched addObject:object];
-                [objectsTouched addObject:touchedClosest];
-            } else if (difference>0 && objectsTouched.count) { //reset
-                objectsTouched = [NSMutableSet setWithCapacity:allObjects.count];
-            }
-            
-            //if it's closer than the previous one, this is the better intersection
-            if (difference>0) {
-                distanceToTouch = newDistance;
-                
-                touchedClosest=object;
-                [objectsTouched addObject:object];
-                pointOfTouch=point;
-            }
-        }
-    }
-    *outputPoint=pointOfTouch;
-    return objectsTouched;
+
+- (double)activationPower {
+    return MAX(MIN(self.activations, 1),0);
 }
-    
+
+/*
+ //absorbtion makes things happen
+ if ([objectTouched conformsToProtocol:@protocol(LMActivatibleObject)]) {
+ noObjectTouched=NO;
+ self.objectTouched = (id <LMActivatibleObject>)objectTouched;
+ }
+ 
+ */
+ 
 - (CGFloat)thicknessWithEndpoints:(CGPoint *)end1 :(CGPoint *)end2 {
     CGPoint center = CGPointMake(self.location.horizontalIndex+.5, self.location.verticalIndex+.5);
     *end1 = center;
@@ -358,9 +263,6 @@
 
 - (void)turnOff {
     self.activations--;
-    if (self.activations==0) {
-        self.objectTouched=nil;
-    }
 }
 
 - (void)setAngle:(double)angle {
@@ -370,7 +272,7 @@
     while (angle<0) {
         angle+=2*M_PI;
     }
-    _angle=roundAngle(angle);
+    _angle=angle;
 }
 
 - (id)initWithLocationX:(unsigned int)x y:(unsigned int)y atOrientation:(LMOrientation)orientation withColor:(LMColor)color {
@@ -385,8 +287,6 @@
 - (id)copyWithZone:(NSZone *)zone {
     LMLazer *lazer = [super copyWithZone:zone];
     lazer.angle=self.angle;
-    lazer.pointList=self.pointList;
-    lazer.objectTouched=self.objectTouched;
     lazer.activations=self.activations;
     return lazer;
 }
@@ -394,8 +294,8 @@
 - (id)initWithCoder:(NSCoder *)aDecoder {
     if (self=[super initWithCoder:aDecoder]) {
         self.angle=[aDecoder decodeDoubleForKey:@"angle"];
-        self.pointList = [aDecoder decodeObjectForKey:@"pointList"];
-        self.objectTouched=[aDecoder decodeObjectForKey:@"touched"];
+        //self.pointList = [aDecoder decodeObjectForKey:@"pointList"];
+        //self.objectTouched=[aDecoder decodeObjectForKey:@"touched"];
         self.activations=[aDecoder decodeDoubleForKey:@"activations"];
     }
     return self;
@@ -404,8 +304,8 @@
 - (void)encodeWithCoder:(NSCoder *)aCoder {
     [super encodeWithCoder:aCoder];
     [aCoder encodeDouble:self.angle forKey:@"angle"];
-    [aCoder encodeObject:self.pointList forKey:@"pointList"];
-    [aCoder encodeObject:self.objectTouched forKey:@"touched"];;
+    //[aCoder encodeObject:self.pointList forKey:@"pointList"];
+    //[aCoder encodeObject:self.objectTouched forKey:@"touched"];;
     [aCoder encodeDouble:self.activations forKey:@"activations"];
 }
 
@@ -413,4 +313,185 @@
     return [super.description stringByAppendingFormat:@" on:%d", self.isOn];
 }
     
+@end
+
+@implementation LMBeamSegment
+
+- (NSSet *)go:(NSOrderedSet *)allObjects {
+    NSMutableSet *repository = [NSMutableSet set];
+    [self go:allObjects repository:repository];
+    return [repository copy];
+}
+
+//calculates all branching beam segments and stores them in repository. This is a recursive function
+- (void)go:(NSOrderedSet *)allObjects repository:(NSMutableSet *)repository {
+    //if self.superposition is 0, don't do anything
+    if (!self.superposition) {
+        return;
+    }
+    //first make sure repository contains self.
+    [repository addObject:self];
+    //now calculate endpoint and object hit.
+    //find intersection objects and endpoint
+    [self calculateEndOfBeamFromObjects:allObjects];
+    
+    //only branch off if object was hit. otherwise, fizzle out.
+    if (self.endObjects) {
+        //this is the (indirect) recursive part
+        //reflect
+        [self branchInDirection:[self reflectAngle] superposition:[self superpositionForReflecting] objects:allObjects repository:repository];
+        //transmit
+        [self branchInDirection:self.startAngle superposition:[self superpositionForTransmitting] objects:allObjects repository:repository];
+        //absorb the rest (don't do anything)
+    }
+}
+
+- (void)branchInDirection:(double)angle superposition:(double)superposition objects:(NSOrderedSet *)allObjects repository:(NSMutableSet *)repository {
+    if (superposition) {//if no superposition, don't do anything
+        //create new beam segment with initial conditions.
+        LMBeamSegment *branchedBeam = [[self.class alloc] init];
+        branchedBeam.superposition = superposition;
+        branchedBeam.startAngle=angle;
+        branchedBeam.startObjects = self.endObjects;
+        branchedBeam.startPoint=self.endPoint;
+        branchedBeam.maxLength=self.maxLength-self.length;
+        branchedBeam.color=self.color;
+        //recurse to use beam
+        [branchedBeam go:allObjects repository:repository];
+    }
+}
+
+//find chance of transmitting through endObjects
+- (double)superpositionForTransmitting {
+    BOOL anyTransmit = NO;
+    BOOL anyAbsorb = NO;
+    BOOL onlyPartialTransmission = YES;
+    for (LMObject *obj in self.endObjects) {
+        BOOL bouncy = [self bounceOffObject:obj];
+        anyAbsorb = anyAbsorb || (!bouncy && ![obj isTransparent] && ![obj isTranslucent] && ![obj reflectsAndTransmits]);
+        anyTransmit = anyTransmit || [obj reflectsAndTransmits] || (!bouncy && ([obj isTransparent]||[obj isTranslucent]));
+        onlyPartialTransmission = onlyPartialTransmission && ([obj reflectsAndTransmits] || (!bouncy && [obj isTranslucent]));
+    }
+    if (!anyTransmit || anyAbsorb) return 0;
+    if (onlyPartialTransmission) return self.superposition/2;
+    return self.superposition;
+}
+
+//only one angle for reflecting, so only one possible way to go when reflecting, even off multiple objects
+//notice the "reflecting" part. returns 0 if shouldn't reflect at all.
+//this is calculating using only the endObjects
+//returns an absolute superposition, relative to self.superposition
+- (double)superpositionForReflecting {
+    //only go through objects once. find out all about the set.
+    BOOL anyReflect = NO;//if none reflect, retval is 0
+    BOOL anyAbsorb = NO;//if any absorb, retval is 0
+    BOOL onlyPartialReflection = YES;//if reflection is only partial, retval is 1/2
+    for (LMObject *obj in self.endObjects) {
+        BOOL bouncy = [self bounceOffObject:obj];
+        anyReflect = anyReflect || bouncy;
+        anyAbsorb = anyAbsorb || (!bouncy && ![obj isTransparent] && ![obj isTranslucent]);
+        onlyPartialReflection = onlyPartialReflection && [obj reflectsAndTransmits];
+    }
+    if (!anyReflect || anyAbsorb) return 0;
+    if (onlyPartialReflection) return self.superposition/2;
+    //some of them reflect completely and none absorb. therefore we have complete reflection
+    return self.superposition;
+}
+
+- (BOOL)bounceOffObject:(LMObject *)object {
+    return self.color==object.color||(object.color==ColorLightGray)||(object.color==ColorWhite);
+}
+
+//bounce an angle off of many objects at once
+//returns final angle
+//uses endobjects, endpoint, and startangle
+- (double)reflectAngle {
+    //remove duplicates, a and a should not exist together
+    NSMutableSet *angles = [NSMutableSet setWithCapacity:self.endObjects.count];
+    for (LMObject *object in self.endObjects) {
+        [angles addObject:@([object reflectingAngleAtPoint:self.endPoint])];
+    }
+    
+    double angle = self.startAngle;
+    for (NSNumber *angleNumber in angles) {
+        CGFloat bounceAngle = [angleNumber floatValue];
+        CGFloat difference = angle-bounceAngle;
+        angle = bounceAngle-difference;
+    }
+    
+    return angle;
+}
+
+//finds endObjects and endPoint
+//this method should only be called from one place but for historical reasons (i don't want to rewrite and re-debug it) it is its own separate method
+//ignore startObjects when finding endpoint and endobject
+//if beam fizzles out first, set the endpoint but return nil
+- (void)calculateEndOfBeamFromObjects:(NSOrderedSet *)allObjects {
+    
+    LMGBeamRay beam = beamRayMake(self.startPoint, self.startAngle);
+    
+    NSMutableSet *objectsTouched = [NSMutableSet setWithCapacity:allObjects.count];
+    LMObject *touchedClosest;
+    CGPoint pointOfTouch;
+    CGFloat distanceToTouch = self.maxLength;//for any closer touches, reset this number
+    //if touchedClosest is nil by the end, nothing has been hit. it fizzled out first
+    
+    for (LMObject *object in allObjects) {
+        if (![self.startObjects containsObject:object]) {
+            CGPoint point = [object pointWhereBeamHits:beam];
+            if (point.x||point.y) {
+                //touched object
+                //calculate distance between this new object and the beam start
+                CGFloat newDistance = CGPointDistance(point, beam.start);
+                if (newDistance<=self.maxLength) {//distance to object must be smaller than max length for it to be considered at all
+                    
+                    CGFloat difference = distanceToTouch-newDistance;
+                    
+                    //if the distances are almost equal, add this one to the set
+                    if (ABS(difference)<UNCHECKED_BOUNCE_DISTANCE) {
+                        [objectsTouched addObject:object];
+                    } else if (difference>0 && objectsTouched.count) { //reset. i've found something closer
+                        [objectsTouched removeAllObjects];
+                    }
+                    
+                    //if it's closer than the previous one, this is the better intersection
+                    if (difference>0) {
+                        distanceToTouch = newDistance;
+                        
+                        touchedClosest=object;
+                        [objectsTouched addObject:object];
+                        pointOfTouch=point;
+                    }
+                }
+            }
+        }
+    }
+    
+    if (!touchedClosest) {//did not touch. calculate point where fizzled out.
+        objectsTouched=nil;
+        pointOfTouch=CGPointMake(self.startPoint.x+self.maxLength*cos(self.startAngle), self.startPoint.y+self.maxLength*sin(self.startAngle));
+    }
+    self.endPoint=pointOfTouch;
+    self.endObjects=objectsTouched;
+    _activatedObjects=nil;
+}
+
+- (double)length {
+    return CGPointDistance(self.startPoint, self.endPoint);
+}
+
+@synthesize activatedObjects=_activatedObjects;
+- (NSSet *)activatedObjects {
+    if (!_activatedObjects) {
+        NSMutableSet *activated = [NSMutableSet setWithCapacity:self.endObjects.count];
+        for (LMObject *touched in self.endObjects) {
+            if (![self bounceOffObject:touched] && ![touched isTransparent] && ![touched isTranslucent] && [touched conformsToProtocol:@protocol(LMActivatibleObject)]) {
+                [activated addObject:touched];
+            }
+        }
+        _activatedObjects=[activated copy];
+    }
+    return _activatedObjects;
+}
+
 @end
