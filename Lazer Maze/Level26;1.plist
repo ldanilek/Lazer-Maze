@@ -2,6 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>Buttons</key>
+	<array>
+		<string>4,5,bottom,blue,1</string>
+	</array>
 	<key>Goals</key>
 	<array>
 		<string>0,0,red</string>
@@ -11,7 +15,7 @@
 	<key>Lazers</key>
 	<array>
 		<string>4,2,up,red</string>
-		<string>4,9,down,red</string>
+		<string>2,5,down,blue</string>
 	</array>
 	<key>Walls</key>
 	<array>

@@ -97,7 +97,7 @@
 #define SCREENSHOT_ANIMATE_DURATION 1.
     [UIView animateWithDuration:SCREENSHOT_ANIMATE_DURATION animations:^{
         self.screenshot.frame=frame;
-        self.screenshot.transform=CGAffineTransformMakeRotation(.05);//rotate a bit
+        self.screenshot.transform=CGAffineTransformMakeRotation(uniform(-.10, .10));//rotate a bit
         for (LMButtonView *button in buttons) {
             button.alpha=1;
         }

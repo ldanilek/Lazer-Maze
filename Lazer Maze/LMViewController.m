@@ -983,6 +983,9 @@ static CGPoint centerOfRect(CGRect rect) {
 
 //returns a set of UIBezierPaths to stroke with lazer color
 - (NSSet *)beamsForLazer:(LMLazer *)lazer {
+    if (self.game.levelType==LMLevelClear) {
+        return nil;//no lazer beams
+    }
     NSSet *segments = lazer.beamSegments;
     NSMutableSet *paths = [NSMutableSet setWithCapacity:segments.count];
     for (LMBeamSegment *segment in segments) {

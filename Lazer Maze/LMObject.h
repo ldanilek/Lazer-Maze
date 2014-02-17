@@ -9,6 +9,10 @@
 #import <Foundation/Foundation.h>
 #import "LMOptions.h"
 
+static double uniform(double min, double max) {
+    return min+(max-min)*rand()/RAND_MAX;
+}
+
 #define NOTIFICATION_UPDATE_CHANGING @"note: changing object has changed"
 
 static CGFloat CGPointDistance(CGPoint point1, CGPoint point2) {

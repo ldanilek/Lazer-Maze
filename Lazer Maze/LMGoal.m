@@ -22,7 +22,7 @@
 }
 - (void)addActivation:(double)activation {
     self.activations+=activation;
-    if (self.activations>=1) {
+    if ([self isActivated]) {
         [[NSNotificationCenter defaultCenter] postNotificationName:GOAL_ACTIVATED_NOTIFICATION object:self];
     }
 }

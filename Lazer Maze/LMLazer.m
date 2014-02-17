@@ -346,6 +346,7 @@
     }
 }
 
+#define MANDATORY_POWER_DROP .05 //per bounce
 - (void)branchInDirection:(double)angle superposition:(double)superposition objects:(NSOrderedSet *)allObjects repository:(NSMutableSet *)repository {
     if (superposition) {//if no superposition, don't do anything
         //create new beam segment with initial conditions.
@@ -354,7 +355,7 @@
         branchedBeam.startAngle=angle;
         branchedBeam.startObjects = self.endObjects;
         branchedBeam.startPoint=self.endPoint;
-        branchedBeam.maxLength=self.maxLength-self.length;
+        branchedBeam.maxLength=self.maxLength-MAX(self.length, MANDATORY_POWER_DROP);
         branchedBeam.color=self.color;
         //recurse to use beam
         [branchedBeam go:allObjects repository:repository];
