@@ -15,12 +15,13 @@
 	<key>Lazers</key>
 	<array>
 		<string>4,2,up,red</string>
-		<string>2,5,down,blue</string>
+		<string>2,5,down,white</string>
 	</array>
 	<key>Walls</key>
 	<array>
 		<string>3,4,bottom,green,window</string>
 		<string>4,4,bottom,blue,tintedwindow</string>
+		<string>2,4,bottom,red,shiny</string>
 	</array>
 </dict>
 </plist>

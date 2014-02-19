@@ -7,8 +7,11 @@
 //
 
 #import "LMDoor.h"
+#import "LMLazer.h"
 
 @interface LMDoor ()
+
+@property (weak) LMLazer *negativeFeedbackLazer;
 
 @end
 
@@ -16,9 +19,42 @@
 
 @implementation LMDoor
 
-- (BOOL)reflectsAndTransmits {
-    return NO;
-#warning CALCULATE_DOOR
+#define TIME_CHANGE_FOR_CALCULATION .01
+- (BOOL)reflectsAndTransmitsLazer:(LMLazer *)lazer {
+    //can only reflect and transmit (superposition) if it is being activated by the lazer
+    if (!self.delegate.calculating && (!self.negativeFeedbackLazer||self.negativeFeedbackLazer==lazer)) {//avoid infinite recursion
+        self.delegate.calculating=YES;
+        //store angle to reset at the end
+        double storedAngle = self.angle;
+        double beginningActivations = self.activations;
+        //find angles resulting from future motions
+        [self move:TIME_CHANGE_FOR_CALCULATION];
+        [self.delegate updateDueToChanges];
+        NSSet *activatingLazersAfterMove = [self.delegate lazersPoweringObject:self];
+        double activationsAfterMove = self.activations;
+        [self move:TIME_CHANGE_FOR_CALCULATION];
+        [self.delegate updateDueToChanges];
+        double activationsAfterMoveBack = self.activations;
+        
+        BOOL superposition = beginningActivations==activationsAfterMoveBack && beginningActivations!=activationsAfterMove;
+        if (superposition) {
+            NSSet *nowPowering = [self.delegate lazersPoweringObject:self];
+            superposition = [activatingLazersAfterMove containsObject:lazer]!=[nowPowering containsObject:lazer];//the lazer parameter must be activating the door in one frame but not the other
+        }
+        self.angle=storedAngle;
+        [self.delegate updateDueToChanges];
+        self.delegate.calculating=NO;
+        
+        if (superposition) {
+            self.negativeFeedbackLazer=lazer;
+        } else {
+            self.negativeFeedbackLazer=nil;
+        }
+        
+        return superposition;
+    } else {
+        return NO;
+    }
 }
 
 @synthesize activations=_activations;
@@ -69,18 +105,30 @@
     return DOOR_THICKNESS;
 }
 
-#define DTHETA_DT 30
+#define DTHETA_DT 10
 
+//all this does is change the angle. to reset, just reset the angle
+//speed of door depends on activations
 - (BOOL)move:(double)timestep {
+    double power = self.activationPower;
+    //when power=0, multiplier = -1;
+    //when power=1, multiplier = 1;
+    //linear relationship
+    //slope = 2;
+    //multiplier = power*slope - 1
+    double multiplier = power*2 - 1;
+
     double oldAngle = self.angle;
-    double angleChange = DTHETA_DT*timestep*self.angleDirection;
-    if (self.activations==0) {
-        angleChange*=-1;
-    }
+    double angleChange = DTHETA_DT*timestep*self.angleDirection*multiplier;
+    
     self.angle+=angleChange;
     if (self.angle>self.maxAngle) self.angle=self.maxAngle;
     if (self.angle<self.minAngle) self.angle=self.minAngle;
     return oldAngle!=self.angle;
+}
+
+- (double)activationPower {
+    return MIN(MAX(self.activations, 0), 1);
 }
 
 - (void)open {
@@ -228,7 +276,7 @@
 }
 
 - (BOOL)isEqual:(LMDoor *)object {
-    return [super isEqual:object] && self.angle==[object angle] && self.minAngle==[object minAngle] && self.maxAngle==[object maxAngle];
+    return [super isEqual:object] && ABS(self.minAngle-[object minAngle])<.01 && ABS(self.maxAngle-[object maxAngle])<.01;
 }
 
 - (double)reflectingAngle {
@@ -254,6 +302,10 @@
         self.activations=[aDecoder decodeDoubleForKey:@"activations"];
     }
     return self;
+}
+
+- (NSString *)description {
+    return [super.description stringByAppendingFormat:@" withActivations:%g", self.activations];
 }
 
 @end

@@ -8,6 +8,10 @@
 
 #import "LMButton.h"
 
+@interface LMButton ()
+
+@end
+
 @implementation LMButton
     
 @synthesize activations=_activations;

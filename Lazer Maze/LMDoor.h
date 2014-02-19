@@ -8,9 +8,20 @@
 
 #import "LMObject.h"
 
+//this protocol is so the door can tell the game to move everything
+@protocol LMDoorDelegate <NSObject>
+
+- (void)updateDueToChanges;//this must be called directly to do calculations with the results
+@property BOOL calculating;//do not update UI
+- (NSSet *)lazersPoweringObject:(LMObject *)object;
+
+@end
+
 @interface LMDoor : LMObject <LMLinkableObject>
 
-@property (nonatomic) double angle;//this is the most important part, for drawing, collisions, etc. Stored orientation doesn't get anything.
+@property (nonatomic, weak) id <LMDoorDelegate> delegate;
+
+@property (nonatomic) double angle;//this is the most important part, for drawing, collisions, etc. Stored orientation doesn't do anything.
 //angle is set by the setOrientation method.
 @property (nonatomic, readonly, getter = isActivated) BOOL activated;
 
@@ -23,6 +34,8 @@
 @property (nonatomic, readonly) double minAngle;
 @property (nonatomic,readonly) double maxAngle;
 @property (nonatomic, readonly) double angleDirection;//1 or -1
+
+- (double)activationPower;//activations limited to between 0 and 1
 
 //returns YES if door moves
 - (BOOL)move:(double)timestep;

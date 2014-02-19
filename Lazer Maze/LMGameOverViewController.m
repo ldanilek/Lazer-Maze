@@ -86,7 +86,7 @@
         button.delegate=self;
         [buttons addObject:button];
         button.alpha=0;
-        [self.view addSubview:button];
+        [self.view insertSubview:button belowSubview:self.screenshot];
     }
     
     CGRect frame = self.screenshot.frame;

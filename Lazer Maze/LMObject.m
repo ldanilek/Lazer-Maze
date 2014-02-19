@@ -37,7 +37,7 @@
 
 @implementation LMObject
 
-- (BOOL)reflectsAndTransmits {
+- (BOOL)reflectsAndTransmitsLazer:(LMObject *)lazer {
     return NO;
 }
 

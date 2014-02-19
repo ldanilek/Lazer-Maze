@@ -44,6 +44,7 @@
 {
     CGContextRef context = UIGraphicsGetCurrentContext();
     
+    /*
     NSArray *pathColors = [self.interpreter strokedPathColorsForView:self];
     NSArray*paths = pathColors[0];
     NSArray*colors = pathColors[1];
@@ -53,16 +54,10 @@
         [color set];
         [path stroke];
     }
-    
-    /*for (UIView *view in [self.subviews copy]) {
-        if ([view isKindOfClass:[UILabel class]]) {
-            [view removeFromSuperview];
-        }
-    }*/
-    
-    pathColors = [self.interpreter pathColorsForView:self];
-    paths = pathColors[0];
-    colors = pathColors[1];
+    */
+    NSArray *pathColors = [self.interpreter pathColorsForView:self];
+    NSArray *paths = pathColors[0];
+    NSArray *colors = pathColors[1];
     for (int n=0; n<paths.count; n++) {
         UIColor *color = colors[n];
         if (self.type==DisplayHighlights) {
@@ -72,9 +67,10 @@
         [color set];
         [path fill];
         
-        NSSet *strokePaths = [self.interpreter strokedPathsForView:self index:n];
-        for (UIBezierPath *strokePath in strokePaths) {
-            [strokePath stroke];
+        NSSet *strokePaths = [self.interpreter strokedPathColorsForView:self index:n];
+        for (NSArray *strokePath in strokePaths) {
+            [strokePath[1] setStroke];
+            [strokePath[0] stroke];
         }
         
         NSString *identifier = [self.interpreter identifierForIndex:n forView:self];

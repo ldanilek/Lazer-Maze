@@ -19,9 +19,11 @@ typedef enum {
 
 @protocol InterpreterProtocol <NSObject>
 
+//returns @[paths, colors]
 - (NSArray *)pathColorsForView:(LMView *)view;
-- (NSSet *)strokedPathsForView:(LMView *)view index:(int)n; //only if changing (this is the crosshairs and the beams)
-- (NSArray *)strokedPathColorsForView:(LMView *)view;
+
+//returns @[path, color]'s
+- (NSSet *)strokedPathColorsForView:(LMView *)view index:(int)n; //only if changing (this is the crosshairs and the beams)
 - (NSString *)identifierForIndex:(int)index forView:(LMView *)view;//color blind string
 
 @end

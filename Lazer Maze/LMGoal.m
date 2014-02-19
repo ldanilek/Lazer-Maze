@@ -12,7 +12,7 @@
 #define GOAL_HIGHLIGHT 4./32
 
 @implementation LMGoal
-    
+
 @synthesize activations=_activations;
 - (BOOL)isActivated {
     return self.activations>0;

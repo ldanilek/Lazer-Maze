@@ -1142,7 +1142,11 @@ enum LEVELS {
             case LEVEL9:
                 challenge = CHALLENGE_DONT_CROSS_BEAMS;
                 break;
-                
+            
+            case 22://bluegreen
+            challenge=CHALLENGE_RIGHT_ANGLES;
+            break;
+            
             default:{
                 challenge = [self levelFile][@"Challenge"];
             }

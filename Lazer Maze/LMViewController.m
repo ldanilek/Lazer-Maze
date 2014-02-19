@@ -51,6 +51,8 @@
 @property (nonatomic) BOOL moving;
 @property (nonatomic) BOOL rotating;
 
+@property BOOL gameOverPresented;
+
 @property (nonatomic) CGPoint firstTouch;
 
 @property (nonatomic) double crosshairsRadius;
@@ -73,22 +75,19 @@
     [self dismissViewControllerAnimated:NO completion:^{
         [self goToMenu:nil];
     }];
-    self.view.hidden=NO;
 }
 
 - (void)resetLevel {
     [self presentName];
     [self dismissViewControllerAnimated:YES completion:nil];
     [self reset];
+    self.gameOverPresented=NO;
 }
 
 - (void)nextLevel {
     [self dismissViewControllerAnimated:YES completion:nil];
     [self goToNextLevel];
-}
-
-- (BOOL)colorBlind {
-    return YES;
+    self.gameOverPresented=NO;
 }
 
 - (void)challengeChanged {
@@ -107,7 +106,6 @@
     if ([sender superview]) { //if pressed by button on screen, not programmatically called
         [self checkpoint:@"Quit"];
     }
-    
     [[NSNotificationCenter defaultCenter] removeObserver:self];//this is necessary to make sure running games do not trigger dead games' goalActivated:, which can cause a GameOver method to be called on a dead game view controller.
     //unfortunately, there is no viewDidUnload method anymore, so I put it here, because all reversions to the menu happen through here.
     
@@ -423,6 +421,8 @@
         if (self.game.challengeActive && [self.game.challenge isEqualToString:CHALLENGE_DONT_CROSS_BEAMS] && [self beamsOverlap]) {
             self.game.challengeActive=NO;
         }
+        [self.game updateDueToChanges];
+        [self.gameView update];
         [self.selectedGameView update];
         [self.highlightGameView update];
     }
@@ -595,7 +595,6 @@
     LMView *unchanging = [[LMView alloc] initWithFrame:gameViewFrame type:DisplayUnchanging interpreter:self];
     [self.view insertSubview:unchanging belowSubview:self.gameView];
     self.unchangingView=unchanging;
-    //unchanging.hidden=YES;
     
     //highlights go under walls
     LMView *highlighted = [[LMView alloc] initWithFrame:gameViewFrame type:DisplayHighlights interpreter:self];
@@ -606,13 +605,11 @@
     if (self.game.levelType==LMLevelFoggy) {
         self.highlightGameView.backgroundColor=[UIColor colorWithWhite:FOGGINESS alpha:1];
     }
-    //highlighted.hidden=YES;
     
     LMView *selected = [[LMView alloc] initWithFrame:gameViewFrame type:DisplaySelected interpreter:self];
     [self.view insertSubview:selected aboveSubview:self.gameView];
     selected.backgroundColor=[UIColor clearColor];
     self.selectedGameView=selected;
-    //selected.hidden=YES;
 }
 
 - (void)buttonPressed:(LMButtonView *)button {
@@ -686,24 +683,40 @@
             [self.gameView setNeedsDisplay];
             [self.selectedGameView setNeedsDisplay];
         }];
+        
     }];
     
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(goalWasActivated) name:GOAL_ACTIVATED_NOTIFICATION object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(destroyObject:) name:NOTIFICATION_MIRROR_OVERLOADED object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(challengeChanged) name:NOTIFICATION_CHALLENGE_CHANGED object:nil];
     
+    [self turnThingsOn];
+    
     [self performSelector:@selector(update) withObject:nil afterDelay:RUN_LOOP_WAIT];
 }
 
 - (void)update {
     if (![self.game gameComplete]) {
-        [self.game update:RUN_LOOP_WAIT];
-        self.changingObjects=nil;
-        [self.gameView setNeedsDisplay];
-        [self.selectedGameView setNeedsDisplay];
+        if ([self.game updateDoors:RUN_LOOP_WAIT]) {
+            self.changingObjects=nil;
+            [self.gameView setNeedsDisplay];
+            [self.highlightGameView update];
+            [self.selectedGameView setNeedsDisplay];
+        }
     }
     
     [self performSelector:@selector(update) withObject:nil afterDelay:RUN_LOOP_WAIT];
+}
+
+//really hard on processor. only call this when necessary, for example to turn lazers on at the start of the level
+- (void)turnThingsOn {
+    for (int i=0; i<10; i++) {
+        [self.game updateDueToChanges];
+    }
+    
+    [self.gameView update];
+    [self.selectedGameView update];
+    [self.highlightGameView update];
 }
 
 - (void)didReceiveMemoryWarning
@@ -727,55 +740,61 @@
     return green;
 }
 
+- (UIColor *)colorForLMColor:(LMColor)lmcolor {
+    UIColor *color;
+    switch (lmcolor) {
+        case ColorBlack:
+        color=[UIColor blackColor];
+        break;
+        
+        case ColorBlue:
+        //color=[UIColor colorWithRed:.6 green:.6 blue:1 alpha:1];
+        color = [UIColor blueColor];
+        break;
+        
+        case ColorClear:
+        color=[UIColor clearColor];
+        break;
+        
+        case ColorDarkGray:
+        color=[UIColor darkGrayColor];
+        break;
+        
+        case ColorLightGray:
+        color=[UIColor lightGrayColor];
+        break;
+        
+        case ColorRed:
+        color=[UIColor redColor];
+        break;
+        
+        case ColorWhite:
+        color=[UIColor whiteColor];
+        break;
+        
+        case ColorYellow:
+        color=[UIColor yellowColor];
+        break;
+        
+        case ColorGreen:
+        color=[self green];
+        break;
+        
+        case ColorOrange:
+        color = [UIColor orangeColor];
+        break;
+        
+        default:
+        NSLog(@"No Such Color");
+        abort();
+    }
+    return color;
+}
+
 - (UIColor *)colorForObject:(id)object {
     UIColor *color;
     if ([object respondsToSelector:@selector(color)]) {
-        switch ([(LMObject *)object color]) {
-            case ColorBlack:
-                color=[UIColor blackColor];
-                break;
-                
-            case ColorBlue:
-                //color=[UIColor colorWithRed:.6 green:.6 blue:1 alpha:1];
-                color = [UIColor blueColor];
-                break;
-                
-            case ColorClear:
-                color=[UIColor clearColor];
-                break;
-                
-            case ColorDarkGray:
-                color=[UIColor darkGrayColor];
-                break;
-                
-            case ColorLightGray:
-                color=[UIColor lightGrayColor];
-                break;
-                
-            case ColorRed:
-                color=[UIColor redColor];
-                break;
-                
-            case ColorWhite:
-                color=[UIColor whiteColor];
-                break;
-                
-            case ColorYellow:
-                color=[UIColor yellowColor];
-                break;
-                
-            case ColorGreen:
-                color=[self green];
-                break;
-                
-            case ColorOrange:
-                color = [UIColor orangeColor];
-                break;
-                
-            default:
-                NSLog(@"No Such Color");
-                abort();
-        }
+        color = [self colorForLMColor:[(LMObject *)object color]];
     }
     return color;
 }
@@ -826,9 +845,11 @@
 
 - (void)gameOver {
     //the user has won the game!
-    
-    [LMLevel completeLevel:self.game.levelIndex type:self.game.levelType challenge:self.game.challengeActive];
-    [self performSegueWithIdentifier:@"gameover" sender:nil];
+    if (!self.gameOverPresented) {
+        self.gameOverPresented=YES;
+        [LMLevel completeLevel:self.game.levelIndex type:self.game.levelType challenge:self.game.challengeActive];
+        [self performSegueWithIdentifier:@"gameover" sender:nil];
+    }
 }
 
 //code from http://stackoverflow.com/questions/13007512/how-to-take-a-round-screen-shot
@@ -851,11 +872,13 @@
 }
 
 - (void)goalWasActivated {
-    [self.selectedGameView setNeedsDisplay];
-    [self.highlightGameView setNeedsDisplay];
-    if ([self.game gameComplete]) {//every goal is activated
-        [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(gameOver) object:nil];
-        [self performSelector:@selector(gameOver) withObject:nil afterDelay:GAME_OVER_DELAY];
+    if (!self.gameOverPresented) {
+        [self.selectedGameView setNeedsDisplay];
+        [self.highlightGameView setNeedsDisplay];
+        [self.gameView setNeedsDisplay];
+        if ([self.game gameComplete]) {//every goal is activated
+            [self performSelector:@selector(gameOver) withObject:nil afterDelay:.01];
+        }
     }
 }
 
@@ -981,7 +1004,7 @@ static CGPoint centerOfRect(CGRect rect) {
     return path;
 }
 
-//returns a set of UIBezierPaths to stroke with lazer color
+//returns a set of @[UIBezierPaths, UIColor] to stroke
 - (NSSet *)beamsForLazer:(LMLazer *)lazer {
     if (self.game.levelType==LMLevelClear) {
         return nil;//no lazer beams
@@ -1000,7 +1023,7 @@ static CGPoint centerOfRect(CGRect rect) {
             [path setLineDash:dash count:2 phase:0];
         }
         path.lineWidth=LINE_WIDTH;
-        [paths addObject:path];
+        [paths addObject:@[path,[self colorForLMColor:segment.color]]];
     }
     return [paths copy];
 }
@@ -1013,27 +1036,25 @@ static CGPoint centerOfRect(CGRect rect) {
         colors = [NSMutableArray array];
         for (LMLazer *lazer in self.game.lazers) {
             NSSet *beams = [self beamsForLazer:lazer];
-            for (UIBezierPath *beam in beams) {
-                if (beam) {
-                    [paths addObject:beam];
-                    [colors addObject:[self colorForObject:lazer]];
-                }
+            for (NSArray *beam in beams) {
+                [paths addObject:beam[0]];
+                [colors addObject:beam[1]];
             }
         }
     }
     return paths?@[[paths copy], [colors copy]]:nil;
 }
 
-- (NSSet *)strokedPathsForView:(LMView *)view index:(int)n {
+- (NSSet *)strokedPathColorsForView:(LMView *)view index:(int)n {
     NSMutableSet *paths = [NSMutableSet set];
     if (view.type==DisplaySelected) {
         id object = self.selectedObject;
-        [paths addObject:[self strokedPathForObject:self.selectedObject]];
+        [paths addObject:@[[self strokedPathForObject:self.selectedObject],[self colorForObject:object]]];
         if ([object isKindOfClass:[LMLazer class]]) {
             NSSet *beams = [self beamsForLazer:object];
             [paths addObjectsFromArray:[beams allObjects]];
         }
-    } else if (view.type==DisplayChanging && ![self.selectedObject isKindOfClass:[LMMirror class]]) {//lazer beams, only if mirror is not selected
+    } else if (view.type==DisplayChanging) {//lazer beams
         if (n<[self changingObjects].count) {
             id object = [self changingObjects][n];
             if ([object isKindOfClass:[LMLazer class]]) {

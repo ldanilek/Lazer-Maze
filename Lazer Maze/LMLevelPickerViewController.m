@@ -62,11 +62,6 @@
 #define BUTTONS_PER_PAGE BUTTON_COUNT_HORIZ*BUTTON_COUNT_HORIZ
 
 - (void)createButtons {
-    for (UIButton *subview in self.view.subviews) {
-        if ([subview isKindOfClass:[UIButton class]] && [[subview currentTitle] intValue]) {
-            subview.hidden=YES;
-        }
-    }
     
     int buttonCountHoriz = BUTTON_COUNT_HORIZ;
     int buttonCountVert = BUTTON_COUNT_VERT;

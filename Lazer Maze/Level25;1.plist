@@ -11,7 +11,7 @@
 	<key>Buttons</key>
 	<array>
 		<string>7,8,top,green,1</string>
-		<string>7,3,top,orange,2,d0,d1,d3,d4</string>
+		<string>7,3,top,orange,2,d0,d1,d2,d3</string>
 	</array>
 	<key>Lazers</key>
 	<array>
@@ -23,20 +23,23 @@
 	<array>
 		<string>1,6,top,left,orange</string>
 		<string>3,6,top,right,orange</string>
-		<string>4,5,left,bottom,orange</string>
 		<string>2,6,top,left,orange</string>
 		<string>2,6,top,right,orange</string>
 	</array>
 	<key>Walls</key>
 	<array>
-		<string>0,4,bottom-top</string>
-		<string>0,5,top-bottom</string>
-		<string>1,4,top</string>
-		<string>2,4,top</string>
+		<string>0,4,bottom-top,green,transparent</string>
+		<string>0,5,top-bottom,green</string>
+		<string>1,4,top,red</string>
+		<string>2,4,top,red</string>
 		<string>3,4,top-bottom</string>
-		<string>4,4,bottom-top</string>
+		<string>4,4,bottom-top,yellow</string>
+		<string>4,5,left,yellow</string>
+		<string>4,4,right,yellow</string>
+		<string>4,5,right,yellow</string>
+		<string>4,6,right,yellow</string>
 		<string>2,5,bottom</string>
-		<string>4,6,top-bottom</string>
+		<string>4,6,top-bottom,yellow</string>
 		<string>7,3,top</string>
 		<string>7,7,bottom</string>
 		<string>6,7,top-bottom</string>

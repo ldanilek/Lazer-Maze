@@ -277,7 +277,7 @@ static LMColor LMColorMakeFromString(NSString *colorString) {
 - (BOOL)isTranslucent;//should be able to be calculated. for example, for tinted windows.
 //transparent transmits everything it doesn't reflect
 - (BOOL)isTransparent;//usually intrinsic property. for example, for windows.
-- (BOOL)reflectsAndTransmits;//for door.
+- (BOOL)reflectsAndTransmitsLazer:(LMObject *)lazer;//for door.
 
 - (id)initWithLocationX:(unsigned int)x y:(unsigned int)y atOrientation:(LMOrientation)orientation;
 - (id)initWithLocationX:(unsigned int)x y:(unsigned int)y atOrientation:(LMOrientation)orientation withColor:(LMColor)color;//designated initializer

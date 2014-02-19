@@ -7,6 +7,7 @@
 //
 
 #import "LMObject.h"
+#import "LMDoor.h"
 
 @interface LMLazer : LMObject <LMSelectableObject, LMLinkableObject, NSCopying>
 
@@ -17,6 +18,7 @@
 
 @property (nonatomic) double angle;
 @property (readonly, nonatomic, getter = isOn) BOOL on;
+@property (weak) id <LMDoorDelegate> delegate;
 
 - (double)activationPower;//superposition value. This is the same as activations, but limited to between 0 and 1
 
@@ -34,6 +36,7 @@
 @property double superposition;//chance that the path of the beam is valid. this decreases when beams branch or are partially absorbed
 @property double maxLength;
 @property LMColor color;
+@property LMLazer *lazer;
 
 //these properties are calculated by the go: method
 @property CGPoint endPoint;

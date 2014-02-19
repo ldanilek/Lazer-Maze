@@ -102,4 +102,8 @@
     return self.wallType==LMWindow;
 }
 
+- (BOOL)reflectsAndTransmitsLazer:(LMObject *)lazer {
+    return self.wallType==LMReflectiveWindow;
+}
+
 @end

@@ -15,7 +15,7 @@
 }
     
 #define MIRROR_LENGTH 53/76.8
-#define MIRROR_THICKNESS 3/76.8
+#define MIRROR_THICKNESS 6/76.8
     
 - (CGFloat)thicknessWithEndpoints:(CGPoint *)end1 :(CGPoint *)end2 {
     double xDifference = MIRROR_LENGTH/2*cos(self.angle);

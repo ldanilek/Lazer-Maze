@@ -20,6 +20,50 @@
 
 @implementation LMGame
 
+@synthesize calculating=_calculating;
+
+- (NSSet *)lazersPoweringObject:(LMObject *)object {
+    NSMutableSet *repository = [NSMutableSet set];
+    [self lazersPoweringObject:object repository:repository];
+    return [repository copy];
+}
+
+- (void)lazersPoweringObject:(LMObject *)object repository:(NSMutableSet *)repository {
+    //find all objects that power this single object
+    //object can be activatible or linkable or button
+    //object can be powered by a button or a lazer
+    //if lazer is red or unpowered, nothing is found activating it, so that is the base case
+    //to increase performance, maybe I should explicitly check if an object, lazer, or button is activated before looping through all buttons and lazers
+    
+    //doors, lazers can be activated by buttons
+    if ([object isKindOfClass:[LMDoor class]] || [object isKindOfClass:[LMLazer class]]) {
+        for (LMButton *button in self.buttons) {
+            //for some reason, containsObject: doesn't work. I wonder why not. Oh well. This is a workaround
+            for (LMObject <LMLinkableObject> * linked in button.linkedObjects) {
+                if ([linked isEqual:object]) {
+                    [self lazersPoweringObject:button repository:repository];//if not powered, this goes nowhere
+                    break;
+                }
+            }
+        }
+    }
+    
+    //buttons can be activated by lazers. do not say that doors are activated by lazers even if they're directly touching
+    if ([object isKindOfClass:[LMButton class]]) {
+        for (LMLazer *lazer in self.lazers) {
+            NSSet *beams = lazer.beamSegments;
+            for (LMBeamSegment *beam in beams) {
+                if ([[beam activatedObjects] containsObject:object]) {
+                    if (![repository containsObject:lazer]) {
+                        [repository addObject:lazer];
+                        [self lazersPoweringObject:lazer repository:repository];
+                    }
+                }
+            }
+        }
+    }
+}
+
 - (void)deselectObject:(LMObject<LMSelectableObject> *)obj {
     if (obj==self.selectedObject) {
         self.selectedObject=nil;
@@ -59,16 +103,32 @@
 
 - (void)updateDueToChanges {
     for (LMLazer *lazer in self.lazers) {
+        lazer.delegate=self;
         [lazer recalculateBeamSegmentsWithObjects:self.allObjects gameType:self.levelType];
+    }
+    //reset all activations on buttons, goals
+    for (LMObject <LMActivatibleObject> *activatible in self.allObjects) {
+        if ([activatible conformsToProtocol:@protocol(LMActivatibleObject)]) {
+            [activatible removeActivation:activatible.activations];
+            for (LMLazer *lazer in self.lazers) {
+                for (LMBeamSegment *beamSegment in lazer.beamSegments) {
+                    if ([[beamSegment activatedObjects] containsObject:activatible]) {
+                        [activatible addActivation:beamSegment.superposition];
+                    }
+                }
+            }
+        }
     }
 }
 
-- (void)update:(double)timestep {
+- (BOOL)updateDoors:(double)timestep {
     BOOL moved = NO;
     for (LMDoor *door in self.doors) {
-        moved = moved || [door move:timestep];
+        door.delegate=self;
+        moved = [door move:timestep] || moved;//order matters here. all doors should move even if the ones before them did not.
     }
     if (moved) [self updateDueToChanges];
+    return moved;
 }
 
 - (LMLevelType)levelType {

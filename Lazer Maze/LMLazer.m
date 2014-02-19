@@ -79,6 +79,7 @@
 #define GREEN_POWER 9
 #define ORANGE_POWER 7
 #define RED_POWER 5
+#define WHITE_POWER 8
 
 //Lazer Should create an a set of @[point1, point2, objectTouched, superposition]'s given only allObjects and gameType
 //represent superposition as thickness, faintness, or dashed line
@@ -95,17 +96,31 @@
 //start at a certain point, heading in a certain direction, with a certain power and superposition. find all superposition beams that branch off from this beam.
 //given reflective objects, which just reflect, absorbant objects, which just absorb and unknown objects, which might do something else or a combination
 
+- (void)setBeamSegments:(NSSet *)beamSegments {
+    _beamSegments=beamSegments;
+    if (!beamSegments.count && self.color==590 && !self.delegate.calculating) {
+        NSLog(@"");
+    }
+}
+
 //calculates a set of LMBeamSegments and stores it in beamSegments
 //uses the calculated objectsTouched to reset the activations of all objects touched
 - (void)recalculateBeamSegmentsWithObjects:(NSOrderedSet *)allObjects gameType:(int)gameType {
     double startPower = self.activationPower;//when reset buttons, don't want to decrease self's power
     //reset all activated things
     int initialActivatedThingsCount = 0;
-    for (LMBeamSegment *beamSegment in self.beamSegments) {
-        NSSet *activated = [beamSegment activatedObjects];
+    //NSString *initialBeams = [self.beamSegments description];
+    if (!self.delegate.calculating && self.color==590) {
+        NSLog(@"wait");
+    }
+    for (LMBeamSegment *initialBeamSegment in self.beamSegments) {
+        NSSet *activated = [initialBeamSegment activatedObjects];
         initialActivatedThingsCount+=activated.count;
+        /*if (self.color==590) {
+            NSLog(@"initial activated:%@", activated);
+        }*/
         for (LMObject <LMActivatibleObject> *object in activated) {
-            [object removeActivation:beamSegment.superposition/activated.count];
+            [object removeActivation:initialBeamSegment.superposition/activated.count];
         }
     }
     
@@ -132,6 +147,10 @@
             beamPower=RED_POWER;
             break;
             
+            case ColorWhite:
+            beamPower=WHITE_POWER;
+            break;
+            
             default:
             NSLog(@"No Such Lazer Color");
             abort();
@@ -144,6 +163,7 @@
     
     //create an LMBeamSegment
     LMBeamSegment *beamSegment = [[LMBeamSegment alloc] init];
+    beamSegment.lazer=self;
     beamSegment.maxLength=beamPower;
     beamSegment.startAngle=self.angle;
     beamSegment.startPoint=CGPointMake(self.location.horizontalIndex+.5, self.location.verticalIndex+.5);
@@ -151,15 +171,48 @@
     beamSegment.startObjects=[NSSet setWithObject:self];
     beamSegment.superposition=startPower;
     
+    if (self.color==ColorWhite) {
+        beamSegment.color=ColorGreen;
+        beamSegment.superposition=startPower/3;
+    }
     self.beamSegments = [beamSegment go:allObjects];
+    
+    if (self.color==ColorWhite) {
+#define WHITE_SPREAD .1
+        LMBeamSegment *blueSegment = [[LMBeamSegment alloc] init];
+        blueSegment.lazer=self;
+        blueSegment.maxLength=beamPower;
+        blueSegment.startAngle=self.angle+WHITE_SPREAD;
+        blueSegment.startPoint=CGPointMake(self.location.horizontalIndex+.5, self.location.verticalIndex+.5);
+        blueSegment.color=ColorBlue;
+        blueSegment.startObjects=[NSSet setWithObject:self];
+        blueSegment.superposition=startPower/3;
+        
+        LMBeamSegment *redSegment = [[LMBeamSegment alloc] init];
+        redSegment.lazer=self;
+        redSegment.maxLength=beamPower;
+        redSegment.startAngle=self.angle-WHITE_SPREAD;
+        redSegment.startPoint=CGPointMake(self.location.horizontalIndex+.5, self.location.verticalIndex+.5);
+        redSegment.color=ColorRed;
+        redSegment.startObjects=[NSSet setWithObject:self];
+        redSegment.superposition=startPower/3;
+        
+        self.beamSegments=[self.beamSegments setByAddingObjectsFromSet:[blueSegment go:allObjects]];
+        self.beamSegments=[self.beamSegments setByAddingObjectsFromSet:[redSegment go:allObjects]];
+    }
+    
     
     //set activations
     int finalActivatedThingsCount = 0;
     for (LMBeamSegment *beamSegment in self.beamSegments) {
         NSSet *activated = [beamSegment activatedObjects];
         finalActivatedThingsCount+=activated.count;
+        
         for (LMObject <LMActivatibleObject> *object in activated) {
             [object addActivation:beamSegment.superposition/activated.count];
+            if (!self.delegate.calculating) {
+                NSLog(@"object is activated:%g", object.activations);
+            }
         }
         for (LMObject *objectTouched in beamSegment.endObjects) {
             if ([objectTouched isKindOfClass:[LMMirror class]] && self.color<objectTouched.color) {
@@ -167,24 +220,22 @@
             }
         }
     }
-    
-    if (initialActivatedThingsCount!=finalActivatedThingsCount) {
-        [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_UPDATE_CHANGING object:self];
+    /*
+    if (!self.delegate.calculating && self.color==590 && initialActivatedThingsCount==0 && finalActivatedThingsCount==1) {
+        NSLog(@"initial beams:%@. Final Beams:%@", initialBeams, self.beamSegments);
     }
+    if (!self.delegate.calculating && self.color==590 && initialActivatedThingsCount==1 && finalActivatedThingsCount==0) {
+        NSLog(@"initial beams:%@. Final Beams:%@", initialBeams, self.beamSegments);
+    }
+    */
+    /*if (!self.delegate.calculating && initialActivatedThingsCount!=finalActivatedThingsCount) {
+        [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_UPDATE_CHANGING object:self];
+    }*/
 }
 
 - (double)activationPower {
     return MAX(MIN(self.activations, 1),0);
 }
-
-/*
- //absorbtion makes things happen
- if ([objectTouched conformsToProtocol:@protocol(LMActivatibleObject)]) {
- noObjectTouched=NO;
- self.objectTouched = (id <LMActivatibleObject>)objectTouched;
- }
- 
- */
  
 - (CGFloat)thicknessWithEndpoints:(CGPoint *)end1 :(CGPoint *)end2 {
     CGPoint center = CGPointMake(self.location.horizontalIndex+.5, self.location.verticalIndex+.5);
@@ -223,12 +274,6 @@
 
 - (BOOL)isOn {
     return self.activations>0;
-}
-
-- (void)setColor:(LMColor)color {
-    if (color==ColorRed||color==ColorBlue||color==ColorYellow||color==ColorOrange||color==ColorGreen) {
-        super.color=color;
-    }
 }
 
 - (void)setOrientation:(LMOrientation)orientation {
@@ -310,7 +355,7 @@
 }
 
 - (NSString *)description {
-    return [super.description stringByAppendingFormat:@" on:%d", self.isOn];
+    return [super.description stringByAppendingFormat:@" on:%g", self.activations];
 }
     
 @end
@@ -346,8 +391,11 @@
     }
 }
 
-#define MANDATORY_POWER_DROP .05 //per bounce
+#define MIN_LENGTH .001
 - (void)branchInDirection:(double)angle superposition:(double)superposition objects:(NSOrderedSet *)allObjects repository:(NSMutableSet *)repository {
+    if (self.length<MIN_LENGTH) {//if length is really small, the beam is probably not going anywhere
+        return;
+    }
     if (superposition) {//if no superposition, don't do anything
         //create new beam segment with initial conditions.
         LMBeamSegment *branchedBeam = [[self.class alloc] init];
@@ -355,8 +403,9 @@
         branchedBeam.startAngle=angle;
         branchedBeam.startObjects = self.endObjects;
         branchedBeam.startPoint=self.endPoint;
-        branchedBeam.maxLength=self.maxLength-MAX(self.length, MANDATORY_POWER_DROP);
+        branchedBeam.maxLength=self.maxLength-self.length;
         branchedBeam.color=self.color;
+        branchedBeam.lazer=self.lazer;
         //recurse to use beam
         [branchedBeam go:allObjects repository:repository];
     }
@@ -369,9 +418,10 @@
     BOOL onlyPartialTransmission = YES;
     for (LMObject *obj in self.endObjects) {
         BOOL bouncy = [self bounceOffObject:obj];
-        anyAbsorb = anyAbsorb || (!bouncy && ![obj isTransparent] && ![obj isTranslucent] && ![obj reflectsAndTransmits]);
-        anyTransmit = anyTransmit || [obj reflectsAndTransmits] || (!bouncy && ([obj isTransparent]||[obj isTranslucent]));
-        onlyPartialTransmission = onlyPartialTransmission && ([obj reflectsAndTransmits] || (!bouncy && [obj isTranslucent]));
+        BOOL reflectsAndTransmits = [obj reflectsAndTransmitsLazer:self.lazer];
+        anyAbsorb = anyAbsorb || (!bouncy && ![obj isTransparent] && ![obj isTranslucent] && !reflectsAndTransmits);
+        anyTransmit = anyTransmit || reflectsAndTransmits || (!bouncy && ([obj isTransparent]||[obj isTranslucent]));
+        onlyPartialTransmission = onlyPartialTransmission && (reflectsAndTransmits || (!bouncy && [obj isTranslucent]));
     }
     if (!anyTransmit || anyAbsorb) return 0;
     if (onlyPartialTransmission) return self.superposition/2;
@@ -391,7 +441,7 @@
         BOOL bouncy = [self bounceOffObject:obj];
         anyReflect = anyReflect || bouncy;
         anyAbsorb = anyAbsorb || (!bouncy && ![obj isTransparent] && ![obj isTranslucent]);
-        onlyPartialReflection = onlyPartialReflection && [obj reflectsAndTransmits];
+        onlyPartialReflection = onlyPartialReflection && [obj reflectsAndTransmitsLazer:self.lazer];
     }
     if (!anyReflect || anyAbsorb) return 0;
     if (onlyPartialReflection) return self.superposition/2;

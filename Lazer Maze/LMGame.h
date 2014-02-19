@@ -14,9 +14,10 @@
 #define NOTIFICATION_CHALLENGE_CHANGED @"Note: the challenge status has changed"
 
 #import "LMLevel.h"
+#import "LMDoor.h"
 
 //Main Model Object
-@interface LMGame : NSObject <NSCopying, NSCoding>
+@interface LMGame : NSObject <NSCopying, NSCoding, LMDoorDelegate>
 
 //designated initializer is init
 
@@ -52,15 +53,15 @@
 
 - (void)resetGame;
 
-//moves doors, updates buttons and activated things.
-//I am changing where these things take place so I can easily calculate where a superposition is occuring and stop instantly when the game is won.
-- (void)update:(double)timestep;
+//moves doors
+- (BOOL)updateDoors:(double)timestep;
+//recalculates all beams (and activations)
 - (void)updateDueToChanges;
 
 @end
 
 static BOOL isRightAngle(double angle) {
-#define RIGHT_VARIANCE .01
+#define RIGHT_VARIANCE .1
     double cosine = ABS(cos(angle));
     return cosine<RIGHT_VARIANCE||(ABS(1-cosine)<RIGHT_VARIANCE);
 }
