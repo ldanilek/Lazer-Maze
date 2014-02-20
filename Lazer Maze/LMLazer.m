@@ -433,10 +433,10 @@
         anyTransmit = anyTransmit || reflectsAndTransmits || (!bouncy && ([obj isTransparent]||[obj isTranslucent]));
         if (reflectsAndTransmits || (!bouncy && [obj isTranslucent])) {
             if (presence<1) {
-                partialness*=(1-presence);//if it's only 90% there, transmit 10%
+                partialness=MIN(1-presence,partialness);//if it's only 90% there, transmit 10%
                 //holy crap that effect looks so cool
             } else {
-                partialness*=.5;
+                partialness=MIN(.5,partialness);
             }
         } else {
             onlyPartialTransmission = NO;
@@ -456,14 +456,27 @@
     BOOL anyReflect = NO;//if none reflect, retval is 0
     BOOL anyAbsorb = NO;//if any absorb, retval is 0
     BOOL onlyPartialReflection = YES;//if reflection is only partial, retval is 1/2
+    double reflectivity = 0;
     for (LMObject *obj in self.endObjects) {
+        double presence = 1;
+        if ([obj respondsToSelector:@selector(presence)]) {
+            presence = [(LMMirror *)obj presence];
+        }
         BOOL bouncy = [self bounceOffObject:obj];
         anyReflect = anyReflect || bouncy;
         anyAbsorb = anyAbsorb || (!bouncy && ![obj isTransparent] && ![obj isTranslucent]);
-        onlyPartialReflection = onlyPartialReflection && [obj reflectsAndTransmitsLazer:self.lazer];
+        if ([obj reflectsAndTransmitsLazer:self.lazer]) {
+            if (presence<1) {
+                reflectivity=MAX(presence,reflectivity);
+            } else {
+                reflectivity=MAX(.5,reflectivity);
+            }
+        } else {
+            onlyPartialReflection=NO;
+        }
     }
     if (!anyReflect || anyAbsorb) return 0;
-    if (onlyPartialReflection) return self.superposition/2;
+    if (onlyPartialReflection) return self.superposition*reflectivity;
     //some of them reflect completely and none absorb. therefore we have complete reflection
     return self.superposition;
 }

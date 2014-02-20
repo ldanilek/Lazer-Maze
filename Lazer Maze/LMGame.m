@@ -171,6 +171,7 @@
     if ([object isEqual:self.selectedObject]) {
         self.selectedObject=nil;
     }
+    [self updateDueToChanges];
 }
 
 - (void)createObject:(LMObject *)object {

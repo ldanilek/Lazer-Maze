@@ -170,10 +170,6 @@
     return 12;
 }
 
-
-#define IPAD_BUTTON_LENGTH 50
-#define BUTTON_LENGTH IPAD_BUTTON_LENGTH/IPAD_IPHONE_UNIT_RATIO//15
-
 @synthesize unitHeight=_unitHeight, unitWidth=_unitWidth;
 
 - (CGFloat)unitHeight {
@@ -297,7 +293,7 @@
     //started
     if (pan.state==UIGestureRecognizerStateBegan) {
         //don't deselect in the middle
-        [NSObject cancelPreviousPerformRequestsWithTarget:self.game];
+        [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(deselectObject:) object:self.game.selectedObject];
         
         //find object at start of pan
         LMLocation startLocation = [self locationOfPoint:self.firstTouch];
@@ -381,7 +377,7 @@
         }
         //if was rotating, deselect after a certain time. this is due to people's tendency to rotate and then want to drag one nearby. With moving of mirrors this is not a problem and it's common for someone to move a mirror, wait a bit, and then rotate the mirror
         if (self.rotating) {
-            [self.game performSelector:@selector(deselectObject:) withObject:self.game.selectedObject afterDelay:DESELECT_DELAY];
+            [self performSelector:@selector(deselect:) withObject:self.game.selectedObject afterDelay:DESELECT_DELAY];
         }
         //no more moving or rotating
         self.moving=NO;
@@ -400,6 +396,12 @@
     if ([self.game.challenge isEqualToString:CHALLENGE_DONT_ROTATE_MIRRORS]&&[self.selectedObject isKindOfClass:[LMMirror class]]&&self.rotating) {
         self.game.challengeActive = NO;
     }
+}
+
+- (void)deselect:(LMObject <LMSelectableObject> *)obj {
+    [self.game deselectObject:obj];
+    [self.selectedGameView update];
+    [self.gameView update];
 }
 
 - (BOOL)beamsOverlap {
@@ -806,16 +808,6 @@
     return color;
 }
 
-
-
-
-
-
-
-#define IPAD_MIRROR_LENGTH 53.0
-#define MIRROR_LENGTH IPAD_MIRROR_LENGTH/IPAD_IPHONE_UNIT_RATIO//26
-
-
 //boolean calculate forces calculation
 - (CGPoint)centerOfObject:(LMObject *)object calculateFromLocation:(BOOL)calculate {
     if ([object respondsToSelector:@selector(centerPoint)] && !calculate) {
@@ -834,10 +826,11 @@
 
 #pragma mark - Interpreter
 
+#define MIN_PRESENCE .01 //when a mirror is being overloaded by something it's helping to power, its presence just gets really small as the lazer's superposition decreases. Really cool side effect, but the mirrors have to disappear eventually.
 - (void)destroyObject:(NSNotification *)note {
     LMMirror *object = note.object;
     double presence = object.presence;
-    if (presence<=0) {
+    if (presence<MIN_PRESENCE) {
         self.changingObjects=nil;
         [self.game destroyObject:object];
     }
@@ -1010,7 +1003,7 @@ static CGPoint centerOfRect(CGRect rect) {
     return path;
 }
 
-#define DASH_SIZE 2.
+#define DASH_SIZE 1.
 
 //returns a set of @[UIBezierPaths, UIColor] to stroke
 - (NSSet *)beamsForLazer:(LMLazer *)lazer {

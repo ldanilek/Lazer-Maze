@@ -31,8 +31,8 @@ enum LEVELS {
     LEVEL10, //shows off colors and lengths in symetrical pattern
     LEVEL14, //simple level - mirror must be used to hit goal (teaches mirror)
     LEVEL5, //enclosed red uses mirror to hit yellow. yellow rotates to hit goal. first white mirror
-    LEVEL11, //choose from many choices of buttons. Maze-like.
-    LEVEL13, //shooting gallery - blue lazer and lots of useless yellow/red mirrors
+    LEVEL11=28, //choose from many choices of buttons. Maze-like.
+    LEVEL13=11, //shooting gallery - blue lazer and lots of useless yellow/red mirrors
     LEVEL1, //first created! right angles, each lazer pushes the next button in turn.
     LEVEL3, //blue and yellow point at each other in enclosed area
     LEVEL2, //no mirrors, start by bouncing off of goal onto button
