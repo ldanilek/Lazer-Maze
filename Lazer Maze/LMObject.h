@@ -80,10 +80,10 @@ static CGPoint betterIntersectionWithBeam(CGPoint intersection1, CGPoint interse
 
 @interface LMPoint : NSObject <NSCopying, NSCoding>
     
-    @property (nonatomic) CGPoint point;
+@property (nonatomic) CGPoint point;
 + (LMPoint *)point:(CGPoint)point;
     
-    @end
+@end
 
 @interface NSString (Contains)
 
@@ -264,6 +264,8 @@ static LMColor LMColorMakeFromString(NSString *colorString) {
 
 
 @interface LMObject : NSObject <NSCopying, NSCoding>
+
+- (int)type;//dependent on class of object
 
 @property LMColor color;
 @property LMOrientation orientation;

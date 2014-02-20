@@ -22,6 +22,14 @@
 
 @implementation LMLazer
 
+- (int)type {
+    static int type=0;
+    if (!type) {
+        type=rand();
+    }
+    return type;
+}
+
 @synthesize activations=_activations;
 - (void)setActivations:(double)activations {
     if (activations>=0) {
@@ -98,9 +106,6 @@
 
 - (void)setBeamSegments:(NSSet *)beamSegments {
     _beamSegments=beamSegments;
-    if (!beamSegments.count && self.color==590 && !self.delegate.calculating) {
-        NSLog(@"");
-    }
 }
 
 //calculates a set of LMBeamSegments and stores it in beamSegments
@@ -110,9 +115,9 @@
     //reset all activated things
     int initialActivatedThingsCount = 0;
     //NSString *initialBeams = [self.beamSegments description];
-    if (!self.delegate.calculating && self.color==590) {
+    /*if (!self.delegate.calculating && self.color==590) {
         NSLog(@"wait");
-    }
+    }*/
     for (LMBeamSegment *initialBeamSegment in self.beamSegments) {
         NSSet *activated = [initialBeamSegment activatedObjects];
         initialActivatedThingsCount+=activated.count;
@@ -210,13 +215,13 @@
         
         for (LMObject <LMActivatibleObject> *object in activated) {
             [object addActivation:beamSegment.superposition/activated.count];
-            if (!self.delegate.calculating) {
+            /*if (!self.delegate.calculating) {
                 NSLog(@"object is activated:%g", object.activations);
-            }
+            }*/
         }
         for (LMObject *objectTouched in beamSegment.endObjects) {
-            if ([objectTouched isKindOfClass:[LMMirror class]] && self.color<objectTouched.color) {
-                [(LMMirror *)objectTouched overload];
+            if ([objectTouched isKindOfClass:[LMMirror class]] && ![beamSegment bounceOffObject:objectTouched] && self.color<objectTouched.color) {
+                [(LMMirror *)objectTouched overload:beamSegment.superposition];
             }
         }
     }
@@ -416,15 +421,29 @@
     BOOL anyTransmit = NO;
     BOOL anyAbsorb = NO;
     BOOL onlyPartialTransmission = YES;
+    double partialness = 1;
     for (LMObject *obj in self.endObjects) {
+        double presence = 1;
+        if ([obj respondsToSelector:@selector(presence)]) {
+            presence = [(LMMirror *)obj presence];
+        }
         BOOL bouncy = [self bounceOffObject:obj];
         BOOL reflectsAndTransmits = [obj reflectsAndTransmitsLazer:self.lazer];
         anyAbsorb = anyAbsorb || (!bouncy && ![obj isTransparent] && ![obj isTranslucent] && !reflectsAndTransmits);
         anyTransmit = anyTransmit || reflectsAndTransmits || (!bouncy && ([obj isTransparent]||[obj isTranslucent]));
-        onlyPartialTransmission = onlyPartialTransmission && (reflectsAndTransmits || (!bouncy && [obj isTranslucent]));
+        if (reflectsAndTransmits || (!bouncy && [obj isTranslucent])) {
+            if (presence<1) {
+                partialness*=(1-presence);//if it's only 90% there, transmit 10%
+                //holy crap that effect looks so cool
+            } else {
+                partialness*=.5;
+            }
+        } else {
+            onlyPartialTransmission = NO;
+        }
     }
     if (!anyTransmit || anyAbsorb) return 0;
-    if (onlyPartialTransmission) return self.superposition/2;
+    if (onlyPartialTransmission) return self.superposition*partialness;
     return self.superposition;
 }
 

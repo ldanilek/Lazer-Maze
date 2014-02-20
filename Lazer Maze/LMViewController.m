@@ -795,6 +795,13 @@
     UIColor *color;
     if ([object respondsToSelector:@selector(color)]) {
         color = [self colorForLMColor:[(LMObject *)object color]];
+        if ([object respondsToSelector:@selector(presence)] && [(LMMirror *)object presence]<1) {
+            CGFloat r;
+            CGFloat g;
+            CGFloat b;
+            [color getRed:&r green:&g blue:&b alpha:NULL];
+            color = [UIColor colorWithRed:r green:g blue:b alpha:[(LMMirror *)object presence]];
+        }
     }
     return color;
 }
@@ -828,15 +835,14 @@
 #pragma mark - Interpreter
 
 - (void)destroyObject:(NSNotification *)note {
-    LMObject *object = note.object;
-    self.changingObjects=nil;
-    [self.game destroyObject:object];
-    /*
-    if ([self.selectedObject respondsToSelector:@selector(setObjectTouched:)]) {
-        [(LMLazer *)self.selectedObject setObjectTouched:nil];
-        //[self setBeamForLazer:(LMLazer *)self.selectedObject];
+    LMMirror *object = note.object;
+    double presence = object.presence;
+    if (presence<=0) {
+        self.changingObjects=nil;
+        [self.game destroyObject:object];
     }
-    */
+    [NSObject cancelPreviousPerformRequestsWithTarget:self.game selector:@selector(updateDueToChanges) object:nil];
+    [self.game performSelector:@selector(updateDueToChanges) withObject:nil afterDelay:0];
     [self.gameView performSelector:@selector(setNeedsDisplay) withObject:nil afterDelay:0];
     [self.selectedGameView performSelector:@selector(setNeedsDisplay) withObject:nil afterDelay:0];
 }
@@ -1004,6 +1010,8 @@ static CGPoint centerOfRect(CGRect rect) {
     return path;
 }
 
+#define DASH_SIZE 2.
+
 //returns a set of @[UIBezierPaths, UIColor] to stroke
 - (NSSet *)beamsForLazer:(LMLazer *)lazer {
     if (self.game.levelType==LMLevelClear) {
@@ -1018,8 +1026,8 @@ static CGPoint centerOfRect(CGRect rect) {
         [path addLineToPoint:[self screenLocation:segment.endPoint]];
         if (segment.superposition<1) {
             //find fraction
-            CGFloat fraction = 1./segment.superposition;
-            CGFloat dash[] = {1., fraction};
+            CGFloat fraction = DASH_SIZE/segment.superposition;
+            CGFloat dash[] = {DASH_SIZE, fraction};
             [path setLineDash:dash count:2 phase:0];
         }
         path.lineWidth=LINE_WIDTH;

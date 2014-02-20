@@ -13,6 +13,8 @@
 
 @property (nonatomic) double angle;
 @property (nonatomic) CGPoint centerPoint;
-- (void)overload;
+- (void)overload:(double)superposition;
+
+@property (nonatomic) double presence;//between 0-1. changes when overloaded. Represent with alpha component of color. when this reaches 0, remove from model.
 
 @end

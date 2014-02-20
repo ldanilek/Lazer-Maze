@@ -19,6 +19,14 @@
 
 @implementation LMDoor
 
+- (int)type {
+    static int type=0;
+    if (!type) {
+        type=rand();
+    }
+    return type;
+}
+
 #define TIME_CHANGE_FOR_CALCULATION .01
 - (BOOL)reflectsAndTransmitsLazer:(LMLazer *)lazer {
     //can only reflect and transmit (superposition) if it is being activated by the lazer

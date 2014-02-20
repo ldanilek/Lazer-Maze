@@ -13,6 +13,14 @@
 
 @implementation LMGoal
 
+- (int)type {
+    static int type=0;
+    if (!type) {
+        type=rand();
+    }
+    return type;
+}
+
 @synthesize activations=_activations;
 - (BOOL)isActivated {
     return self.activations>0;

@@ -9,9 +9,23 @@
 #import "LMMirror.h"
 
 @implementation LMMirror
-    
-- (void)overload {
+
+- (int)type {
+    static int type=0;
+    if (!type) {
+        type=rand();
+    }
+    return type;
+}
+
+#define PRESENCE_SPEED .02
+- (void)overload:(double)superposition {
+    self.presence-=PRESENCE_SPEED*superposition;
     [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_MIRROR_OVERLOADED object:self];
+}
+
+- (BOOL)reflectsAndTransmitsLazer:(LMObject *)lazer {
+    return self.presence<1;
 }
     
 #define MIRROR_LENGTH 53/76.8
@@ -74,6 +88,13 @@
     if (self=[super initWithCoder:aDecoder]) {
         self.angle=[aDecoder decodeDoubleForKey:@"angle"];
         self.centerPoint=[(LMPoint *)[aDecoder decodeObjectForKey:@"centerPoint"] point];
+    }
+    return self;
+}
+
+- (id)initWithLocationX:(unsigned int)x y:(unsigned int)y atOrientation:(LMOrientation)orientation withColor:(LMColor)color {
+    if (self=[super initWithLocationX:x y:y atOrientation:orientation withColor:color]) {
+        self.presence=1;
     }
     return self;
 }

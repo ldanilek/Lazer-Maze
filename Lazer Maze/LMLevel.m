@@ -48,15 +48,19 @@ enum LEVELS {
 
 @interface LMLevel ()
 
+@property (strong, nonatomic) NSDictionary *levelFile;
+
 @end
 
 @implementation LMLevel
 
 - (NSDictionary *)levelFile {
-    NSString *levelName = [NSString stringWithFormat:@"Level%d;%d.plist", self.levelIndex, self.levelType];
-    NSString *path = [[[NSBundle mainBundle] bundlePath] stringByAppendingPathComponent:levelName];
-    NSDictionary *file = [NSDictionary dictionaryWithContentsOfFile:path];
-    return file;
+    if (!_levelFile) {
+        NSString *levelName = [NSString stringWithFormat:@"Level%d;%d.plist", self.levelIndex, self.levelType];
+        NSString *path = [[[NSBundle mainBundle] bundlePath] stringByAppendingPathComponent:levelName];
+        _levelFile = [NSDictionary dictionaryWithContentsOfFile:path];
+    }
+    return _levelFile;
 }
 
 - (NSString *)name {

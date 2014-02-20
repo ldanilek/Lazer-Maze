@@ -12,6 +12,14 @@
 
 @implementation LMPortal
 
+- (int)type {
+    static int type=0;
+    if (!type) {
+        type=rand();
+    }
+    return type;
+}
+
 - (CGFloat)thicknessWithEndpoints:(CGPoint *)end1 :(CGPoint *)end2 {
     CGFloat x = self.location.horizontalIndex;
     CGFloat y = self.location.verticalIndex;

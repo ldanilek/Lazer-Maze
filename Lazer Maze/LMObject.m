@@ -37,6 +37,14 @@
 
 @implementation LMObject
 
+- (int)type {
+    static int type=0;
+    if (!type) {
+        type=rand();
+    }
+    return type;
+}
+
 - (BOOL)reflectsAndTransmitsLazer:(LMObject *)lazer {
     return NO;
 }
@@ -183,7 +191,7 @@
 }
 
 - (NSUInteger)hash {
-    return self.location.horizontalIndex^self.location.verticalIndex^self.orientation^self.color^[NSStringFromClass(self.class) hash];
+    return _location.horizontalIndex^_location.verticalIndex^_orientation^_color^self.type;
 }
 
 @end

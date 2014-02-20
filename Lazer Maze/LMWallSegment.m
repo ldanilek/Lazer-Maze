@@ -9,6 +9,14 @@
 #import "LMWallSegment.h"
 
 @implementation LMWallSegment
+
+- (int)type {
+    static int type=0;
+    if (!type) {
+        type=rand();
+    }
+    return type;
+}
     
 #define WALL_THICKNESS .1//3/76.8
     
