@@ -67,7 +67,7 @@
 - (void)deselectObject:(LMObject<LMSelectableObject> *)obj {
     if (obj==self.selectedObject) {
         self.selectedObject=nil;
-        [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_UPDATE_CHANGING object:self];
+        //[[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_UPDATE_CHANGING object:self];
     }
 }
 

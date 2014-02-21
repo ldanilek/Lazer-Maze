@@ -80,6 +80,7 @@
 		9BDBAA0F17C7C84E0083B4BA /* LazerMazeAppIconIPadLowRes.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BDBAA0E17C7C84E0083B4BA /* LazerMazeAppIconIPadLowRes.png */; };
 		9BDBAA1117C7C8590083B4BA /* LazerMazeAppIconIPad.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BDBAA1017C7C8590083B4BA /* LazerMazeAppIconIPad.png */; };
 		9BDED40B18B5AFC4006D927E /* Level10;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED40A18B5AFC4006D927E /* Level10;1.plist */; };
+		9BDED40D18B7B2D0006D927E /* Level23;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED40C18B7B2D0006D927E /* Level23;1.plist */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -192,6 +193,7 @@
 		9BDBAA0E17C7C84E0083B4BA /* LazerMazeAppIconIPadLowRes.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LazerMazeAppIconIPadLowRes.png; sourceTree = "<group>"; };
 		9BDBAA1017C7C8590083B4BA /* LazerMazeAppIconIPad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LazerMazeAppIconIPad.png; sourceTree = "<group>"; };
 		9BDED40A18B5AFC4006D927E /* Level10;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level10;1.plist"; sourceTree = "<group>"; };
+		9BDED40C18B7B2D0006D927E /* Level23;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level23;1.plist"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -384,13 +386,14 @@
 				9B1A630B188B7596007CB813 /* Level20;1.plist */,
 				9B1A62FF188970AD007CB813 /* Level21;1.plist */,
 				9B1A630D188B8CC0007CB813 /* Level22;1.plist */,
-				9B1A630F188B8FC6007CB813 /* Level32;1.plist */,
+				9BDED40C18B7B2D0006D927E /* Level23;1.plist */,
 				9B518C99177BD66D00F3CD29 /* Level24;1.plist */,
 				9B964AD4189B0AA700FDBB42 /* Level25;1.plist */,
 				9B0F356818AD504500A12BCC /* Level26;1.plist */,
 				9B1A6309188B1C4E007CB813 /* Level27;1.plist */,
 				9B964AD2189A13C800FDBB42 /* Level29;1.plist */,
 				9B964AD0189A03AC00FDBB42 /* Level30;1.plist */,
+				9B1A630F188B8FC6007CB813 /* Level32;1.plist */,
 				9B1A62F518885F04007CB813 /* Level1;0.plist */,
 				9B1A6303188A11A6007CB813 /* Level2;0.plist */,
 				9B1A6307188A1CC7007CB813 /* Level3;0.plist */,
@@ -505,6 +508,7 @@
 				9B358BFE18A44B0D00036899 /* Level16;0.plist in Resources */,
 				9B1A62F618885F04007CB813 /* Level1;0.plist in Resources */,
 				9B0BC0B21895A401005F5052 /* Level13;0.plist in Resources */,
+				9BDED40D18B7B2D0006D927E /* Level23;1.plist in Resources */,
 				9B4A120C177898C9001E03BD /* Level19;1.plist in Resources */,
 				9B1A6304188A11A6007CB813 /* Level2;0.plist in Resources */,
 				9B5077C4177B51AE004FB5C2 /* Level3;1.plist in Resources */,

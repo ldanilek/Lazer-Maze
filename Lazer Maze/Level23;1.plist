@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Instruction</key>
+	<string>Transparent walls don&apos;t absorb any lazer beams. They transmit when they don&apos;t reflect.</string>
+	<key>Instruction Rect</key>
+	<string>{{10,10},{300,120}}</string>
+	<key>Instruction Rect iPad</key>
+	<string>{{10,10},{300,120}}</string>
+	<key>Buttons</key>
+	<array>
+		<string>4,11,right,yellow,1</string>
+	</array>
+	<key>Goals</key>
+	<array>
+		<string>1,9,red</string>
+	</array>
+	<key>Lazers</key>
+	<array>
+		<string>2,10,right,red</string>
+		<string>7,7,left,yellow</string>
+	</array>
+	<key>Walls</key>
+	<array>
+		<string>0,11,left</string>
+		<string>0,11,bottom</string>
+		<string>1,11,bottom</string>
+		<string>2,11,bottom</string>
+		<string>2,11,top-bottom</string>
+		<string>0,10,left</string>
+		<string>0,9,left</string>
+		<string>0,9,top</string>
+		<string>1,9,left</string>
+		<string>1,10,top-bottom</string>
+		<string>8,11,right,blue</string>
+		<string>8,10,right,blue</string>
+		<string>8,9,right,blue</string>
+		<string>8,8,right,blue</string>
+		<string>8,7,right,blue</string>
+		<string>8,11,bottom,blue</string>
+		<string>7,11,bottom,blue</string>
+		<string>6,11,bottom,blue</string>
+		<string>6,11,left,blue,transparent</string>
+		<string>6,10,left,blue,transparent</string>
+		<string>6,9,left,blue,transparent</string>
+		<string>6,8,left,blue,transparent</string>
+		<string>6,7,left,blue,transparent</string>
+		<string>6,7,top,blue</string>
+		<string>7,7,top,blue</string>
+		<string>8,7,top,blue</string>
+		<string>7,6,left</string>
+		<string>7,6,top</string>
+		<string>7,6,right</string>
+		<string>4,11,right,red,transparent</string>
+		<string>4,10,right,red,transparent</string>
+		<string>4,9,right,red,transparent</string>
+		<string>4,8,right,red,transparent</string>
+		<string>4,7,right,red,transparent</string>
+		<string>6,11,right</string>
+		<string>8,11,left</string>
+		<string>7,9,bottom</string>
+		<string>7,10,left</string>
+		<string>7,10,right</string>
+		<string>7,8,left</string>
+		<string>7,8,right</string>
+		<string>7,9,left</string>
+		<string>7,9,right</string>
+		<string>7,8,top</string>
+		<string>6,8,bottom-top</string>
+		<string>8,8,top-bottom</string>
+	</array>
+	<key>Name</key>
+	<string>Bad Wolf</string>
+</dict>
+</plist>

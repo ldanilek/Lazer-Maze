@@ -38,7 +38,6 @@
 
 @property (strong, nonatomic) LMGame *game;
 
-@property (strong, nonatomic) IBOutlet LMView *gridView;
 @property (strong, nonatomic) IBOutlet LMView *unchangingView; //behind game view, draws constant, unchanging part of game
 @property (strong, nonatomic) IBOutlet LMView *gameView;//draws changing parts
 @property (strong, nonatomic) IBOutlet LMView *selectedGameView;//draws things that could change any frame. Includes beams when mirror is selected
@@ -90,8 +89,22 @@
     self.gameOverPresented=NO;
 }
 
+#define CHALLENGE_FADE_DURATION .4
+
 - (void)challengeChanged {
-    self.challengeButton.hidden=!self.game.challengeActive;
+    BOOL challengeShouldBeHidden = !self.game.challengeActive;
+    if (self.challengeButton.isHidden!=challengeShouldBeHidden) {
+        if (challengeShouldBeHidden) {
+            [UIView animateWithDuration:CHALLENGE_FADE_DURATION animations:^{
+                self.challengeButton.alpha=0;
+            } completion:^(BOOL finished) {
+                self.challengeButton.hidden=YES;
+                self.challengeButton.alpha=1;
+            }];
+        } else {
+            self.challengeButton.hidden=NO;//unhide quickly
+        }
+    }
 }
 
 //takes an event and appends @" level %d", levelIndex
@@ -158,8 +171,9 @@
     [self.selectedGameView setNeedsDisplay];
     [self.highlightGameView setNeedsDisplay];
     [self.game resetChallenge];
+    [self challengeChanged];
     [self setObjectCenters];
-    [self.game updateDueToChanges];//turn on red lazers
+    [self turnThingsOn];//turn on red lazers
 }
 
 - (int)width {
@@ -286,14 +300,15 @@
     return point;
 }
 
-#define DESELECT_DELAY 1
+#define DESELECT_DELAY .8
 
 - (IBAction)panOnGameView:(UIPanGestureRecognizer *)pan {
     
+    BOOL validPan = YES;
     //started
     if (pan.state==UIGestureRecognizerStateBegan) {
         //don't deselect in the middle
-        [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(deselectObject:) object:self.game.selectedObject];
+        [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(deselect:) object:self.game.selectedObject];
         
         //find object at start of pan
         LMLocation startLocation = [self locationOfPoint:self.firstTouch];
@@ -334,9 +349,13 @@
         
         if (self.moving) {
             CGPoint translation = [pan translationInView:pan.view];
-            CGPoint currentPoint = [self translateToScreenUnits:self.selectedObject.centerPoint];
-            CGPoint newPoint = CGPointMake(currentPoint.x+translation.x, currentPoint.y+translation.y);
-            [self.game changePointTo:[self translateToModelUnits:newPoint]];
+            if (CGRectContainsPoint(pan.view.bounds, [pan locationInView:pan.view])) {
+                CGPoint currentPoint = [self translateToScreenUnits:self.selectedObject.centerPoint];
+                CGPoint newPoint = CGPointMake(currentPoint.x+translation.x, currentPoint.y+translation.y);
+                [self.game changePointTo:[self translateToModelUnits:newPoint]];
+            } else {
+                validPan=NO;
+            }
             
         } else if (self.rotating) {//rotate
             CGPoint start = self.firstTouch;
@@ -372,9 +391,12 @@
         
     //done. this might not get called before the end of the game
     } else if (pan.state==UIGestureRecognizerStateEnded) {
-        if (!self.moving && self.rotating) {
+        if (self.moving && !CGRectContainsPoint(pan.view.bounds, [pan locationInView:pan.view])) {
+            validPan=NO;
+        } else if (!self.moving && self.rotating) {
             self.crosshairsRadius=0;//reset to default
         }
+        
         //if was rotating, deselect after a certain time. this is due to people's tendency to rotate and then want to drag one nearby. With moving of mirrors this is not a problem and it's common for someone to move a mirror, wait a bit, and then rotate the mirror
         if (self.rotating) {
             [self performSelector:@selector(deselect:) withObject:self.game.selectedObject afterDelay:DESELECT_DELAY];
@@ -383,11 +405,13 @@
         self.moving=NO;
         self.rotating=NO;
     }
-    //reset translation
-    [pan setTranslation:CGPointZero inView:pan.view];
-    //update the view
-    if (![self.game gameComplete]) {
-        [self selectedObjectHasMovedOrRotated];
+    if (validPan) {
+        //reset translation
+        [pan setTranslation:CGPointZero inView:pan.view];
+        //update the view
+        if (![self.game gameComplete]) {
+            [self selectedObjectHasMovedOrRotated];
+        }
     }
     
     if ([self.game.challenge isEqualToString:CHALLENGE_DONT_USE_MIRRORS]&&[self.selectedObject isKindOfClass:[LMMirror class]]) {
@@ -400,8 +424,11 @@
 
 - (void)deselect:(LMObject <LMSelectableObject> *)obj {
     [self.game deselectObject:obj];
-    [self.selectedGameView update];
+    self.changingObjects=nil;//ah hah! this is very important
+    [self.game updateDueToChanges];
     [self.gameView update];
+    [self.selectedGameView update];
+    [self.highlightGameView update];
 }
 
 - (BOOL)beamsOverlap {
@@ -494,6 +521,7 @@
         // iOS 7
         [self performSelector:@selector(setNeedsStatusBarAppearanceUpdate)];
     }
+    [self turnThingsOn];
     [super viewDidAppear:animated];
 }
 
@@ -653,8 +681,6 @@
     double ratioHeightToWidth = ((double)[self height])/[self width];//height/width
     CGFloat gameViewHeight = totalWidth*ratioHeightToWidth;
     
-    [self challengeChanged];
-    
     self.view.backgroundColor=[UIColor blackColor];
     self.gameView.backgroundColor=[UIColor clearColor];
     
@@ -668,7 +694,6 @@
     
     [self.gameView update];
     [self.unchangingView update];
-    [self.gridView update];
     [self.selectedGameView update];
     [self.highlightGameView update];
     
@@ -687,6 +712,8 @@
         }];
         
     }];
+    
+    [self challengeChanged];
     
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(goalWasActivated) name:GOAL_ACTIVATED_NOTIFICATION object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(destroyObject:) name:NOTIFICATION_MIRROR_OVERLOADED object:nil];
@@ -712,7 +739,7 @@
 
 //really hard on processor. only call this when necessary, for example to turn lazers on at the start of the level
 - (void)turnThingsOn {
-    for (int i=0; i<10; i++) {
+    for (int i=0; i<3; i++) {
         [self.game updateDueToChanges];
     }
     
@@ -866,12 +893,14 @@
     if ([segue.identifier isEqualToString:@"gameover"]) {
         LMGameOverViewController *destination = segue.destinationViewController;
         destination.completedGameScreenshot=[self screenShot];
+        destination.levelIndex=self.game.levelIndex;
+        destination.challenge=self.game.challengeActive;
         [destination setDelegate:self];
     }
 }
 
 - (void)goalWasActivated {
-    if (!self.gameOverPresented) {
+    if (!self.gameOverPresented && !self.game.calculating) {
         [self.selectedGameView setNeedsDisplay];
         [self.highlightGameView setNeedsDisplay];
         [self.gameView setNeedsDisplay];

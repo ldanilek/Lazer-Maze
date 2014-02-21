@@ -98,7 +98,7 @@ enum LEVELS {
             case LEVEL8:
                 name = @"Same, Same";
                 break;
-                
+            
             case LEVEL9:
                 name = @"One-way";
                 break;
@@ -108,7 +108,7 @@ enum LEVELS {
                 break;
                 
             case LEVEL11:
-                name = @"All Roads";
+                name = @"More than a minute to solve";
                 break;
                 
             case LEVEL12:

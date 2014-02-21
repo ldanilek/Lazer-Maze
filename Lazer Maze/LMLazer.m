@@ -10,9 +10,9 @@
 #import "LMLevel.h"
 #import "LMMirror.h"
 
-#define LAZER_RADIUS .2
-#define LAZER_PROTRUSION 4./32
-#define LAZER_THICKNESS 6./32
+#define LAZER_PROTRUSION .1//4./32
+#define LAZER_THICKNESS .4//6./32
+#define LAZER_RADIUS LAZER_THICKNESS/2//.2
 
 #define UNCHECKED_BOUNCE_DISTANCE 0.5/32 //this is the maximum distance between points of intersection
 

@@ -34,7 +34,7 @@
 #define NEXT_LEVEL_MESSAGE @"Next"
 #define FACEBOOK_MESSAGE @"Facebook"
 
-#define BUTTON_HEIGHT 50
+#define BUTTON_HEIGHT 40
 
 - (void)buttonPressed:(LMButtonView *)button {
     
@@ -67,8 +67,13 @@
 
 #define SIDE_PADDING 40
 #define SIDE_BETWEEN_BUTTONS 30
-#define TOP_PADDING 40
-#define TOP_BETWEEN_BUTTONS 30
+#define TOP_PADDING 10
+#define VERT_MESSAGE_TO_BUTTONS 10
+#define MESSAGE_HEIGHT 35
+#define TOP_BETWEEN_BUTTONS 10
+
+#define MESSAGE @"Level %d Beaten!"
+#define CHALLENGED_MESSAGE @"Level %d's Challenge Beaten"
 
 - (void)viewDidAppear:(BOOL)animated {
     CGFloat width = self.view.bounds.size.width;
@@ -80,7 +85,7 @@
         CGFloat buttonWidth = (width-2*SIDE_PADDING-SIDE_BETWEEN_BUTTONS)/2.;
         if (i%2) x = width-SIDE_PADDING-buttonWidth;
         if (!facebookAvailable && i==2) buttonWidth = width-2*SIDE_PADDING;
-        LMButtonView *button = [[LMButtonView alloc] initWithFrame:CGRectMake(x, TOP_PADDING+(BUTTON_HEIGHT+TOP_BETWEEN_BUTTONS)*(i/2), buttonWidth, BUTTON_HEIGHT)];
+        LMButtonView *button = [[LMButtonView alloc] initWithFrame:CGRectMake(x, TOP_PADDING+MESSAGE_HEIGHT+VERT_MESSAGE_TO_BUTTONS+(BUTTON_HEIGHT+TOP_BETWEEN_BUTTONS)*(i/2), buttonWidth, BUTTON_HEIGHT)];
         maxY=MAX(maxY, button.frame.origin.y+button.frame.size.height);
         button.text=@[PLAY_AGAIN_MESSAGE, NEXT_LEVEL_MESSAGE, SELECT_LEVEL_MESSAGE, FACEBOOK_MESSAGE][i];
         button.delegate=self;
@@ -88,6 +93,18 @@
         button.alpha=0;
         [self.view insertSubview:button belowSubview:self.screenshot];
     }
+    
+    CGFloat messageWidth = width;
+    UITextView *messageLabel = [[UITextView alloc] initWithFrame:CGRectMake(width/2-messageWidth/2, TOP_PADDING, messageWidth, MESSAGE_HEIGHT)];
+    messageLabel.textAlignment=NSTextAlignmentCenter;
+    messageLabel.text=[NSString stringWithFormat:(self.challenge?CHALLENGED_MESSAGE:MESSAGE), self.levelIndex];
+    messageLabel.alpha=0;
+    messageLabel.editable=NO;
+    messageLabel.selectable=NO;
+    messageLabel.backgroundColor=[UIColor clearColor];
+    messageLabel.textColor=[UIColor whiteColor];
+    messageLabel.font=[UIFont fontWithName:LAZER_MAZE_FONT size:20];
+    [self.view addSubview:messageLabel];
     
     CGRect frame = self.screenshot.frame;
     CGFloat freeSpace = self.view.bounds.size.height-maxY;
@@ -101,6 +118,7 @@
         for (LMButtonView *button in buttons) {
             button.alpha=1;
         }
+        messageLabel.alpha=1;
     } completion:^(BOOL complete){
         
     }];
