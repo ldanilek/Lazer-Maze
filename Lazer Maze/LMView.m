@@ -63,15 +63,16 @@
         if (self.type==DisplayHighlights) {
             CGContextSetShadowWithColor(context, CGSizeZero, 3, [color CGColor]);
         }
-        UIBezierPath *path = paths[n];
-        [color set];
-        [path fill];
         
         NSSet *strokePaths = [self.interpreter strokedPathColorsForView:self index:n];
         for (NSArray *strokePath in strokePaths) {
             [strokePath[1] setStroke];
             [strokePath[0] stroke];
         }
+        
+        UIBezierPath *path = paths[n];
+        [color set];
+        [path fill];
         
         NSString *identifier = [self.interpreter identifierForIndex:n forView:self];
         if (identifier) {

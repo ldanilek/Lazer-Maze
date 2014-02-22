@@ -895,6 +895,7 @@
         destination.completedGameScreenshot=[self screenShot];
         destination.levelIndex=self.game.levelIndex;
         destination.challenge=self.game.challengeActive;
+        destination.nextLevelExists=[self.game nextLevelExists];
         [destination setDelegate:self];
     }
 }

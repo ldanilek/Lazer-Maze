@@ -22,6 +22,7 @@
 //designated initializer is init
 
 - (BOOL)gameComplete;
+- (BOOL)nextLevelExists;
 
 @property (strong, nonatomic) LMLevel *level;
 @property (nonatomic) LMLevelType levelType;//set this before setting level index

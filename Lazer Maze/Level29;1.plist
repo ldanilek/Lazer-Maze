@@ -2,10 +2,22 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>Surround</key>
+	<true/>
+	<key>Goals</key>
+	<array>
+		<string>0,0,green</string>
+		<string>9,8,blue</string>
+		<string>3,1,red</string>
+		<string>8,8,red</string>
+		<string>0,1,blue</string>
+	</array>
 	<key>Mirrors</key>
 	<array>
 		<string>4,7,top-bottom,green</string>
 		<string>4,6,bottom-top,yellow</string>
+		<string>9,11,bottom-top,green</string>
+		<string>3,2,top-bottom,yellow</string>
 	</array>
 	<key>Buttons</key>
 	<array>
@@ -13,6 +25,12 @@
 		<string>2,10,top,yellow,2</string>
 		<string>0,9,left,yellow,5</string>
 		<string>3,9,right,green,4</string>
+		<string>4,10,bottom,green,7</string>
+		<string>4,2,top,yellow,6</string>
+		<string>5,6,top,green,8</string>
+		<string>9,9,top,yellow,8</string>
+		<string>0,2,top,yellow,9</string>
+		<string>1,2,left,green,9</string>
 	</array>
 	<key>Lazers</key>
 	<array>
@@ -22,6 +40,10 @@
 		<string>2,9,right,green</string>
 		<string>0,7,right,green</string>
 		<string>0,6,right,yellow</string>
+		<string>4,11,right,yellow</string>
+		<string>3,5,up,green</string>
+		<string>8,0,left,white</string>
+		<string>9,1,down,white</string>
 	</array>
 	<key>Walls</key>
 	<array>
@@ -42,7 +64,7 @@
 		<string>3,8,right</string>
 		<string>3,9,right</string>
 		<string>4,11,bottom</string>
-		<string>4,11,right</string>
+		<string>4,11,top</string>
 		<string>4,10,right</string>
 		<string>4,9,right</string>
 		<string>4,8,right</string>
@@ -61,6 +83,39 @@
 		<string>2,6,top</string>
 		<string>1,6,top</string>
 		<string>0,6,top</string>
+		<string>5,11,bottom</string>
+		<string>6,11,bottom</string>
+		<string>6,11,top</string>
+		<string>7,11,bottom</string>
+		<string>7,11,top</string>
+		<string>8,11,bottom</string>
+		<string>8,11,top</string>
+		<string>9,11,bottom</string>
+		<string>9,11,right</string>
+		<string>9,10,right</string>
+		<string>9,10,left</string>
+		<string>9,9,right</string>
+		<string>9,9,left</string>
+		<string>9,9,top</string>
+		<string>5,10,right</string>
+		<string>5,9,right</string>
+		<string>5,8,right</string>
+		<string>5,7,right</string>
+		<string>5,6,right</string>
+		<string>5,6,top</string>
+		<string>3,4,left</string>
+		<string>3,3,left</string>
+		<string>3,2,top</string>
+		<string>2,2,bottom</string>
+		<string>2,2,top</string>
+		<string>1,2,bottom</string>
+		<string>1,2,top</string>
+		<string>1,2,left</string>
+		<string>0,2,top</string>
+		<string>2,5,top</string>
+		<string>1,5,top</string>
+		<string>0,4,right</string>
+		<string>0,3,right</string>
 	</array>
 </dict>
 </plist>

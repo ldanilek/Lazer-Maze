@@ -20,6 +20,14 @@
 
 @implementation LMGame
 
+- (BOOL)nextLevelExists {
+    if (self.levelType==LMLevelClear) {
+        return self.levelIndex<MAX_CLEAR_LEVEL;
+    } else {
+        return self.levelIndex<MAX_LEVEL;
+    }
+}
+
 @synthesize calculating=_calculating;
 
 - (NSSet *)lazersPoweringObject:(LMObject *)object {

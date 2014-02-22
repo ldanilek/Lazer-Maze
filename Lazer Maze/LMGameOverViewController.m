@@ -84,7 +84,8 @@
         CGFloat x = SIDE_PADDING;
         CGFloat buttonWidth = (width-2*SIDE_PADDING-SIDE_BETWEEN_BUTTONS)/2.;
         if (i%2) x = width-SIDE_PADDING-buttonWidth;
-        if (!facebookAvailable && i==2) buttonWidth = width-2*SIDE_PADDING;
+        if (!self.nextLevelExists && i==1) x=width+20;//out of the way
+        if ((!facebookAvailable && i==2) || (!self.nextLevelExists && i==0)) buttonWidth = width-2*SIDE_PADDING;
         LMButtonView *button = [[LMButtonView alloc] initWithFrame:CGRectMake(x, TOP_PADDING+MESSAGE_HEIGHT+VERT_MESSAGE_TO_BUTTONS+(BUTTON_HEIGHT+TOP_BETWEEN_BUTTONS)*(i/2), buttonWidth, BUTTON_HEIGHT)];
         maxY=MAX(maxY, button.frame.origin.y+button.frame.size.height);
         button.text=@[PLAY_AGAIN_MESSAGE, NEXT_LEVEL_MESSAGE, SELECT_LEVEL_MESSAGE, FACEBOOK_MESSAGE][i];

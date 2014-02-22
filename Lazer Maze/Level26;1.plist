@@ -8,20 +8,24 @@
 	</array>
 	<key>Goals</key>
 	<array>
-		<string>0,0,red</string>
+		<string>7,5,blue</string>
+		<string>7,4,red</string>
+		<string>7,3,red</string>
 	</array>
 	<key>Name</key>
-	<string>Clear and Reflective Windows</string>
+	<string>Flashlight</string>
 	<key>Lazers</key>
 	<array>
 		<string>4,2,up,red</string>
-		<string>2,5,down,white</string>
+		<string>0,5,up,white</string>
 	</array>
 	<key>Walls</key>
 	<array>
-		<string>3,4,bottom,green,window</string>
-		<string>4,4,bottom,blue,tintedwindow</string>
-		<string>2,4,bottom,red,shiny</string>
+		<string>4,5,bottom</string>
+		<string>3,5,bottom</string>
+		<string>2,5,bottom</string>
+		<string>1,5,bottom</string>
+		<string>0,5,bottom</string>
 	</array>
 </dict>
 </plist>

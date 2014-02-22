@@ -81,6 +81,7 @@
 		9BDBAA1117C7C8590083B4BA /* LazerMazeAppIconIPad.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BDBAA1017C7C8590083B4BA /* LazerMazeAppIconIPad.png */; };
 		9BDED40B18B5AFC4006D927E /* Level10;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED40A18B5AFC4006D927E /* Level10;1.plist */; };
 		9BDED40D18B7B2D0006D927E /* Level23;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED40C18B7B2D0006D927E /* Level23;1.plist */; };
+		9BDED40F18B84F5F006D927E /* Level31;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED40E18B84F5F006D927E /* Level31;1.plist */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -194,6 +195,7 @@
 		9BDBAA1017C7C8590083B4BA /* LazerMazeAppIconIPad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LazerMazeAppIconIPad.png; sourceTree = "<group>"; };
 		9BDED40A18B5AFC4006D927E /* Level10;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level10;1.plist"; sourceTree = "<group>"; };
 		9BDED40C18B7B2D0006D927E /* Level23;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level23;1.plist"; sourceTree = "<group>"; };
+		9BDED40E18B84F5F006D927E /* Level31;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level31;1.plist"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -393,6 +395,7 @@
 				9B1A6309188B1C4E007CB813 /* Level27;1.plist */,
 				9B964AD2189A13C800FDBB42 /* Level29;1.plist */,
 				9B964AD0189A03AC00FDBB42 /* Level30;1.plist */,
+				9BDED40E18B84F5F006D927E /* Level31;1.plist */,
 				9B1A630F188B8FC6007CB813 /* Level32;1.plist */,
 				9B1A62F518885F04007CB813 /* Level1;0.plist */,
 				9B1A6303188A11A6007CB813 /* Level2;0.plist */,
@@ -498,6 +501,7 @@
 				9B5960191683E49B0005CCBC /* MainStoryboard_iPhone.storyboard in Resources */,
 				9B1A630C188B7596007CB813 /* Level20;1.plist in Resources */,
 				9B59601C1683E49B0005CCBC /* MainStoryboard_iPad.storyboard in Resources */,
+				9BDED40F18B84F5F006D927E /* Level31;1.plist in Resources */,
 				9B4F9A9A16B8CFD2009FA96F /* README.md in Resources */,
 				9B1A62FE1888F448007CB813 /* Level8;0.plist in Resources */,
 				9B1A630A188B1C4E007CB813 /* Level27;1.plist in Resources */,

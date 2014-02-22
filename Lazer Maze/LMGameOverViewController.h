@@ -23,5 +23,6 @@
 @property (weak, nonatomic) UIImageView *screenshot;
 @property (atomic) BOOL challenge;
 @property (atomic) int levelIndex;
+@property (atomic) BOOL nextLevelExists;
 
 @end
