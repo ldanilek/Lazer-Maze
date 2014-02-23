@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Buttons</key>
+	<array>
+		<string>8,0,left,yellow,3</string>
+		<string>9,1,bottom,yellow,2</string>
+		<string>9,11,bottom,blue,4</string>
+		<string>8,11,bottom,blue,5</string>
+		<string>6,11,bottom,blue,6</string>
+		<string>5,11,bottom,blue,7</string>
+	</array>
+	<key>Walls</key>
+	<array>
+		<string>8,0,left,yellow</string>
+		<string>8,1,top-bottom,yellow</string>
+		<string>9,1,bottom,yellow</string>
+		<string>0,11,bottom,green</string>
+		<string>1,11,bottom,green</string>
+		<string>2,11,bottom,green</string>
+		<string>3,11,bottom,green</string>
+		<string>4,11,bottom,green</string>
+		<string>5,11,bottom,green</string>
+		<string>6,11,bottom,green</string>
+		<string>7,11,bottom,green</string>
+		<string>8,11,bottom,green</string>
+		<string>9,11,bottom,green</string>
+		<string>0,6,bottom,blue,shiny</string>
+		<string>1,6,bottom,blue,shiny</string>
+		<string>2,6,bottom,blue,shiny</string>
+		<string>3,6,bottom,blue,shiny</string>
+	</array>
+	<key>Goals</key>
+	<array>
+		<string>0,6,green</string>
+		<string>1,6,green</string>
+		<string>2,6,green</string>
+		<string>3,6,green</string>
+		<string>0,7,red</string>
+		<string>1,7,red</string>
+		<string>2,7,red</string>
+		<string>3,7,red</string>
+	</array>
+	<key>Lazers</key>
+	<array>
+		<string>9,1,up,red</string>
+		<string>8,0,right,red</string>
+		<string>9,2,down,white</string>
+		<string>7,0,left,white</string>
+		<string>3,11,up,blue</string>
+		<string>4,11,up,blue</string>
+		<string>5,11,up,blue</string>
+		<string>6,11,up,blue</string>
+	</array>
+	<key>Name</key>
+	<string>Global Warming</string>
+</dict>
+</plist>

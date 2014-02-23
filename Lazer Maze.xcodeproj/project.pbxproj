@@ -82,6 +82,11 @@
 		9BDED40B18B5AFC4006D927E /* Level10;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED40A18B5AFC4006D927E /* Level10;1.plist */; };
 		9BDED40D18B7B2D0006D927E /* Level23;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED40C18B7B2D0006D927E /* Level23;1.plist */; };
 		9BDED40F18B84F5F006D927E /* Level31;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED40E18B84F5F006D927E /* Level31;1.plist */; };
+		9BDED41318B9B417006D927E /* Level4;0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED41218B9B417006D927E /* Level4;0.plist */; };
+		9BDED41518BA7E43006D927E /* Level6;0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED41418BA7E43006D927E /* Level6;0.plist */; };
+		9BDED41718BA7E50006D927E /* Level7;0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED41618BA7E50006D927E /* Level7;0.plist */; };
+		9BDED41918BA7E66006D927E /* Level14;0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED41818BA7E66006D927E /* Level14;0.plist */; };
+		9BDED41B18BA7E73006D927E /* Level15;0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED41A18BA7E73006D927E /* Level15;0.plist */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -196,6 +201,11 @@
 		9BDED40A18B5AFC4006D927E /* Level10;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level10;1.plist"; sourceTree = "<group>"; };
 		9BDED40C18B7B2D0006D927E /* Level23;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level23;1.plist"; sourceTree = "<group>"; };
 		9BDED40E18B84F5F006D927E /* Level31;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level31;1.plist"; sourceTree = "<group>"; };
+		9BDED41218B9B417006D927E /* Level4;0.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level4;0.plist"; sourceTree = "<group>"; };
+		9BDED41418BA7E43006D927E /* Level6;0.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level6;0.plist"; sourceTree = "<group>"; };
+		9BDED41618BA7E50006D927E /* Level7;0.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level7;0.plist"; sourceTree = "<group>"; };
+		9BDED41818BA7E66006D927E /* Level14;0.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level14;0.plist"; sourceTree = "<group>"; };
+		9BDED41A18BA7E73006D927E /* Level15;0.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level15;0.plist"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -400,13 +410,18 @@
 				9B1A62F518885F04007CB813 /* Level1;0.plist */,
 				9B1A6303188A11A6007CB813 /* Level2;0.plist */,
 				9B1A6307188A1CC7007CB813 /* Level3;0.plist */,
+				9BDED41218B9B417006D927E /* Level4;0.plist */,
 				9B1A62F71888690D007CB813 /* Level5;0.plist */,
+				9BDED41418BA7E43006D927E /* Level6;0.plist */,
+				9BDED41618BA7E50006D927E /* Level7;0.plist */,
 				9B1A62FD1888F448007CB813 /* Level8;0.plist */,
 				9B1A62F91888D0EA007CB813 /* Level9;0.plist */,
 				9B1A62FB1888EA0E007CB813 /* Level10;0.plist */,
 				9B1A63011889E5D1007CB813 /* Level11;0.plist */,
 				9B1A6305188A15BB007CB813 /* Level12;0.plist */,
 				9B0BC0B11895A401005F5052 /* Level13;0.plist */,
+				9BDED41818BA7E66006D927E /* Level14;0.plist */,
+				9BDED41A18BA7E73006D927E /* Level15;0.plist */,
 				9B358BFD18A44B0D00036899 /* Level16;0.plist */,
 			);
 			name = Levels;
@@ -491,11 +506,14 @@
 				9B1A62F81888690D007CB813 /* Level5;0.plist in Resources */,
 				9B1A6300188970AD007CB813 /* Level21;1.plist in Resources */,
 				9B59600A1683E49B0005CCBC /* InfoPlist.strings in Resources */,
+				9BDED41B18BA7E73006D927E /* Level15;0.plist in Resources */,
+				9BDED41518BA7E43006D927E /* Level6;0.plist in Resources */,
 				9B0F356918AD504500A12BCC /* Level26;1.plist in Resources */,
 				9B1A63021889E5D1007CB813 /* Level11;0.plist in Resources */,
 				9B5960121683E49B0005CCBC /* Default.png in Resources */,
 				9B1A62FC1888EA0E007CB813 /* Level10;0.plist in Resources */,
 				9B964AD1189A03AC00FDBB42 /* Level30;1.plist in Resources */,
+				9BDED41318B9B417006D927E /* Level4;0.plist in Resources */,
 				9B5960141683E49B0005CCBC /* Default@2x.png in Resources */,
 				9B5960161683E49B0005CCBC /* Default-568h@2x.png in Resources */,
 				9B5960191683E49B0005CCBC /* MainStoryboard_iPhone.storyboard in Resources */,
@@ -507,7 +525,9 @@
 				9B1A630A188B1C4E007CB813 /* Level27;1.plist in Resources */,
 				9B4F9A9B16B8CFD2009FA96F /* release_notes.md in Resources */,
 				9BD9EB47173D9F2F0056A459 /* Level1;1.plist in Resources */,
+				9BDED41918BA7E66006D927E /* Level14;0.plist in Resources */,
 				9B1A6310188B8FC6007CB813 /* Level32;1.plist in Resources */,
+				9BDED41718BA7E50006D927E /* Level7;0.plist in Resources */,
 				9B1266C01742F29C00436EA1 /* Level18;1.plist in Resources */,
 				9B358BFE18A44B0D00036899 /* Level16;0.plist in Resources */,
 				9B1A62F618885F04007CB813 /* Level1;0.plist in Resources */,

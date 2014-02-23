@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Doors</key>
+	<array>
+		<string>1,0,left,top,yellow</string>
+		<string>0,1,top,left,yellow</string>
+	</array>
+	<key>Surround</key>
+	<true/>
+	<key>Goals</key>
+	<array>
+		<string>0,0,yellow</string>
+	</array>
+	<key>Walls</key>
+	<array>
+		<string>9,0,top-bottom</string>
+		<string>0,11,top-bottom</string>
+		<string>4,5,bottom-top,yellow,translucent</string>
+		<string>4,5,top,yellow</string>
+		<string>4,5,left,yellow</string>
+		<string>5,5,top,yellow</string>
+		<string>4,6,left,yellow</string>
+	</array>
+	<key>Buttons</key>
+	<array>
+		<string>4,5,top,yellow,1,d0,d1</string>
+		<string>4,5,left,yellow,1,d0,d1</string>
+		<string>9,5,right,orange,2</string>
+	</array>
+	<key>Lazers</key>
+	<array>
+		<string>9,11,left,red</string>
+		<string>3,11,left,yellow</string>
+		<string>9,10,left,orange</string>
+	</array>
+	<key>Name</key>
+	<string>Two halves make a whole</string>
+</dict>
+</plist>

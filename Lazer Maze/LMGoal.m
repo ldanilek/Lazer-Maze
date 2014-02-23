@@ -30,9 +30,6 @@
 }
 - (void)addActivation:(double)activation {
     self.activations+=activation;
-    if ([self isActivated]) {
-        [[NSNotificationCenter defaultCenter] postNotificationName:GOAL_ACTIVATED_NOTIFICATION object:self];
-    }
 }
     
 - (CGFloat)drawnRadius {

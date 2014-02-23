@@ -24,6 +24,22 @@
 		<string>8,5,top,blue</string>
 		<string>9,5,top,blue</string>
 		<string>0,4,top,blue</string>
+		<string>0,7,top,blue</string>
+		<string>1,7,top,blue</string>
+		<string>2,7,top,blue</string>
+		<string>3,7,top,blue</string>
+		<string>0,1,bottom,blue</string>
+		<string>1,1,bottom,blue</string>
+		<string>2,1,bottom,blue</string>
+		<string>3,1,bottom,blue</string>
+		<string>4,1,bottom,blue</string>
+		<string>5,1,bottom,blue</string>
+		<string>0,7,bottom,blue</string>
+		<string>5,7,bottom,blue</string>
+		<string>6,7,bottom,blue</string>
+		<string>7,7,bottom,blue</string>
+		<string>8,7,bottom,blue</string>
+		<string>7,10,bottom,blue</string>
 	</array>
 	<key>Name</key>
 	<string>Obstacle Course</string>

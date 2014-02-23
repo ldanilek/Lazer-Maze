@@ -19,6 +19,8 @@
 //Main Model Object
 @interface LMGame : NSObject <NSCopying, NSCoding, LMDoorDelegate>
 
+//when changing levels, completely delete game and start again
+
 //designated initializer is init
 
 - (BOOL)gameComplete;

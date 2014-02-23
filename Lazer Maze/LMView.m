@@ -58,6 +58,10 @@
     NSArray *pathColors = [self.interpreter pathColorsForView:self];
     NSArray *paths = pathColors[0];
     NSArray *colors = pathColors[1];
+    NSArray *strokes;
+    if (pathColors.count>2) {
+        strokes = pathColors[2];
+    }
     for (int n=0; n<paths.count; n++) {
         UIColor *color = colors[n];
         if (self.type==DisplayHighlights) {
@@ -72,7 +76,11 @@
         
         UIBezierPath *path = paths[n];
         [color set];
-        [path fill];
+        if ([strokes[n] boolValue]) {
+            [path stroke];
+        } else {
+            [path fill];
+        }
         
         NSString *identifier = [self.interpreter identifierForIndex:n forView:self];
         if (identifier) {

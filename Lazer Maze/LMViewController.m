@@ -119,6 +119,7 @@
     if ([sender superview]) { //if pressed by button on screen, not programmatically called
         [self checkpoint:@"Quit"];
     }
+    [[NSNotificationCenter defaultCenter] removeObserver:self.game];
     [[NSNotificationCenter defaultCenter] removeObserver:self];//this is necessary to make sure running games do not trigger dead games' goalActivated:, which can cause a GameOver method to be called on a dead game view controller.
     //unfortunately, there is no viewDidUnload method anymore, so I put it here, because all reversions to the menu happen through here.
     
@@ -144,6 +145,7 @@
 - (void)goToNextLevel {
     int currentLevel = self.game.levelIndex;
     LMLevelType currentType = self.game.levelType;
+    [[NSNotificationCenter defaultCenter] removeObserver:self.game];
     self.game=nil;
     [self loadLevel:currentLevel+1 type:currentType];
     [self reset];
@@ -993,8 +995,6 @@ static CGPoint centerOfRect(CGRect rect) {
     return path;
 }
 
-#define BETA_ALWAYS_SHOW_BEAM 0
-
 - (UIBezierPath *)highlightForObject:(LMObject *)object {
     UIBezierPath *path = [UIBezierPath bezierPath];
     NSArray *points = [object highlightCorners];
@@ -1034,12 +1034,15 @@ static CGPoint centerOfRect(CGRect rect) {
 }
 
 #define DASH_SIZE 1.
+#define DONT_SHOW_LAZERS 1
 
 //returns a set of @[UIBezierPaths, UIColor] to stroke
 - (NSSet *)beamsForLazer:(LMLazer *)lazer {
+#if DONT_SHOW_LAZERS
     if (self.game.levelType==LMLevelClear) {
         return nil;//no lazer beams
     }
+#endif
     NSSet *segments = lazer.beamSegments;
     NSMutableSet *paths = [NSMutableSet setWithCapacity:segments.count];
     for (LMBeamSegment *segment in segments) {
@@ -1058,11 +1061,11 @@ static CGPoint centerOfRect(CGRect rect) {
     }
     return [paths copy];
 }
-
+/*
 - (NSArray *)strokedPathColorsForView:(LMView *)view {
     NSMutableArray *paths;
     NSMutableArray *colors;
-    if (view.type==DisplaySelected && ([self.selectedObject isKindOfClass:[LMMirror class]]/* || [self.selectedObject isKindOfClass:[LMLazer class]]*/)) {//when mirror (or lazer, maybe) is selected, beams must be constantly changing
+    if (view.type==DisplaySelected && ([self.selectedObject isKindOfClass:[LMMirror class]] || [self.selectedObject isKindOfClass:[LMLazer class]])) {//when mirror (or lazer, maybe) is selected, beams must be constantly changing
         paths = [NSMutableArray array];
         colors = [NSMutableArray array];
         for (LMLazer *lazer in self.game.lazers) {
@@ -1074,13 +1077,13 @@ static CGPoint centerOfRect(CGRect rect) {
         }
     }
     return paths?@[[paths copy], [colors copy]]:nil;
-}
+}*/
 
 - (NSSet *)strokedPathColorsForView:(LMView *)view index:(int)n {
     NSMutableSet *paths = [NSMutableSet set];
     if (view.type==DisplaySelected) {
         id object = self.selectedObject;
-        [paths addObject:@[[self strokedPathForObject:self.selectedObject],[self colorForObject:object]]];
+        [paths addObject:@[[self strokedPathForObject:self.selectedObject],[self colorForObject:object]]];//crosshairs
         if ([object isKindOfClass:[LMLazer class]]) {
             NSSet *beams = [self beamsForLazer:object];
             [paths addObjectsFromArray:[beams allObjects]];
@@ -1181,17 +1184,35 @@ static CGPoint centerOfRect(CGRect rect) {
     return @[[paths copy], [colors copy]];
 }
 
-//array of two arrays, paths, and colors
+#define WINDOW_WIDTH 2.
+#define TINT_DASH_SIZE 5.
+#define REFLECT_DASH_SIZE 1.
+
+//array of three arrays, paths, colors, and stroke
 - (NSArray *)unchangingPathColors {
     NSArray *objects = [self unchangingObjects];
     NSMutableArray *paths = [NSMutableArray arrayWithCapacity:objects.count];
     NSMutableArray *colors = [NSMutableArray arrayWithCapacity:objects.count];
+    NSMutableArray *strokes = [NSMutableArray arrayWithCapacity:objects.count];
     
     for (LMObject *object in objects) {
         UIBezierPath *path = [self pathForObject:object];
         UIColor *color = [self colorForObject:object];
+        BOOL window = [object isKindOfClass:[LMWallSegment class]] && [(LMWallSegment *)object wallType]==LMWindow;
+        BOOL tintedWindow = [object isKindOfClass:[LMWallSegment class]] && [(LMWallSegment *)object wallType]==LMTintedWindow;
+        BOOL reflectiveWindow = [object isKindOfClass:[LMWallSegment class]] && [(LMWallSegment *)object wallType]==LMReflectiveWindow;
+        if (window||tintedWindow||reflectiveWindow) {
+            [path closePath];
+            [path setLineWidth:WINDOW_WIDTH];
+        }
+        if (tintedWindow||reflectiveWindow) {
+            double size = tintedWindow?TINT_DASH_SIZE:REFLECT_DASH_SIZE;
+            CGFloat dash[2] = {size, size};
+            [path setLineDash:dash count:2 phase:0];
+        }
         [paths addObject:path];
         [colors addObject:color];
+        [strokes addObject:@(window||tintedWindow||reflectiveWindow)];
     }
     
     NSArray *unmoving = [objects arrayByAddingObjectsFromArray:[self changingObjects]];
@@ -1201,10 +1222,11 @@ static CGPoint centerOfRect(CGRect rect) {
         if (path) {
             [paths addObject:path];
             [colors addObject:color];
+            [strokes addObject:@(NO)];
         }
     }
     
-    return @[[paths copy], [colors copy]];
+    return @[[paths copy], [colors copy], [strokes copy]];
 }
 
 - (NSArray *)selectedPathColors {

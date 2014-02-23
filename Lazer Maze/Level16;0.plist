@@ -9,29 +9,35 @@
 	<key>Mirrors</key>
 	<array>
 		<string>3,7,top-bottom,red</string>
-		<string>2,4,bottom-top,white</string>
+		<string>2,4,bottom-top,green</string>
 	</array>
 	<key>Walls</key>
 	<array>
 		<string>3,7,bottom</string>
+		<string>2,7,bottom,red,transparent</string>
+		<string>1,7,bottom,red,transparent</string>
+		<string>0,7,bottom,red,transparent</string>
 		<string>4,7,bottom</string>
 		<string>5,7,bottom</string>
 		<string>6,7,bottom</string>
-		<string>3,7,left</string>
 		<string>8,7,bottom</string>
 		<string>7,9,bottom</string>
 		<string>7,9,left</string>
 		<string>8,7,right</string>
 		<string>8,7,top</string>
+		<string>7,9,top,red,transparent</string>
+		<string>7,9,right,red,window</string>
+		<string>9,10,left,green,transparent</string>
+		<string>8,7,left,red,transparent</string>
 	</array>
 	<key>Buttons</key>
 	<array>
-		<string>3,7,left,blue,2</string>
+		<string>0,7,bottom,blue,2</string>
 		<string>7,9,bottom,green,1</string>
 		<string>8,7,right,blue,3</string>
 	</array>
 	<key>Name</key>
-	<string>Angletron</string>
+	<string>Red Tape</string>
 	<key>Lazers</key>
 	<array>
 		<string>3,8,right,red</string>

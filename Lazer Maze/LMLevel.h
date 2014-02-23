@@ -13,6 +13,7 @@
 #define CHALLENGE_DONT_ROTATE_MIRRORS @"Solve the level without rotating any mirrors."
 #define CHALLENGE_RIGHT_ANGLES @"Solve level with all lazers at right angles"
 #define CHALLENGE_DONT_CROSS_BEAMS @"Don't cross the beams!"
+#define CHALLENGE_FINISH_TOGETHER @"Activate all goals at the same time."
 
 #define MAX_LEVEL 32
 #define MAX_CLEAR_LEVEL 16

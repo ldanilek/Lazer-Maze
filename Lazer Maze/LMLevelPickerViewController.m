@@ -47,8 +47,8 @@
 
 #define BUTTON_COUNT_HORIZ 4
 #define BUTTON_COUNT_VERT 4
-#define BUTTON_WIDTH 40
-#define BUTTON_HEIGHT 50
+#define BUTTON_WIDTH 50
+#define BUTTON_HEIGHT 70
 #define TOP_PAD 92
 #define BOTTOM_PAD 30
 #define SIDE_PAD 30
@@ -90,7 +90,7 @@
                 button.delegate=self;
                 button.text=[NSString stringWithFormat:@"%d", buttonVertIndex*buttonCountHoriz+buttonHorizIndex+1+buttonsPerPage*buttonPage];
                 button.textColor=[UIColor blackColor];
-                double fontsize =15+25*(UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM());
+                double fontsize =25+15*(UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM());
                 button.font=[UIFont fontWithName:LAZER_MAZE_FONT size:fontsize];
                 if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
                     button.radius=40;

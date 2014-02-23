@@ -1127,8 +1127,12 @@ enum LEVELS {
             case LEVEL1:
                 challenge=CHALLENGE_RIGHT_ANGLES;
                 break;
+            
+            case LEVEL2:
+                challenge=CHALLENGE_FINISH_TOGETHER;
+                break;
             case LEVEL3:
-                challenge = CHALLENGE_RIGHT_ANGLES;
+                challenge = CHALLENGE_FINISH_TOGETHER;//CHALLENGE_RIGHT_ANGLES;//also possible
                 break;
                 
             case LEVEL6:

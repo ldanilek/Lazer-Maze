@@ -7,7 +7,7 @@
 	<key>Instruction Rect</key>
 	<string>{{0,0},{300,60}}</string>
 	<key>Instruction Rect iPad</key>
-	<string>{{0,0},{300,200}}</string>
+	<string>{{100,100},{300,60}}</string>
 	<key>Goals</key>
 	<array>
 		<string>7,11,red</string>

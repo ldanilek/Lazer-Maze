@@ -18,7 +18,20 @@
 
 #import "LMLevel.h"
 
+@interface LMGame ()
+
+@property (strong, nonatomic) NSMutableSet *goalsActivatedRecently;
+
+@end
+
 @implementation LMGame
+
+- (NSMutableSet *)goalsActivatedRecently {
+    if (!_goalsActivatedRecently) {
+        _goalsActivatedRecently=[NSMutableSet set];
+    }
+    return _goalsActivatedRecently;
+}
 
 - (BOOL)nextLevelExists {
     if (self.levelType==LMLevelClear) {
@@ -110,6 +123,12 @@
 }
 
 - (void)updateDueToChanges {
+    NSMutableSet *activatedGoals = [NSMutableSet set];
+    for (LMGoal *goal in self.goals) {
+        if ([goal isActivated]) {
+            [activatedGoals addObject:goal];
+        }
+    }
     for (LMLazer *lazer in self.lazers) {
         lazer.delegate=self;
         [lazer recalculateBeamSegmentsWithObjects:self.allObjects gameType:self.levelType];
@@ -124,6 +143,9 @@
                         [activatible addActivation:beamSegment.superposition];
                     }
                 }
+            }
+            if ([activatible isKindOfClass:[LMGoal class]] && [activatible isActivated] && ![activatedGoals containsObject:activatible]) {
+                [[NSNotificationCenter defaultCenter] postNotificationName:GOAL_ACTIVATED_NOTIFICATION object:activatible];
             }
         }
     }
@@ -310,9 +332,30 @@
     }
 }
 
+//all goals must be activated within this amount of time
+#define FINISH_TOGETHER_LEEWAY .4
+
+- (void)removeGoalFromRecent:(LMGoal *)goal {
+    [self.goalsActivatedRecently removeObject:goal];
+}
+
+//check challenge FINISH_TOGETHER
+- (void)goalActivated:(NSNotification *)note {
+    if ([self.challenge isEqualToString:CHALLENGE_FINISH_TOGETHER]) {
+        LMGoal *goal = note.object;
+        [self.goalsActivatedRecently addObject:goal];
+        if ([self gameComplete]) {
+            NSLog(@"goals activated recently:%@", self.goalsActivatedRecently);
+            self.challengeActive = [[self.goalsActivatedRecently copy] isEqualToSet:[self.goals set]];
+        }
+        [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(removeGoalFromRecent:) object:goal];
+        [self performSelector:@selector(removeGoalFromRecent:) withObject:goal afterDelay:FINISH_TOGETHER_LEEWAY];
+    }
+}
+
 - (id)init {
     if (self=[super init]) {
-        
+        [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(goalActivated:) name:GOAL_ACTIVATED_NOTIFICATION object:nil];
     }
     return self;
 }
@@ -368,6 +411,7 @@
     self.lazers=nil;
     self.buttons=nil;
     self.doors=nil;
+    self.goalsActivatedRecently=nil;
 }
 
 - (void)dealloc {

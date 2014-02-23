@@ -108,6 +108,8 @@
     _beamSegments=beamSegments;
 }
 
+#define LENGTH_IN_VACUUM 60
+
 //calculates a set of LMBeamSegments and stores it in beamSegments
 //uses the calculated objectsTouched to reset the activations of all objects touched
 - (void)recalculateBeamSegmentsWithObjects:(NSOrderedSet *)allObjects gameType:(int)gameType {
@@ -161,7 +163,7 @@
             abort();
         }
     } else if (gameType==LMLevelClear) {
-        beamPower = 50;
+        beamPower = LENGTH_IN_VACUUM;
     } else {
         abort();
     }
