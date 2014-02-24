@@ -119,6 +119,7 @@
     if ([sender superview]) { //if pressed by button on screen, not programmatically called
         [self checkpoint:@"Quit"];
     }
+    [NSObject cancelPreviousPerformRequestsWithTarget:self];
     [[NSNotificationCenter defaultCenter] removeObserver:self.game];
     [[NSNotificationCenter defaultCenter] removeObserver:self];//this is necessary to make sure running games do not trigger dead games' goalActivated:, which can cause a GameOver method to be called on a dead game view controller.
     //unfortunately, there is no viewDidUnload method anymore, so I put it here, because all reversions to the menu happen through here.
@@ -913,7 +914,7 @@
     }
 }
 
-#define LINE_WIDTH 2
+#define LINE_WIDTH 3
 
 - (CGPoint)screenLocation:(CGPoint)modelCoordinates {
     modelCoordinates.x*=[self unitWidth];
@@ -1260,7 +1261,7 @@ static CGPoint centerOfRect(CGRect rect) {
     abort();
 }
 
-- (NSString *)identifierForIndex:(int)index forView:(LMView *)view{//color blind string
+- (NSString *)identifierForIndex:(int)index forView:(LMView *)view point:(CGPoint *)point {//color blind string
     NSString *identifier;
     if ([LMOptions colorBlind]) {
         if (view.type==DisplayChanging) {
@@ -1268,6 +1269,9 @@ static CGPoint centerOfRect(CGRect rect) {
                 LMObject *object = [self changingObjects][index];
                 if (object.color%10==0) {
                     identifier = [NSString stringWithFormat:@"%d", object.color];
+                    if ([object respondsToSelector:@selector(drawnCenter)]) {
+                        *point = [self multipliedPoint:[(id)object drawnCenter]];
+                    }
                 }
             }
         } else if (view.type==DisplayUnchanging) {
@@ -1275,6 +1279,9 @@ static CGPoint centerOfRect(CGRect rect) {
                 LMObject *object = [self unchangingObjects][index];
                 if (object.color%10==0) {
                     identifier = [NSString stringWithFormat:@"%d", object.color];
+                }
+                if ([object respondsToSelector:@selector(drawnCenter)]) {
+                    *point = [self multipliedPoint:[(id)object drawnCenter]];
                 }
             }
         }

@@ -126,12 +126,16 @@
     }];
 }
 
+//facebook post format with %d levelIndex
+#define FACEBOOK_POST @"I just beat level %d of Lazer Maze."
+#define FACEBOOK_POST_CHALLENGE @"I just beat the challenge on level %d of Lazer Maze."
+
 //http://www.appcoda.com/ios-programming-101-integrate-twitter-and-facebook-sharing-in-ios-6/
 - (IBAction)postToFacebook:(id)sender {
     if([SLComposeViewController isAvailableForServiceType:SLServiceTypeFacebook]) {
         SLComposeViewController *controller = [SLComposeViewController composeViewControllerForServiceType:SLServiceTypeFacebook];
         
-        [controller setInitialText:@"First post from my iPhone app"];
+        [controller setInitialText:[NSString stringWithFormat:(self.challenge?FACEBOOK_POST_CHALLENGE:FACEBOOK_POST), self.levelIndex]];
         [self presentViewController:controller animated:YES completion:Nil];
     }
 }

@@ -116,10 +116,7 @@
     double startPower = self.activationPower;//when reset buttons, don't want to decrease self's power
     //reset all activated things
     int initialActivatedThingsCount = 0;
-    //NSString *initialBeams = [self.beamSegments description];
-    /*if (!self.delegate.calculating && self.color==590) {
-        NSLog(@"wait");
-    }*/
+    
     for (LMBeamSegment *initialBeamSegment in self.beamSegments) {
         NSSet *activated = [initialBeamSegment activatedObjects];
         initialActivatedThingsCount+=activated.count;
@@ -217,9 +214,6 @@
         
         for (LMObject <LMActivatibleObject> *object in activated) {
             [object addActivation:beamSegment.superposition/activated.count];
-            /*if (!self.delegate.calculating) {
-                NSLog(@"object is activated:%g", object.activations);
-            }*/
         }
         for (LMObject *objectTouched in beamSegment.endObjects) {
             if ([objectTouched isKindOfClass:[LMMirror class]] && ![beamSegment bounceOffObject:objectTouched] && self.color<objectTouched.color) {
@@ -227,17 +221,7 @@
             }
         }
     }
-    /*
-    if (!self.delegate.calculating && self.color==590 && initialActivatedThingsCount==0 && finalActivatedThingsCount==1) {
-        NSLog(@"initial beams:%@. Final Beams:%@", initialBeams, self.beamSegments);
-    }
-    if (!self.delegate.calculating && self.color==590 && initialActivatedThingsCount==1 && finalActivatedThingsCount==0) {
-        NSLog(@"initial beams:%@. Final Beams:%@", initialBeams, self.beamSegments);
-    }
-    */
-    /*if (!self.delegate.calculating && initialActivatedThingsCount!=finalActivatedThingsCount) {
-        [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_UPDATE_CHANGING object:self];
-    }*/
+    
 }
 
 - (double)activationPower {

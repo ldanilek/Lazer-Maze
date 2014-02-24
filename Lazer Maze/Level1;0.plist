@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>Instruction Rect</key>
-	<string>{{100,250},{210,130}}</string>
+	<string>{{100,200},{210,160}}</string>
 	<key>Instruction Rect iPad</key>
 	<string>{{0,0},{300,100}}</string>
 	<key>Instruction</key>

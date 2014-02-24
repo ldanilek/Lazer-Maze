@@ -30,8 +30,10 @@
 #define TIME_CHANGE_FOR_CALCULATION .01
 - (BOOL)reflectsAndTransmitsLazer:(LMLazer *)lazer {
     //can only reflect and transmit (superposition) if it is being activated by the lazer
+    //this is getting called when the door is not activated.
     if (!self.delegate.calculating && (!self.negativeFeedbackLazer||self.negativeFeedbackLazer==lazer)) {//avoid infinite recursion
-        self.delegate.calculating=YES;
+        
+        self.delegate.calculating=self;
         //store angle to reset at the end
         double storedAngle = self.angle;
         double beginningActivations = self.activations;
@@ -39,6 +41,12 @@
         [self move:TIME_CHANGE_FOR_CALCULATION];
         [self.delegate updateDueToChanges];
         NSSet *activatingLazersAfterMove = [self.delegate lazersPoweringObject:self];
+        if (![activatingLazersAfterMove containsObject:lazer]) {
+            self.angle=storedAngle;
+            [self.delegate updateDueToChanges];
+            self.delegate.calculating=nil;
+            return NO;
+        }
         double activationsAfterMove = self.activations;
         [self move:TIME_CHANGE_FOR_CALCULATION];
         [self.delegate updateDueToChanges];
@@ -47,11 +55,11 @@
         BOOL superposition = beginningActivations==activationsAfterMoveBack && beginningActivations!=activationsAfterMove;
         if (superposition) {
             NSSet *nowPowering = [self.delegate lazersPoweringObject:self];
-            superposition = [activatingLazersAfterMove containsObject:lazer]!=[nowPowering containsObject:lazer];//the lazer parameter must be activating the door in one frame but not the other
+            superposition = ![nowPowering containsObject:lazer];//the lazer parameter must be activating the door in one frame but not the other
         }
         self.angle=storedAngle;
         [self.delegate updateDueToChanges];
-        self.delegate.calculating=NO;
+        self.delegate.calculating=nil;
         
         if (superposition) {
             self.negativeFeedbackLazer=lazer;
@@ -60,8 +68,12 @@
         }
         
         return superposition;
-    } else {
+    } else if (self.delegate.calculating==self) {
         return NO;
+    } else if (self.delegate.calculating) {//calculating, but not me. don't recalculate, just go with what I know
+        return [self.negativeFeedbackLazer isEqual:lazer];
+    } else {
+        return NO;//huh? what goes here?
     }
 }
 
@@ -73,6 +85,10 @@
 
 - (void)setActivations:(double)activations {
     if (activations>=0) {
+        if (!self.delegate.calculating) {
+            NSLog(@"setActivations:%g", activations);
+        }
+        
         _activations=activations;
     }
 }
@@ -132,6 +148,9 @@
     self.angle+=angleChange;
     if (self.angle>self.maxAngle) self.angle=self.maxAngle;
     if (self.angle<self.minAngle) self.angle=self.minAngle;
+    if (!self.delegate.calculating && oldAngle!=self.angle) {
+        NSLog(@"uh oh");
+    }
     return oldAngle!=self.angle;
 }
 

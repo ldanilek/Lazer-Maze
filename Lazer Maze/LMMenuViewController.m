@@ -31,7 +31,7 @@
 #define OPTIONS_TITLE @"Options"
 #define HOW_TO_PLAY_TITLE @"How To Play"
 #define ABOUT_PHYSICS_TITLE @"About the Physics"
-#define CLEAR_LEVELS_SELECT_TITLE @"Clear as space"
+#define CLEAR_LEVELS_SELECT_TITLE @"Vacuum"
 
 - (void)buttonPressed:(LMButtonView *)button {
     if ([button.text isEqualToString:LEVEL_SELECT_TITLE]) {

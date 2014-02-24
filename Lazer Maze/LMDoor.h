@@ -8,11 +8,12 @@
 
 #import "LMObject.h"
 
+@class LMDoor;
 //this protocol is so the door can tell the game to move everything
 @protocol LMDoorDelegate <NSObject>
 
 - (void)updateDueToChanges;//this must be called directly to do calculations with the results
-@property BOOL calculating;//do not update UI
+@property LMDoor *calculating;//do not update UI.
 - (NSSet *)lazersPoweringObject:(LMObject *)object;
 
 @end

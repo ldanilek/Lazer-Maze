@@ -81,24 +81,24 @@
         } else {
             [path fill];
         }
-        
-        NSString *identifier = [self.interpreter identifierForIndex:n forView:self];
+    }
+    //do this next because color blind identifier should be above the paths
+    for (int n=0; n<paths.count; n++) {
+        UIBezierPath *path = paths[n];
+        CGPoint centerPt;
+        NSString *identifier = [self.interpreter identifierForIndex:n forView:self point:&centerPt];
         if (identifier) {
             int fontSize = UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad ? 20:10;
-            /*UILabel *label = [[UILabel alloc] initWithFrame:[path bounds]];
-            label.font=[UIFont systemFontOfSize:fontSize];
-            label.backgroundColor=[UIColor clearColor];
-            label.textColor=[UIColor whiteColor];
-            label.minimumScaleFactor=.1;
-            label.text = identifier;
-            [self addSubview:label];*/
+            if (path.bounds.origin.x<5000) {//this might be infinite
+                centerPt=path.bounds.origin;
+            } else {
+                NSLog(@"huh");
+            }
             [[UIColor whiteColor] set];
-            [identifier drawAtPoint:path.bounds.origin withFont:[UIFont systemFontOfSize:fontSize]];
+            [identifier drawAtPoint:centerPt withFont:[UIFont systemFontOfSize:fontSize]];
         }
     }
     
-    
-        
     self.hasDrawn=YES;
 }
 
