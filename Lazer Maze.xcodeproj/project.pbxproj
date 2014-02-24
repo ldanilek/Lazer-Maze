@@ -71,14 +71,14 @@
 		9B964AD3189A13C800FDBB42 /* Level29;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9B964AD2189A13C800FDBB42 /* Level29;1.plist */; };
 		9B964AD5189B0AA700FDBB42 /* Level25;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9B964AD4189B0AA700FDBB42 /* Level25;1.plist */; };
 		9B9CE1E018A6C247008BD2E6 /* LMPortal.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B9CE1DF18A6C247008BD2E6 /* LMPortal.m */; };
+		9BAAF57C18BAE40A0067A455 /* LazerMazeAppIconIPadLowRes.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAAF57B18BAE40A0067A455 /* LazerMazeAppIconIPadLowRes.png */; };
+		9BAAF58018BAE5AE0067A455 /* LazerMazeAppIconIPad.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAAF57F18BAE5AE0067A455 /* LazerMazeAppIconIPad.png */; };
+		9BAAF58218BAE5B60067A455 /* LazerMazeAppIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAAF58118BAE5B60067A455 /* LazerMazeAppIcon.png */; };
+		9BAAF58418BAE6320067A455 /* LazerMazeAppIconLowRes.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAAF58318BAE6320067A455 /* LazerMazeAppIconLowRes.png */; };
 		9BCDB11D16B874DF00C4385F /* LMMenuViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BCDB11C16B874DF00C4385F /* LMMenuViewController.m */; };
 		9BCDB12016B8755000C4385F /* LMLevelPickerViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BCDB11F16B8755000C4385F /* LMLevelPickerViewController.m */; };
 		9BCDB12316B879A900C4385F /* LMLevel.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BCDB12216B879A900C4385F /* LMLevel.m */; };
 		9BD9EB47173D9F2F0056A459 /* Level1;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BD9EB46173D9F2F0056A459 /* Level1;1.plist */; };
-		9BDBAA0B17C7C83C0083B4BA /* LazerMazeAppIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BDBAA0A17C7C83C0083B4BA /* LazerMazeAppIcon.png */; };
-		9BDBAA0D17C7C8420083B4BA /* LazerMazeAppIconLowRes.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BDBAA0C17C7C8420083B4BA /* LazerMazeAppIconLowRes.png */; };
-		9BDBAA0F17C7C84E0083B4BA /* LazerMazeAppIconIPadLowRes.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BDBAA0E17C7C84E0083B4BA /* LazerMazeAppIconIPadLowRes.png */; };
-		9BDBAA1117C7C8590083B4BA /* LazerMazeAppIconIPad.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BDBAA1017C7C8590083B4BA /* LazerMazeAppIconIPad.png */; };
 		9BDED40B18B5AFC4006D927E /* Level10;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED40A18B5AFC4006D927E /* Level10;1.plist */; };
 		9BDED40D18B7B2D0006D927E /* Level23;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED40C18B7B2D0006D927E /* Level23;1.plist */; };
 		9BDED40F18B84F5F006D927E /* Level31;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED40E18B84F5F006D927E /* Level31;1.plist */; };
@@ -187,6 +187,10 @@
 		9B964AD4189B0AA700FDBB42 /* Level25;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level25;1.plist"; sourceTree = "<group>"; };
 		9B9CE1DE18A6C247008BD2E6 /* LMPortal.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMPortal.h; sourceTree = "<group>"; };
 		9B9CE1DF18A6C247008BD2E6 /* LMPortal.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMPortal.m; sourceTree = "<group>"; };
+		9BAAF57B18BAE40A0067A455 /* LazerMazeAppIconIPadLowRes.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LazerMazeAppIconIPadLowRes.png; sourceTree = "<group>"; };
+		9BAAF57F18BAE5AE0067A455 /* LazerMazeAppIconIPad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LazerMazeAppIconIPad.png; sourceTree = "<group>"; };
+		9BAAF58118BAE5B60067A455 /* LazerMazeAppIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LazerMazeAppIcon.png; sourceTree = "<group>"; };
+		9BAAF58318BAE6320067A455 /* LazerMazeAppIconLowRes.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LazerMazeAppIconLowRes.png; sourceTree = "<group>"; };
 		9BCDB11B16B874DF00C4385F /* LMMenuViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMMenuViewController.h; sourceTree = "<group>"; };
 		9BCDB11C16B874DF00C4385F /* LMMenuViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMMenuViewController.m; sourceTree = "<group>"; };
 		9BCDB11E16B8755000C4385F /* LMLevelPickerViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMLevelPickerViewController.h; sourceTree = "<group>"; };
@@ -194,10 +198,6 @@
 		9BCDB12116B879A900C4385F /* LMLevel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMLevel.h; sourceTree = "<group>"; };
 		9BCDB12216B879A900C4385F /* LMLevel.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMLevel.m; sourceTree = "<group>"; };
 		9BD9EB46173D9F2F0056A459 /* Level1;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level1;1.plist"; sourceTree = "<group>"; };
-		9BDBAA0A17C7C83C0083B4BA /* LazerMazeAppIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LazerMazeAppIcon.png; sourceTree = "<group>"; };
-		9BDBAA0C17C7C8420083B4BA /* LazerMazeAppIconLowRes.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LazerMazeAppIconLowRes.png; sourceTree = "<group>"; };
-		9BDBAA0E17C7C84E0083B4BA /* LazerMazeAppIconIPadLowRes.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LazerMazeAppIconIPadLowRes.png; sourceTree = "<group>"; };
-		9BDBAA1017C7C8590083B4BA /* LazerMazeAppIconIPad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LazerMazeAppIconIPad.png; sourceTree = "<group>"; };
 		9BDED40A18B5AFC4006D927E /* Level10;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level10;1.plist"; sourceTree = "<group>"; };
 		9BDED40C18B7B2D0006D927E /* Level23;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level23;1.plist"; sourceTree = "<group>"; };
 		9BDED40E18B84F5F006D927E /* Level31;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level31;1.plist"; sourceTree = "<group>"; };
@@ -250,10 +250,10 @@
 		9B595FF01683E49B0005CCBC = {
 			isa = PBXGroup;
 			children = (
-				9BDBAA1017C7C8590083B4BA /* LazerMazeAppIconIPad.png */,
-				9BDBAA0E17C7C84E0083B4BA /* LazerMazeAppIconIPadLowRes.png */,
-				9BDBAA0C17C7C8420083B4BA /* LazerMazeAppIconLowRes.png */,
-				9BDBAA0A17C7C83C0083B4BA /* LazerMazeAppIcon.png */,
+				9BAAF57F18BAE5AE0067A455 /* LazerMazeAppIconIPad.png */,
+				9BAAF57B18BAE40A0067A455 /* LazerMazeAppIconIPadLowRes.png */,
+				9BAAF58318BAE6320067A455 /* LazerMazeAppIconLowRes.png */,
+				9BAAF58118BAE5B60067A455 /* LazerMazeAppIcon.png */,
 				9B5960051683E49B0005CCBC /* Lazer Maze */,
 				9B59602C1683E49B0005CCBC /* Lazer MazeTests */,
 				9B595FFE1683E49B0005CCBC /* Frameworks */,
@@ -513,6 +513,8 @@
 				9B5960121683E49B0005CCBC /* Default.png in Resources */,
 				9B1A62FC1888EA0E007CB813 /* Level10;0.plist in Resources */,
 				9B964AD1189A03AC00FDBB42 /* Level30;1.plist in Resources */,
+				9BAAF57C18BAE40A0067A455 /* LazerMazeAppIconIPadLowRes.png in Resources */,
+				9BAAF58418BAE6320067A455 /* LazerMazeAppIconLowRes.png in Resources */,
 				9BDED41318B9B417006D927E /* Level4;0.plist in Resources */,
 				9B5960141683E49B0005CCBC /* Default@2x.png in Resources */,
 				9B5960161683E49B0005CCBC /* Default-568h@2x.png in Resources */,
@@ -532,18 +534,16 @@
 				9B358BFE18A44B0D00036899 /* Level16;0.plist in Resources */,
 				9B1A62F618885F04007CB813 /* Level1;0.plist in Resources */,
 				9B0BC0B21895A401005F5052 /* Level13;0.plist in Resources */,
+				9BAAF58018BAE5AE0067A455 /* LazerMazeAppIconIPad.png in Resources */,
 				9BDED40D18B7B2D0006D927E /* Level23;1.plist in Resources */,
+				9BAAF58218BAE5B60067A455 /* LazerMazeAppIcon.png in Resources */,
 				9B4A120C177898C9001E03BD /* Level19;1.plist in Resources */,
 				9B1A6304188A11A6007CB813 /* Level2;0.plist in Resources */,
 				9B5077C4177B51AE004FB5C2 /* Level3;1.plist in Resources */,
 				9B518C9A177BD66D00F3CD29 /* Level24;1.plist in Resources */,
 				9B1A6308188A1CC7007CB813 /* Level3;0.plist in Resources */,
-				9BDBAA0B17C7C83C0083B4BA /* LazerMazeAppIcon.png in Resources */,
 				9B1A630E188B8CC0007CB813 /* Level22;1.plist in Resources */,
-				9BDBAA0D17C7C8420083B4BA /* LazerMazeAppIconLowRes.png in Resources */,
 				9B1A62FA1888D0EA007CB813 /* Level9;0.plist in Resources */,
-				9BDBAA0F17C7C84E0083B4BA /* LazerMazeAppIconIPadLowRes.png in Resources */,
-				9BDBAA1117C7C8590083B4BA /* LazerMazeAppIconIPad.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

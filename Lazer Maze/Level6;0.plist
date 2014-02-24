@@ -13,7 +13,7 @@
 		<string>8,8,right,blue,2,d1</string>
 	</array>
 	<key>Name</key>
-	<string></string>
+	<string>Primary Colors</string>
 	<key>Walls</key>
 	<array>
 		<string>4,4,top</string>
@@ -22,9 +22,6 @@
 		<string>1,8,top</string>
 		<string>1,8,left</string>
 		<string>8,8,top,red,transparent</string>
-		<string>4,8,top,blue,transparent</string>
-		<string>3,8,top,blue,transparent</string>
-		<string>5,8,top,blue,transparent</string>
 		<string>1,9,right</string>
 	</array>
 	<key>Goals</key>
