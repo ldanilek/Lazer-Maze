@@ -39,6 +39,9 @@
 		<string>8,4,right</string>
 		<string>8,5,right</string>
 		<string>8,6,right</string>
+		<string>5,8,left,blue,transparent</string>
+		<string>5,7,left,blue,transparent</string>
+		<string>5,6,left,blue,transparent</string>
 	</array>
 </dict>
 </plist>

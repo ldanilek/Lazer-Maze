@@ -29,6 +29,7 @@
 		<string>7,9,right,red,window</string>
 		<string>9,10,left,green,transparent</string>
 		<string>8,7,left,red,transparent</string>
+		<string>7,8,left,green,transparent</string>
 	</array>
 	<key>Buttons</key>
 	<array>
