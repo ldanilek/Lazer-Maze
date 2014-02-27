@@ -14,6 +14,9 @@
 + (BOOL)setColorBlind:(BOOL)colorBlind;
 + (BOOL)resetProgress;
 + (BOOL)unlockLevels;
-+ (BOOL)halfRotating;
+
+//quick rotate makes deselect after rotate immediate and makes the lazer always point towards the finger.
++ (BOOL)quickRotate;
++ (BOOL)setQuickRotate:(BOOL)quickRotate;
 
 @end

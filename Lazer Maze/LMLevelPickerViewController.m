@@ -123,13 +123,17 @@
     [self.scrollView scrollRectToVisible:CGRectMake(self.view.bounds.size.width*self.pager.currentPage, 0, self.view.bounds.size.width, self.view.bounds.size.height) animated:YES];
 }
 
+#define ALPHA_UNAVAILABLE .4
+
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
     for (LMButtonView *button in self.scrollView.subviews) {
         if ([button isKindOfClass:[LMButtonView class]]&&![button.text isEqualToString:@"Menu"]) {
             BOOL available = [LMLevel completedLevel:[[button text] intValue]-1 type:self.levelType];
             [button setUserInteractionEnabled:available];
-            button.alpha=1-ABS(1-available);
+            //linear between (0,alpha) and (1,1)
+            //f(x) = (1-alpha)*x + alpha
+            button.alpha=(1-ALPHA_UNAVAILABLE)*available + ALPHA_UNAVAILABLE;
             BOOL challengeComplete = [LMLevel completedChallengeForLevel:[[button text] intValue] type:self.levelType];
             if (challengeComplete) {
                 button.starColor=[UIColor yellowColor];

@@ -12,6 +12,12 @@
 
 @property (weak, nonatomic) IBOutlet UISwitch *colorBlind;
 - (IBAction)colorBlindChanged:(id)sender;
+- (IBAction)colorBlindInfo:(id)sender;
+
+@property (weak, nonatomic) IBOutlet UISwitch *quickRotation;
+- (IBAction)quickRotation:(UISwitch *)sender;
+- (IBAction)quickRotationInfo:(id)sender;
+
 - (IBAction)menu:(id)sender;
 - (IBAction)resetProgress:(id)sender;
 @property (weak, nonatomic) IBOutlet UIView *resetProgressButton;

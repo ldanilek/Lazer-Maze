@@ -13,7 +13,7 @@
 		9B17912D1698BAD80044E375 /* LMGoal.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B17912C1698BAD80044E375 /* LMGoal.m */; };
 		9B1A62F618885F04007CB813 /* Level1;0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9B1A62F518885F04007CB813 /* Level1;0.plist */; };
 		9B1A62F81888690D007CB813 /* Level5;0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9B1A62F71888690D007CB813 /* Level5;0.plist */; };
-		9B1A62FA1888D0EA007CB813 /* Level9;0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9B1A62F91888D0EA007CB813 /* Level9;0.plist */; };
+		9B1A62FA1888D0EA007CB813 /* Level4;0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9B1A62F91888D0EA007CB813 /* Level4;0.plist */; };
 		9B1A62FC1888EA0E007CB813 /* Level10;0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9B1A62FB1888EA0E007CB813 /* Level10;0.plist */; };
 		9B1A62FE1888F448007CB813 /* Level8;0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9B1A62FD1888F448007CB813 /* Level8;0.plist */; };
 		9B1A6300188970AD007CB813 /* Level21;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9B1A62FF188970AD007CB813 /* Level21;1.plist */; };
@@ -78,11 +78,12 @@
 		9BCDB11D16B874DF00C4385F /* LMMenuViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BCDB11C16B874DF00C4385F /* LMMenuViewController.m */; };
 		9BCDB12016B8755000C4385F /* LMLevelPickerViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BCDB11F16B8755000C4385F /* LMLevelPickerViewController.m */; };
 		9BCDB12316B879A900C4385F /* LMLevel.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BCDB12216B879A900C4385F /* LMLevel.m */; };
+		9BD1770818BE95FA00BA48C4 /* LMOptionsInfoViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BD1770718BE95FA00BA48C4 /* LMOptionsInfoViewController.m */; };
 		9BD9EB47173D9F2F0056A459 /* Level1;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BD9EB46173D9F2F0056A459 /* Level1;1.plist */; };
 		9BDED40B18B5AFC4006D927E /* Level10;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED40A18B5AFC4006D927E /* Level10;1.plist */; };
 		9BDED40D18B7B2D0006D927E /* Level23;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED40C18B7B2D0006D927E /* Level23;1.plist */; };
 		9BDED40F18B84F5F006D927E /* Level31;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED40E18B84F5F006D927E /* Level31;1.plist */; };
-		9BDED41318B9B417006D927E /* Level4;0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED41218B9B417006D927E /* Level4;0.plist */; };
+		9BDED41318B9B417006D927E /* Level9;01.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED41218B9B417006D927E /* Level9;01.plist */; };
 		9BDED41518BA7E43006D927E /* Level6;0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED41418BA7E43006D927E /* Level6;0.plist */; };
 		9BDED41718BA7E50006D927E /* Level7;0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED41618BA7E50006D927E /* Level7;0.plist */; };
 		9BDED41918BA7E66006D927E /* Level14;0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED41818BA7E66006D927E /* Level14;0.plist */; };
@@ -107,7 +108,7 @@
 		9B17912C1698BAD80044E375 /* LMGoal.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMGoal.m; sourceTree = "<group>"; };
 		9B1A62F518885F04007CB813 /* Level1;0.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level1;0.plist"; sourceTree = "<group>"; };
 		9B1A62F71888690D007CB813 /* Level5;0.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level5;0.plist"; sourceTree = "<group>"; };
-		9B1A62F91888D0EA007CB813 /* Level9;0.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level9;0.plist"; sourceTree = "<group>"; };
+		9B1A62F91888D0EA007CB813 /* Level4;0.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level4;0.plist"; sourceTree = "<group>"; };
 		9B1A62FB1888EA0E007CB813 /* Level10;0.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level10;0.plist"; sourceTree = "<group>"; };
 		9B1A62FD1888F448007CB813 /* Level8;0.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level8;0.plist"; sourceTree = "<group>"; };
 		9B1A62FF188970AD007CB813 /* Level21;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level21;1.plist"; sourceTree = "<group>"; };
@@ -197,11 +198,13 @@
 		9BCDB11F16B8755000C4385F /* LMLevelPickerViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMLevelPickerViewController.m; sourceTree = "<group>"; };
 		9BCDB12116B879A900C4385F /* LMLevel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMLevel.h; sourceTree = "<group>"; };
 		9BCDB12216B879A900C4385F /* LMLevel.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMLevel.m; sourceTree = "<group>"; };
+		9BD1770618BE95FA00BA48C4 /* LMOptionsInfoViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMOptionsInfoViewController.h; sourceTree = "<group>"; };
+		9BD1770718BE95FA00BA48C4 /* LMOptionsInfoViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMOptionsInfoViewController.m; sourceTree = "<group>"; };
 		9BD9EB46173D9F2F0056A459 /* Level1;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level1;1.plist"; sourceTree = "<group>"; };
 		9BDED40A18B5AFC4006D927E /* Level10;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level10;1.plist"; sourceTree = "<group>"; };
 		9BDED40C18B7B2D0006D927E /* Level23;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level23;1.plist"; sourceTree = "<group>"; };
 		9BDED40E18B84F5F006D927E /* Level31;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level31;1.plist"; sourceTree = "<group>"; };
-		9BDED41218B9B417006D927E /* Level4;0.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level4;0.plist"; sourceTree = "<group>"; };
+		9BDED41218B9B417006D927E /* Level9;01.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level9;01.plist"; sourceTree = "<group>"; };
 		9BDED41418BA7E43006D927E /* Level6;0.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level6;0.plist"; sourceTree = "<group>"; };
 		9BDED41618BA7E50006D927E /* Level7;0.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level7;0.plist"; sourceTree = "<group>"; };
 		9BDED41818BA7E66006D927E /* Level14;0.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level14;0.plist"; sourceTree = "<group>"; };
@@ -297,6 +300,8 @@
 				9B4F9A9F16B8D731009FA96F /* LMHowToViewController.m */,
 				9B7E68B2170F77C4006FFCDC /* LMOptionsViewController.h */,
 				9B7E68B3170F77C4006FFCDC /* LMOptionsViewController.m */,
+				9BD1770618BE95FA00BA48C4 /* LMOptionsInfoViewController.h */,
+				9BD1770718BE95FA00BA48C4 /* LMOptionsInfoViewController.m */,
 				9B7E68B5170F785B006FFCDC /* LMOptions.h */,
 				9B7E68B6170F785C006FFCDC /* LMOptions.m */,
 				9B3F5E7517AD7D1D0088D697 /* LMButtonView.h */,
@@ -410,12 +415,12 @@
 				9B1A62F518885F04007CB813 /* Level1;0.plist */,
 				9B1A6303188A11A6007CB813 /* Level2;0.plist */,
 				9B1A6307188A1CC7007CB813 /* Level3;0.plist */,
-				9BDED41218B9B417006D927E /* Level4;0.plist */,
+				9B1A62F91888D0EA007CB813 /* Level4;0.plist */,
 				9B1A62F71888690D007CB813 /* Level5;0.plist */,
 				9BDED41418BA7E43006D927E /* Level6;0.plist */,
 				9BDED41618BA7E50006D927E /* Level7;0.plist */,
 				9B1A62FD1888F448007CB813 /* Level8;0.plist */,
-				9B1A62F91888D0EA007CB813 /* Level9;0.plist */,
+				9BDED41218B9B417006D927E /* Level9;01.plist */,
 				9B1A62FB1888EA0E007CB813 /* Level10;0.plist */,
 				9B1A63011889E5D1007CB813 /* Level11;0.plist */,
 				9B1A6305188A15BB007CB813 /* Level12;0.plist */,
@@ -515,7 +520,7 @@
 				9B964AD1189A03AC00FDBB42 /* Level30;1.plist in Resources */,
 				9BAAF57C18BAE40A0067A455 /* LazerMazeAppIconIPadLowRes.png in Resources */,
 				9BAAF58418BAE6320067A455 /* LazerMazeAppIconLowRes.png in Resources */,
-				9BDED41318B9B417006D927E /* Level4;0.plist in Resources */,
+				9BDED41318B9B417006D927E /* Level9;01.plist in Resources */,
 				9B5960141683E49B0005CCBC /* Default@2x.png in Resources */,
 				9B5960161683E49B0005CCBC /* Default-568h@2x.png in Resources */,
 				9B5960191683E49B0005CCBC /* MainStoryboard_iPhone.storyboard in Resources */,
@@ -543,7 +548,7 @@
 				9B518C9A177BD66D00F3CD29 /* Level24;1.plist in Resources */,
 				9B1A6308188A1CC7007CB813 /* Level3;0.plist in Resources */,
 				9B1A630E188B8CC0007CB813 /* Level22;1.plist in Resources */,
-				9B1A62FA1888D0EA007CB813 /* Level9;0.plist in Resources */,
+				9B1A62FA1888D0EA007CB813 /* Level4;0.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -594,6 +599,7 @@
 				9B8E250D17B0A25C00057E3A /* NSSet+Convenience.m in Sources */,
 				9BCDB11D16B874DF00C4385F /* LMMenuViewController.m in Sources */,
 				9BCDB12016B8755000C4385F /* LMLevelPickerViewController.m in Sources */,
+				9BD1770818BE95FA00BA48C4 /* LMOptionsInfoViewController.m in Sources */,
 				9BCDB12316B879A900C4385F /* LMLevel.m in Sources */,
 				9B3D131E18AC58D200B9FC41 /* UIImage+Crop.m in Sources */,
 				9B4F9AA016B8D731009FA96F /* LMHowToViewController.m in Sources */,

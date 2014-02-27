@@ -9,12 +9,30 @@
 #import "LMOptionsViewController.h"
 #import "LMButtonView.h"
 #import "LMOptions.h"
+#import "LMOptionsInfoViewController.h"
 
 @interface LMOptionsViewController () <LMButtonDelegate>
-
+@property LMOptionType optionInfoSelected;
 @end
 
 @implementation LMOptionsViewController
+
+- (IBAction)colorBlindInfo:(id)sender {
+    self.optionInfoSelected=OptionColorblind;
+    [self performSegueWithIdentifier:@"info" sender:sender];
+}
+
+- (IBAction)quickRotationInfo:(id)sender {
+    self.optionInfoSelected=OptionQuickRotate;
+    [self performSegueWithIdentifier:@"info" sender:sender];
+}
+
+- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
+    if ([segue.identifier isEqualToString:@"info"]) {
+        LMOptionsInfoViewController *vc = segue.destinationViewController;
+        vc.optionType=self.optionInfoSelected;
+    }
+}
 
 #define RESET_TITLE @"Reset All Progress?"
 
@@ -26,6 +44,11 @@
 
 - (void)viewWillAppear:(BOOL)animated {
     self.colorBlind.on=[LMOptions colorBlind];
+    self.quickRotation.on=[LMOptions quickRotate];
+}
+
+- (IBAction)quickRotation:(UISwitch *)sender {
+    [LMOptions setQuickRotate:self.quickRotation.on];
 }
 
 - (IBAction)colorBlindChanged:(id)sender {

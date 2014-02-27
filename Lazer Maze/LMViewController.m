@@ -380,12 +380,14 @@
             }
             
             double angleDifference = endAngle-startAngle;
-            if ([LMOptions halfRotating]) {
-                angleDifference/=2;
-            }
             
             double angleBeforeRotate = self.selectedObject.angle;
-            [self.game changeAngleBy:angleDifference];
+            if ([LMOptions quickRotate] && [self.selectedObject isKindOfClass:[LMLazer class]]) {
+                [self.game changeAngleTo:endAngle];
+            } else {
+                [self.game changeAngleBy:angleDifference];
+            }
+            
             if (angleBeforeRotate!=self.selectedObject.angle) {//changed angle
                 self.firstTouch=end;
             }
@@ -402,7 +404,11 @@
         
         //if was rotating, deselect after a certain time. this is due to people's tendency to rotate and then want to drag one nearby. With moving of mirrors this is not a problem and it's common for someone to move a mirror, wait a bit, and then rotate the mirror
         if (self.rotating) {
-            [self performSelector:@selector(deselect:) withObject:self.game.selectedObject afterDelay:DESELECT_DELAY];
+            double delay = DESELECT_DELAY;
+            if ([LMOptions quickRotate]) {
+                delay=0;
+            }
+            [self performSelector:@selector(deselect:) withObject:self.game.selectedObject afterDelay:delay];
         }
         //no more moving or rotating
         self.moving=NO;

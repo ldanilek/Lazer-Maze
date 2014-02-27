@@ -2,33 +2,33 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>Buttons</key>
+	<key>Goals</key>
 	<array>
-		<string>0,7,left,blue,1</string>
+		<string>3,8,yellow</string>
 	</array>
 	<key>Walls</key>
 	<array>
-		<string>0,7,left</string>
-		<string>7,3,left</string>
-		<string>7,4,left</string>
+		<string>4,11,right</string>
+		<string>4,10,right</string>
+		<string>4,9,right</string>
+		<string>4,8,right</string>
+		<string>4,7,right</string>
+		<string>4,6,right</string>
+		<string>4,5,right</string>
+		<string>4,4,right</string>
+		<string>4,3,right</string>
+		<string>4,2,right</string>
+		<string>4,1,right</string>
 	</array>
 	<key>Mirrors</key>
 	<array>
-		<string>5,7,bottom-top,red</string>
-	</array>
-	<key>Challenge</key>
-	<string>Activate all goals at the same time.</string>
-	<key>Goals</key>
-	<array>
-		<string>7,7,orange</string>
-		<string>5,2,yellow</string>
+		<string>4,8,top-bottom,white</string>
 	</array>
 	<key>Lazers</key>
 	<array>
-		<string>2,7,right,red</string>
-		<string>7,2,down,blue</string>
+		<string>9,11,left,red</string>
 	</array>
 	<key>Name</key>
-	<string>Michelson-Morley</string>
+	<string>Protractor Not Included</string>
 </dict>
 </plist>
