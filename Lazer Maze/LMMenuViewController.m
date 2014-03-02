@@ -10,6 +10,7 @@
 #import "LMHowToViewController.h"
 #import "LMButtonView.h"
 #import "LMLevelPickerViewController.h"
+#import <GameKit/GameKit.h>
 
 @interface LMMenuViewController () <LMButtonDelegate>
 
@@ -17,13 +18,9 @@
 
 @implementation LMMenuViewController
 
-- (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
-{
-    self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
-    if (self) {
-        // Custom initialization
-    }
-    return self;
+- (void)viewDidAppear:(BOOL)animated {
+    [super viewDidAppear:animated];
+    
 }
 
 #define LEVEL_SELECT_TITLE @"Foggy"
@@ -48,8 +45,8 @@
 }
 
 - (UILabel *)titleLabel {
-    for (UIView *view in self.view.subviews) {
-        if ([view isKindOfClass:[UILabel class]]) {
+    for (UILabel *view in self.view.subviews) {
+        if ([view isKindOfClass:[UILabel class]] && [[view text] isEqualToString:@"Lazer Maze"]) {
             return (UILabel *)view;
         }
     }
@@ -66,13 +63,13 @@
     UIFont *font = [UIFont fontWithName:LAZER_MAZE_FONT size:20+10*(UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM())];
     CGFloat leftX = self.view.bounds.size.width/2-fullWidth/2;
     CGFloat buttonHeight = 50+50*(UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM());
-    CGFloat doubleButtonY = self.view.bounds.size.height*3/4-buttonHeight/2;
+    CGFloat doubleButtonY = self.view.bounds.size.height*3/4-buttonHeight/2;//double button is with options and how to play
     CGFloat bottomTitleY = [self titleLabel].bounds.size.height+[self titleLabel].bounds.origin.y;
-    CGFloat averageLevelPickerHeight = (doubleButtonY+bottomTitleY)/2;
+    //CGFloat averageLevelPickerHeight = (doubleButtonY+bottomTitleY)/2;//from top, this is the middle of the level picker button region
     CGFloat selectSpacing = (doubleButtonY-2*buttonHeight-bottomTitleY)/3;
     CGFloat doubleWidth = (self.view.bounds.size.width-2*leftX-20)/2;
     
-    LMButtonView *selectLevelButton = [[LMButtonView alloc] initWithFrame:CGRectMake(leftX, averageLevelPickerHeight-buttonHeight-selectSpacing/2, fullWidth, buttonHeight)];
+    LMButtonView *selectLevelButton = [[LMButtonView alloc] initWithFrame:CGRectMake(leftX, bottomTitleY+ selectSpacing, fullWidth, buttonHeight)];
     selectLevelButton.text = LEVEL_SELECT_TITLE;
     [self.view addSubview:selectLevelButton];
     selectLevelButton.delegate=self;
@@ -80,7 +77,16 @@
     selectLevelButton.font=font;
     selectLevelButton.buttonColor=[UIColor colorWithWhite:.5 alpha:1];
     
-    LMButtonView *clearLevelButton = [[LMButtonView alloc] initWithFrame:CGRectMake(self.view.bounds.size.width/2-fullWidth/2, averageLevelPickerHeight+selectSpacing/2, fullWidth, buttonHeight)];
+    CGFloat startHereHeight = 30;
+    UILabel *startHere = [[UILabel alloc] initWithFrame:CGRectMake(0, bottomTitleY+selectSpacing+buttonHeight/*-startHereHeight*/, self.view.bounds.size.width, startHereHeight)];
+    startHere.text=@"Start Here";
+    startHere.font=[UIFont fontWithName:LAZER_MAZE_FONT size:20];
+    [self.view addSubview:startHere];
+    startHere.textColor=[UIColor greenColor];
+    startHere.textAlignment=NSTextAlignmentCenter;
+    
+    
+    LMButtonView *clearLevelButton = [[LMButtonView alloc] initWithFrame:CGRectMake(self.view.bounds.size.width/2-fullWidth/2, bottomTitleY+buttonHeight+selectSpacing*2, fullWidth, buttonHeight)];
     clearLevelButton.text = CLEAR_LEVELS_SELECT_TITLE;
     [self.view addSubview:clearLevelButton];
     clearLevelButton.delegate=self;
@@ -115,6 +121,23 @@
     
     [super viewDidLoad];
 	// Do any additional setup after loading the view.
+    
+    //[self authenticateLocalPlayer];
+}
+
+- (void) authenticateLocalPlayer {
+    GKLocalPlayer *localPlayer = [GKLocalPlayer localPlayer];
+    __weak GKLocalPlayer *weakLocalPlayer = localPlayer;
+    localPlayer.authenticateHandler = ^(UIViewController *vc, NSError *error) {
+        if (vc) {
+            
+        } else if (weakLocalPlayer.authenticated) {
+            
+            //good. everything is connected
+        } else {
+            //not connected.
+        }
+    };
 }
 
 - (void)didReceiveMemoryWarning

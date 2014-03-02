@@ -7,6 +7,7 @@
 //
 
 #import "LMAppDelegate.h"
+#import "LMLevel.h"
 
 @implementation LMAppDelegate
 
@@ -24,7 +25,22 @@
 #endif
     application.statusBarStyle=UIStatusBarStyleDefault;
     
+    // register to observe notifications from the store
+    [[NSNotificationCenter defaultCenter]
+     addObserver: self
+     selector: @selector (storeDidChange:)
+     name: NSUbiquitousKeyValueStoreDidChangeExternallyNotification
+     object: [NSUbiquitousKeyValueStore defaultStore]];
+    
+    // get changes that might have happened while this
+    // instance of your app wasn't running
+    [[NSUbiquitousKeyValueStore defaultStore] synchronize];
+    
     return YES;
+}
+
+- (void)storeDidChange:(NSNotification *)note {
+    [LMLevel downloadFromICloud];
 }
 							
 - (void)applicationWillResignActive:(UIApplication *)application

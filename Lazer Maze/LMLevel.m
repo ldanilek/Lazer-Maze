@@ -1288,6 +1288,20 @@ enum LEVELS {
     return self;
 }
 
++ (int)numberOfLevelsCompletedWithType:(LMLevelType)type {
+    int max = MAX_LEVEL;
+    if (type==LMLevelClear) {
+        max=MAX_CLEAR_LEVEL;
+    }
+    int count = 0;
+    for (int i=1; i<=max; i++) {
+        if ([self completedLevel:i type:type]) {
+            count++;
+        }
+    }
+    return count;
+}
+
 + (NSString *)completionKeyForLevel:(int)level type:(LMLevelType)type {
     return [NSString stringWithFormat:@"completed level %d type %d",level, type];
 }
@@ -1299,17 +1313,24 @@ enum LEVELS {
     if (level<=0) {
         return YES;
     }
-    return [[NSUserDefaults standardUserDefaults] boolForKey:[self completionKeyForLevel:level type:type]];
+    NSString *key = [self completionKeyForLevel:level type:type];
+    
+    return [[NSUserDefaults standardUserDefaults] boolForKey:key] || [[NSUbiquitousKeyValueStore defaultStore] boolForKey:key];
 }
 
 + (BOOL)completedChallengeForLevel:(int)level type:(LMLevelType)type {
-    return [[NSUserDefaults standardUserDefaults] boolForKey:[self challengeKeyForLevel:level type:type]];
+    NSString *key =[self challengeKeyForLevel:level type:type];
+    return [[NSUserDefaults standardUserDefaults] boolForKey:key]||[[NSUbiquitousKeyValueStore defaultStore] boolForKey:key];
 }
 
 + (void)completeLevel:(int)level type:(LMLevelType)type challenge:(BOOL)challenge {
-    [[NSUserDefaults standardUserDefaults] setBool:YES forKey:[self completionKeyForLevel:level type:type]];
+    NSString *key = [self completionKeyForLevel:level type:type];
+    [[NSUserDefaults standardUserDefaults] setBool:YES forKey:key];
+    [[NSUbiquitousKeyValueStore defaultStore] setBool:YES forKey:key];
     if (![self completedChallengeForLevel:level type:type]) {
-        [[NSUserDefaults standardUserDefaults] setBool:challenge forKey:[self challengeKeyForLevel:level type:type]];
+        NSString *challengeKey = [self challengeKeyForLevel:level type:type];
+        [[NSUserDefaults standardUserDefaults] setBool:challenge forKey:challengeKey];
+        [[NSUbiquitousKeyValueStore defaultStore] setBool:challenge forKey:challengeKey];
     }
     [[NSUserDefaults standardUserDefaults] synchronize];
 }
@@ -1318,14 +1339,19 @@ enum LEVELS {
     for (int level = 1; level<=MAX_LEVEL; level++) {
         [[NSUserDefaults standardUserDefaults] setBool:NO forKey:[self completionKeyForLevel:level type:LMLevelFoggy]];
         [[NSUserDefaults standardUserDefaults] setBool:NO forKey:[self challengeKeyForLevel:level type:LMLevelFoggy]];
+        [[NSUbiquitousKeyValueStore defaultStore] setBool:NO forKey:[self completionKeyForLevel:level type:LMLevelFoggy]];
+        [[NSUbiquitousKeyValueStore defaultStore] setBool:NO forKey:[self challengeKeyForLevel:level type:LMLevelFoggy]];
     }
     for (int level=1; level<=MAX_CLEAR_LEVEL; level++) {
         [[NSUserDefaults standardUserDefaults] setBool:NO forKey:[self completionKeyForLevel:level type:LMLevelClear]];
         [[NSUserDefaults standardUserDefaults] setBool:NO forKey:[self challengeKeyForLevel:level type:LMLevelClear]];
+        [[NSUbiquitousKeyValueStore defaultStore] setBool:NO forKey:[self completionKeyForLevel:level type:LMLevelClear]];
+        [[NSUbiquitousKeyValueStore defaultStore] setBool:NO forKey:[self challengeKeyForLevel:level type:LMLevelClear]];
     }
     return [[NSUserDefaults standardUserDefaults] synchronize];
 }
 
+//the user will probably never activate this. therefore, don't need to do iCloud sync.
 + (BOOL)unlockAllLevels {
     for (int level = 1; level<=MAX_LEVEL; level++) {
         [[NSUserDefaults standardUserDefaults] setBool:YES forKey:[self completionKeyForLevel:level type:LMLevelFoggy]];
@@ -1334,6 +1360,17 @@ enum LEVELS {
         [[NSUserDefaults standardUserDefaults] setBool:YES forKey:[self completionKeyForLevel:level type:LMLevelClear]];
     }
     return [[NSUserDefaults standardUserDefaults] synchronize];
+}
+
++ (void)downloadFromICloud {
+    for (int level = 1; level<=MAX_LEVEL; level++) {
+        NSString *key = [self completionKeyForLevel:level type:LMLevelFoggy];
+        [[NSUserDefaults standardUserDefaults] setBool:[[NSUbiquitousKeyValueStore defaultStore] boolForKey:key] forKey:key];
+    }
+    for (int level=1; level<=MAX_CLEAR_LEVEL; level++) {
+        NSString *key = [self completionKeyForLevel:level type:LMLevelClear];
+        [[NSUserDefaults standardUserDefaults] setBool:[[NSUbiquitousKeyValueStore defaultStore] boolForKey:key] forKey:key];
+    }
 }
 
 @end

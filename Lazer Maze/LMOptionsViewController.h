@@ -7,6 +7,7 @@
 //
 
 #import <UIKit/UIKit.h>
+@class LMButtonView;
 
 @interface LMOptionsViewController : UIViewController <UIAlertViewDelegate>
 
@@ -21,5 +22,6 @@
 - (IBAction)menu:(id)sender;
 - (IBAction)resetProgress:(id)sender;
 @property (weak, nonatomic) IBOutlet UIView *resetProgressButton;
+@property (weak, nonatomic) IBOutlet LMButtonView *gameCenterButton;
 
 @end

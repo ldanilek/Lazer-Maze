@@ -6,6 +6,7 @@
 //  Copyright (c) 2012 Ship Shape. All rights reserved.
 //
 
+#import <GameKit/GameKit.h>
 #define IPAD_IPHONE_UNIT_RATIO 2.4//32 vs 76.8
 
 #import <QuartzCore/QuartzCore.h>
@@ -878,11 +879,27 @@
 
 #define GAME_OVER_DELAY 0 //even though this is zero, it helps by running on the next run of the run loop
 
+- (void)achievementDone:(NSString *)identifier percent:(double)percent {
+    GKAchievement *achievement = [[GKAchievement alloc] initWithIdentifier:identifier];
+    if (achievement) {
+        achievement.percentComplete = percent*100;
+        [achievement reportAchievementWithCompletionHandler:^(NSError *error)
+         {
+             if (error)
+             {
+                 
+             }
+         }];
+    }
+}
+
 - (void)gameOver {
     //the user has won the game!
     if (!self.gameOverPresented) {
         self.gameOverPresented=YES;
         [LMLevel completeLevel:self.game.levelIndex type:self.game.levelType challenge:self.game.challengeActive];
+        [self achievementDone:@"16Foggy" percent:[LMLevel numberOfLevelsCompletedWithType:LMLevelFoggy]/16.];
+        [self achievementDone:@"32Foggy" percent:[LMLevel numberOfLevelsCompletedWithType:LMLevelFoggy]/32.];
         [self performSegueWithIdentifier:@"gameover" sender:nil];
     }
 }

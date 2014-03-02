@@ -62,6 +62,7 @@
 		9B5960481683ED630005CCBC /* LMGame.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B5960471683ED630005CCBC /* LMGame.m */; };
 		9B59604C1683F5140005CCBC /* LMView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B59604B1683F5140005CCBC /* LMView.m */; };
 		9B5E70741686444B005332F2 /* LMMirror.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B5E70731686444B005332F2 /* LMMirror.m */; };
+		9B5FA31318BEBBD700ED5A97 /* GameKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B5FA31218BEBBD700ED5A97 /* GameKit.framework */; };
 		9B6E2B7618AADB3F00FF845E /* LMGameOverViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B6E2B7518AADB3F00FF845E /* LMGameOverViewController.m */; };
 		9B7E68B4170F77C4006FFCDC /* LMOptionsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7E68B3170F77C4006FFCDC /* LMOptionsViewController.m */; };
 		9B7E68B7170F785C006FFCDC /* LMOptions.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7E68B6170F785C006FFCDC /* LMOptions.m */; };
@@ -83,7 +84,7 @@
 		9BDED40B18B5AFC4006D927E /* Level10;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED40A18B5AFC4006D927E /* Level10;1.plist */; };
 		9BDED40D18B7B2D0006D927E /* Level23;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED40C18B7B2D0006D927E /* Level23;1.plist */; };
 		9BDED40F18B84F5F006D927E /* Level31;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED40E18B84F5F006D927E /* Level31;1.plist */; };
-		9BDED41318B9B417006D927E /* Level9;01.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED41218B9B417006D927E /* Level9;01.plist */; };
+		9BDED41318B9B417006D927E /* Level9;0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED41218B9B417006D927E /* Level9;0.plist */; };
 		9BDED41518BA7E43006D927E /* Level6;0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED41418BA7E43006D927E /* Level6;0.plist */; };
 		9BDED41718BA7E50006D927E /* Level7;0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED41618BA7E50006D927E /* Level7;0.plist */; };
 		9BDED41918BA7E66006D927E /* Level14;0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED41818BA7E66006D927E /* Level14;0.plist */; };
@@ -175,6 +176,8 @@
 		9B59604B1683F5140005CCBC /* LMView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMView.m; sourceTree = "<group>"; };
 		9B5E70721686444B005332F2 /* LMMirror.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMMirror.h; sourceTree = "<group>"; };
 		9B5E70731686444B005332F2 /* LMMirror.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMMirror.m; sourceTree = "<group>"; };
+		9B5FA31218BEBBD700ED5A97 /* GameKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GameKit.framework; path = System/Library/Frameworks/GameKit.framework; sourceTree = SDKROOT; };
+		9B5FA31418BECFC900ED5A97 /* Lazer Maze.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "Lazer Maze.entitlements"; sourceTree = "<group>"; };
 		9B6E2B7418AADB3F00FF845E /* LMGameOverViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMGameOverViewController.h; sourceTree = "<group>"; };
 		9B6E2B7518AADB3F00FF845E /* LMGameOverViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMGameOverViewController.m; sourceTree = "<group>"; };
 		9B7E68B2170F77C4006FFCDC /* LMOptionsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMOptionsViewController.h; sourceTree = "<group>"; };
@@ -204,7 +207,7 @@
 		9BDED40A18B5AFC4006D927E /* Level10;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level10;1.plist"; sourceTree = "<group>"; };
 		9BDED40C18B7B2D0006D927E /* Level23;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level23;1.plist"; sourceTree = "<group>"; };
 		9BDED40E18B84F5F006D927E /* Level31;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level31;1.plist"; sourceTree = "<group>"; };
-		9BDED41218B9B417006D927E /* Level9;01.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level9;01.plist"; sourceTree = "<group>"; };
+		9BDED41218B9B417006D927E /* Level9;0.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level9;0.plist"; sourceTree = "<group>"; };
 		9BDED41418BA7E43006D927E /* Level6;0.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level6;0.plist"; sourceTree = "<group>"; };
 		9BDED41618BA7E50006D927E /* Level7;0.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level7;0.plist"; sourceTree = "<group>"; };
 		9BDED41818BA7E66006D927E /* Level14;0.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level14;0.plist"; sourceTree = "<group>"; };
@@ -216,6 +219,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9B5FA31318BEBBD700ED5A97 /* GameKit.framework in Frameworks */,
 				9B3D13A118AC729300B9FC41 /* Social.framework in Frameworks */,
 				9B5960001683E49B0005CCBC /* UIKit.framework in Frameworks */,
 				9B5960021683E49B0005CCBC /* Foundation.framework in Frameworks */,
@@ -276,6 +280,7 @@
 		9B595FFE1683E49B0005CCBC /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				9B5FA31218BEBBD700ED5A97 /* GameKit.framework */,
 				9B3D13A018AC729300B9FC41 /* Social.framework */,
 				9B595FFF1683E49B0005CCBC /* UIKit.framework */,
 				9B5960011683E49B0005CCBC /* Foundation.framework */,
@@ -288,6 +293,7 @@
 		9B5960051683E49B0005CCBC /* Lazer Maze */ = {
 			isa = PBXGroup;
 			children = (
+				9B5FA31418BECFC900ED5A97 /* Lazer Maze.entitlements */,
 				9B59600E1683E49B0005CCBC /* LMAppDelegate.h */,
 				9B59600F1683E49B0005CCBC /* LMAppDelegate.m */,
 				9B5960171683E49B0005CCBC /* MainStoryboard_iPhone.storyboard */,
@@ -420,7 +426,7 @@
 				9BDED41418BA7E43006D927E /* Level6;0.plist */,
 				9BDED41618BA7E50006D927E /* Level7;0.plist */,
 				9B1A62FD1888F448007CB813 /* Level8;0.plist */,
-				9BDED41218B9B417006D927E /* Level9;01.plist */,
+				9BDED41218B9B417006D927E /* Level9;0.plist */,
 				9B1A62FB1888EA0E007CB813 /* Level10;0.plist */,
 				9B1A63011889E5D1007CB813 /* Level11;0.plist */,
 				9B1A6305188A15BB007CB813 /* Level12;0.plist */,
@@ -480,6 +486,16 @@
 				CLASSPREFIX = LM;
 				LastUpgradeCheck = 0450;
 				ORGANIZATIONNAME = "Ship Shape";
+				TargetAttributes = {
+					9B595FFA1683E49B0005CCBC = {
+						DevelopmentTeam = DH36U6763S;
+						SystemCapabilities = {
+							com.apple.iCloud = {
+								enabled = 1;
+							};
+						};
+					};
+				};
 			};
 			buildConfigurationList = 9B595FF51683E49B0005CCBC /* Build configuration list for PBXProject "Lazer Maze" */;
 			compatibilityVersion = "Xcode 3.2";
@@ -520,7 +536,7 @@
 				9B964AD1189A03AC00FDBB42 /* Level30;1.plist in Resources */,
 				9BAAF57C18BAE40A0067A455 /* LazerMazeAppIconIPadLowRes.png in Resources */,
 				9BAAF58418BAE6320067A455 /* LazerMazeAppIconLowRes.png in Resources */,
-				9BDED41318B9B417006D927E /* Level9;01.plist in Resources */,
+				9BDED41318B9B417006D927E /* Level9;0.plist in Resources */,
 				9B5960141683E49B0005CCBC /* Default@2x.png in Resources */,
 				9B5960161683E49B0005CCBC /* Default-568h@2x.png in Resources */,
 				9B5960191683E49B0005CCBC /* MainStoryboard_iPhone.storyboard in Resources */,
@@ -674,8 +690,8 @@
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_WARN_EMPTY_BODY = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				CODE_SIGN_IDENTITY = "iPhone Distribution";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				COPY_PHASE_STRIP = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
@@ -706,8 +722,8 @@
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_WARN_EMPTY_BODY = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				CODE_SIGN_IDENTITY = "iPhone Distribution";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				COPY_PHASE_STRIP = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
@@ -726,8 +742,9 @@
 		9B5960381683E49B0005CCBC /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_ENTITLEMENTS = "Lazer Maze/Lazer Maze.entitlements";
+				CODE_SIGN_IDENTITY = "iPhone Distribution";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					/Users/Lee/Documents/FacebookSDK,
@@ -740,8 +757,8 @@
 					"\"$(SRCROOT)/Lazer Maze/TestFlightSDK1\"",
 				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE = "";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
+				PROVISIONING_PROFILE = "B1F413E3-B11F-492D-9689-F1B2578FEBAC";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "B1F413E3-B11F-492D-9689-F1B2578FEBAC";
 				WRAPPER_EXTENSION = app;
 			};
 			name = Debug;
@@ -749,8 +766,9 @@
 		9B5960391683E49B0005CCBC /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_ENTITLEMENTS = "Lazer Maze/Lazer Maze.entitlements";
+				CODE_SIGN_IDENTITY = "iPhone Distribution";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					/Users/Lee/Documents/FacebookSDK,
@@ -763,8 +781,8 @@
 					"\"$(SRCROOT)/Lazer Maze/TestFlightSDK1\"",
 				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE = "";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
+				PROVISIONING_PROFILE = "B1F413E3-B11F-492D-9689-F1B2578FEBAC";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "B1F413E3-B11F-492D-9689-F1B2578FEBAC";
 				WRAPPER_EXTENSION = app;
 			};
 			name = Release;

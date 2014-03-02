@@ -46,11 +46,13 @@ typedef enum {
 
 - (NSString *)challenge;
 
-//+ (int)lastUnlockedLevel;
 + (void)completeLevel:(int)level type:(LMLevelType)type challenge:(BOOL)challenge;
 + (BOOL)completedLevel:(int)level type:(LMLevelType)type;
 + (BOOL)completedChallengeForLevel:(int)level type:(LMLevelType)type;
 + (BOOL)resetAllLevels;
 + (BOOL)unlockAllLevels;
++ (void)downloadFromICloud;
+
++ (int)numberOfLevelsCompletedWithType:(LMLevelType)type;
 
 @end

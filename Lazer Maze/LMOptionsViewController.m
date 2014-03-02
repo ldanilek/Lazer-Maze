@@ -10,12 +10,62 @@
 #import "LMButtonView.h"
 #import "LMOptions.h"
 #import "LMOptionsInfoViewController.h"
+#import <GameKit/GameKit.h>
 
-@interface LMOptionsViewController () <LMButtonDelegate>
+@interface LMOptionsViewController () <LMButtonDelegate, GKAchievementViewControllerDelegate>
 @property LMOptionType optionInfoSelected;
 @end
 
 @implementation LMOptionsViewController
+
+- (void)gameCenterVC:(UIViewController *)vc {
+    [self presentViewController:vc animated:YES completion:^{
+        self.gameCenterButton.text=@"Achievements";
+    }];
+}
+
+- (void)authenticateLocalPlayer {
+    GKLocalPlayer *localPlayer = [GKLocalPlayer localPlayer];
+    if (localPlayer.isAuthenticated) {
+        self.gameCenterButton.text=@"Achievements";
+        [self showAchievements];
+    } else {
+        __weak GKLocalPlayer *weakLocalPlayer = localPlayer;
+        localPlayer.authenticateHandler = ^(UIViewController *vc, NSError *error) {
+            if (vc) {
+                [self performSelector:@selector(gameCenterVC:) withObject:vc afterDelay:1];
+            } else if (weakLocalPlayer.authenticated) {
+                self.gameCenterButton.text=@"Achievements";
+                //good. everything is connected
+            } else {
+                UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Game center cannot connect" message:[NSString stringWithFormat:@"Game center has error: %@", error] delegate:self cancelButtonTitle:@"Ok" otherButtonTitles:nil];
+                [alert show];
+                //not connected.
+            }
+        };
+    }
+}
+
+- (IBAction)signIntoGameCenter {
+    [self authenticateLocalPlayer];
+}
+
+- (IBAction)showAchievements {
+    if ([(GKLocalPlayer *)[GKLocalPlayer localPlayer] isAuthenticated]) {
+        GKAchievementViewController *achievements = [[GKAchievementViewController alloc] init];
+        if (achievements) {
+            achievements.achievementDelegate = self;
+            [self presentViewController:achievements animated:YES completion:nil];
+        }
+    } else {
+        [self authenticateLocalPlayer];
+    }
+}
+
+- (void)achievementViewControllerDidFinish:(GKAchievementViewController *)viewController {
+    [self dismissViewControllerAnimated:YES completion:nil];
+}
+
 
 - (IBAction)colorBlindInfo:(id)sender {
     self.optionInfoSelected=OptionColorblind;
@@ -71,6 +121,13 @@
     [self.view addSubview:resetProgressButton];
     self.resetProgressButton=resetProgressButton;
     
+    LMButtonView *gameCenterAchievements = [[LMButtonView alloc] initWithFrame:CGRectMake(self.view.bounds.size.width/2-resetProgressButtonSize.width/2, self.view.bounds.size.height-20-resetProgressButtonSize.height*2, resetProgressButtonSize.width, resetProgressButtonSize.height)];
+    gameCenterAchievements.delegate=self;
+    gameCenterAchievements.text=[(GKLocalPlayer *)[GKLocalPlayer localPlayer] isAuthenticated]?@"Achievements":@"Game Center";
+    gameCenterAchievements.buttonColor=[UIColor greenColor];
+    [self.view addSubview:gameCenterAchievements];
+    self.gameCenterButton=gameCenterAchievements;
+    
 #if BETA
     UIButton *unlockButton = [UIButton buttonWithType:UIButtonTypeRoundedRect];
     CGRect frame = self.resetProgressButton.frame;
@@ -95,6 +152,10 @@
         [self menu:button];
     } else if ([button.text isEqualToString:@"Reset Progress"]) {
         [self resetProgress:button];
+    } else if ([button.text isEqualToString:@"Achievements"]) {
+        [self showAchievements];
+    } else if ([button.text isEqualToString:@"Game Center"]) {
+        [self authenticateLocalPlayer];
     }
 }
 
