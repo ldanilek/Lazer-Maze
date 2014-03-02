@@ -80,6 +80,7 @@
 		9BCDB12016B8755000C4385F /* LMLevelPickerViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BCDB11F16B8755000C4385F /* LMLevelPickerViewController.m */; };
 		9BCDB12316B879A900C4385F /* LMLevel.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BCDB12216B879A900C4385F /* LMLevel.m */; };
 		9BD1770818BE95FA00BA48C4 /* LMOptionsInfoViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BD1770718BE95FA00BA48C4 /* LMOptionsInfoViewController.m */; };
+		9BD5C77018C2DD0100778308 /* Default~ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BD5C76F18C2DD0100778308 /* Default~ipad.png */; };
 		9BD9EB47173D9F2F0056A459 /* Level1;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BD9EB46173D9F2F0056A459 /* Level1;1.plist */; };
 		9BDED40B18B5AFC4006D927E /* Level10;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED40A18B5AFC4006D927E /* Level10;1.plist */; };
 		9BDED40D18B7B2D0006D927E /* Level23;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED40C18B7B2D0006D927E /* Level23;1.plist */; };
@@ -89,6 +90,11 @@
 		9BDED41718BA7E50006D927E /* Level7;0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED41618BA7E50006D927E /* Level7;0.plist */; };
 		9BDED41918BA7E66006D927E /* Level14;0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED41818BA7E66006D927E /* Level14;0.plist */; };
 		9BDED41B18BA7E73006D927E /* Level15;0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED41A18BA7E73006D927E /* Level15;0.plist */; };
+		9BED8B3A18C2E096004EFAEC /* Default-586h@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BED8B3918C2E096004EFAEC /* Default-586h@2x.png */; };
+		9BED8B3C18C2E2C7004EFAEC /* Default@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BED8B3B18C2E2C7004EFAEC /* Default@2x.png */; };
+		9BED8B3E18C2E37C004EFAEC /* LazerMazeAppIcon7.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BED8B3D18C2E37C004EFAEC /* LazerMazeAppIcon7.png */; };
+		9BED8B4418C2E433004EFAEC /* LazerMazeAppIconIPad7.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BED8B4318C2E433004EFAEC /* LazerMazeAppIconIPad7.png */; };
+		9BED8B4618C2E47A004EFAEC /* LazerMazeAppIconIPadLowRes7.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BED8B4518C2E47A004EFAEC /* LazerMazeAppIconIPadLowRes7.png */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -203,6 +209,7 @@
 		9BCDB12216B879A900C4385F /* LMLevel.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMLevel.m; sourceTree = "<group>"; };
 		9BD1770618BE95FA00BA48C4 /* LMOptionsInfoViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMOptionsInfoViewController.h; sourceTree = "<group>"; };
 		9BD1770718BE95FA00BA48C4 /* LMOptionsInfoViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMOptionsInfoViewController.m; sourceTree = "<group>"; };
+		9BD5C76F18C2DD0100778308 /* Default~ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default~ipad.png"; sourceTree = "<group>"; };
 		9BD9EB46173D9F2F0056A459 /* Level1;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level1;1.plist"; sourceTree = "<group>"; };
 		9BDED40A18B5AFC4006D927E /* Level10;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level10;1.plist"; sourceTree = "<group>"; };
 		9BDED40C18B7B2D0006D927E /* Level23;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level23;1.plist"; sourceTree = "<group>"; };
@@ -212,6 +219,11 @@
 		9BDED41618BA7E50006D927E /* Level7;0.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level7;0.plist"; sourceTree = "<group>"; };
 		9BDED41818BA7E66006D927E /* Level14;0.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level14;0.plist"; sourceTree = "<group>"; };
 		9BDED41A18BA7E73006D927E /* Level15;0.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level15;0.plist"; sourceTree = "<group>"; };
+		9BED8B3918C2E096004EFAEC /* Default-586h@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-586h@2x.png"; sourceTree = "<group>"; };
+		9BED8B3B18C2E2C7004EFAEC /* Default@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default@2x.png"; sourceTree = "<group>"; };
+		9BED8B3D18C2E37C004EFAEC /* LazerMazeAppIcon7.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LazerMazeAppIcon7.png; sourceTree = "<group>"; };
+		9BED8B4318C2E433004EFAEC /* LazerMazeAppIconIPad7.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LazerMazeAppIconIPad7.png; sourceTree = "<group>"; };
+		9BED8B4518C2E47A004EFAEC /* LazerMazeAppIconIPadLowRes7.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LazerMazeAppIconIPadLowRes7.png; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -257,9 +269,15 @@
 		9B595FF01683E49B0005CCBC = {
 			isa = PBXGroup;
 			children = (
+				9BED8B3B18C2E2C7004EFAEC /* Default@2x.png */,
+				9BED8B3918C2E096004EFAEC /* Default-586h@2x.png */,
+				9BD5C76F18C2DD0100778308 /* Default~ipad.png */,
 				9BAAF57F18BAE5AE0067A455 /* LazerMazeAppIconIPad.png */,
+				9BED8B4318C2E433004EFAEC /* LazerMazeAppIconIPad7.png */,
+				9BED8B4518C2E47A004EFAEC /* LazerMazeAppIconIPadLowRes7.png */,
 				9BAAF57B18BAE40A0067A455 /* LazerMazeAppIconIPadLowRes.png */,
 				9BAAF58318BAE6320067A455 /* LazerMazeAppIconLowRes.png */,
+				9BED8B3D18C2E37C004EFAEC /* LazerMazeAppIcon7.png */,
 				9BAAF58118BAE5B60067A455 /* LazerMazeAppIcon.png */,
 				9B5960051683E49B0005CCBC /* Lazer Maze */,
 				9B59602C1683E49B0005CCBC /* Lazer MazeTests */,
@@ -520,12 +538,17 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9BED8B3C18C2E2C7004EFAEC /* Default@2x.png in Resources */,
 				9B1A6306188A15BB007CB813 /* Level12;0.plist in Resources */,
 				9B964AD5189B0AA700FDBB42 /* Level25;1.plist in Resources */,
 				9BDED40B18B5AFC4006D927E /* Level10;1.plist in Resources */,
 				9B964AD3189A13C800FDBB42 /* Level29;1.plist in Resources */,
 				9B1A62F81888690D007CB813 /* Level5;0.plist in Resources */,
 				9B1A6300188970AD007CB813 /* Level21;1.plist in Resources */,
+				9BED8B3A18C2E096004EFAEC /* Default-586h@2x.png in Resources */,
+				9BED8B4418C2E433004EFAEC /* LazerMazeAppIconIPad7.png in Resources */,
+				9BED8B4618C2E47A004EFAEC /* LazerMazeAppIconIPadLowRes7.png in Resources */,
+				9BED8B3E18C2E37C004EFAEC /* LazerMazeAppIcon7.png in Resources */,
 				9B59600A1683E49B0005CCBC /* InfoPlist.strings in Resources */,
 				9BDED41B18BA7E73006D927E /* Level15;0.plist in Resources */,
 				9BDED41518BA7E43006D927E /* Level6;0.plist in Resources */,
@@ -554,6 +577,7 @@
 				9B1266C01742F29C00436EA1 /* Level18;1.plist in Resources */,
 				9B358BFE18A44B0D00036899 /* Level16;0.plist in Resources */,
 				9B1A62F618885F04007CB813 /* Level1;0.plist in Resources */,
+				9BD5C77018C2DD0100778308 /* Default~ipad.png in Resources */,
 				9B0BC0B21895A401005F5052 /* Level13;0.plist in Resources */,
 				9BAAF58018BAE5AE0067A455 /* LazerMazeAppIconIPad.png in Resources */,
 				9BDED40D18B7B2D0006D927E /* Level23;1.plist in Resources */,
@@ -690,8 +714,8 @@
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_WARN_EMPTY_BODY = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Distribution";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				CODE_SIGN_IDENTITY = "iPhone Developer: christopher danilek (W327C25K3N)";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer: christopher danilek (W327C25K3N)";
 				COPY_PHASE_STRIP = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
@@ -722,8 +746,8 @@
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_WARN_EMPTY_BODY = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Distribution";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				CODE_SIGN_IDENTITY = "iPhone Developer: christopher danilek (W327C25K3N)";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer: christopher danilek (W327C25K3N)";
 				COPY_PHASE_STRIP = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
