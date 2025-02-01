@@ -91,10 +91,10 @@
 		9BDED41918BA7E66006D927E /* Level14;0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED41818BA7E66006D927E /* Level14;0.plist */; };
 		9BDED41B18BA7E73006D927E /* Level15;0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED41A18BA7E73006D927E /* Level15;0.plist */; };
 		9BED8B3A18C2E096004EFAEC /* Default-586h@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BED8B3918C2E096004EFAEC /* Default-586h@2x.png */; };
-		9BED8B3C18C2E2C7004EFAEC /* Default@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BED8B3B18C2E2C7004EFAEC /* Default@2x.png */; };
 		9BED8B3E18C2E37C004EFAEC /* LazerMazeAppIcon7.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BED8B3D18C2E37C004EFAEC /* LazerMazeAppIcon7.png */; };
 		9BED8B4418C2E433004EFAEC /* LazerMazeAppIconIPad7.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BED8B4318C2E433004EFAEC /* LazerMazeAppIconIPad7.png */; };
 		9BED8B4618C2E47A004EFAEC /* LazerMazeAppIconIPadLowRes7.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BED8B4518C2E47A004EFAEC /* LazerMazeAppIconIPadLowRes7.png */; };
+		9BED8B4C18C2EE3A004EFAEC /* Default.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BED8B4B18C2EE3A004EFAEC /* Default.png */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -220,10 +220,10 @@
 		9BDED41818BA7E66006D927E /* Level14;0.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level14;0.plist"; sourceTree = "<group>"; };
 		9BDED41A18BA7E73006D927E /* Level15;0.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level15;0.plist"; sourceTree = "<group>"; };
 		9BED8B3918C2E096004EFAEC /* Default-586h@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-586h@2x.png"; sourceTree = "<group>"; };
-		9BED8B3B18C2E2C7004EFAEC /* Default@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default@2x.png"; sourceTree = "<group>"; };
 		9BED8B3D18C2E37C004EFAEC /* LazerMazeAppIcon7.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LazerMazeAppIcon7.png; sourceTree = "<group>"; };
 		9BED8B4318C2E433004EFAEC /* LazerMazeAppIconIPad7.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LazerMazeAppIconIPad7.png; sourceTree = "<group>"; };
 		9BED8B4518C2E47A004EFAEC /* LazerMazeAppIconIPadLowRes7.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LazerMazeAppIconIPadLowRes7.png; sourceTree = "<group>"; };
+		9BED8B4B18C2EE3A004EFAEC /* Default.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Default.png; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -269,7 +269,7 @@
 		9B595FF01683E49B0005CCBC = {
 			isa = PBXGroup;
 			children = (
-				9BED8B3B18C2E2C7004EFAEC /* Default@2x.png */,
+				9BED8B4B18C2EE3A004EFAEC /* Default.png */,
 				9BED8B3918C2E096004EFAEC /* Default-586h@2x.png */,
 				9BD5C76F18C2DD0100778308 /* Default~ipad.png */,
 				9BAAF57F18BAE5AE0067A455 /* LazerMazeAppIconIPad.png */,
@@ -538,7 +538,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9BED8B3C18C2E2C7004EFAEC /* Default@2x.png in Resources */,
 				9B1A6306188A15BB007CB813 /* Level12;0.plist in Resources */,
 				9B964AD5189B0AA700FDBB42 /* Level25;1.plist in Resources */,
 				9BDED40B18B5AFC4006D927E /* Level10;1.plist in Resources */,
@@ -558,6 +557,7 @@
 				9B1A62FC1888EA0E007CB813 /* Level10;0.plist in Resources */,
 				9B964AD1189A03AC00FDBB42 /* Level30;1.plist in Resources */,
 				9BAAF57C18BAE40A0067A455 /* LazerMazeAppIconIPadLowRes.png in Resources */,
+				9BED8B4C18C2EE3A004EFAEC /* Default.png in Resources */,
 				9BAAF58418BAE6320067A455 /* LazerMazeAppIconLowRes.png in Resources */,
 				9BDED41318B9B417006D927E /* Level9;0.plist in Resources */,
 				9B5960141683E49B0005CCBC /* Default@2x.png in Resources */,
@@ -714,8 +714,8 @@
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_WARN_EMPTY_BODY = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Developer: christopher danilek (W327C25K3N)";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer: christopher danilek (W327C25K3N)";
+				CODE_SIGN_IDENTITY = "iPhone Distribution: Christopher Danilek (DH36U6763S)";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution: Christopher Danilek (DH36U6763S)";
 				COPY_PHASE_STRIP = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
@@ -730,8 +730,8 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
 				ONLY_ACTIVE_ARCH = YES;
-				PROVISIONING_PROFILE = "";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
+				PROVISIONING_PROFILE = "278E9815-F35E-4EE9-AB0D-CF9CFC300D77";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "278E9815-F35E-4EE9-AB0D-CF9CFC300D77";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -746,8 +746,8 @@
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_WARN_EMPTY_BODY = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Developer: christopher danilek (W327C25K3N)";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer: christopher danilek (W327C25K3N)";
+				CODE_SIGN_IDENTITY = "iPhone Distribution: Christopher Danilek (DH36U6763S)";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution: Christopher Danilek (DH36U6763S)";
 				COPY_PHASE_STRIP = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
@@ -755,8 +755,8 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
 				OTHER_CFLAGS = "-DNS_BLOCK_ASSERTIONS=1";
-				PROVISIONING_PROFILE = "";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
+				PROVISIONING_PROFILE = "278E9815-F35E-4EE9-AB0D-CF9CFC300D77";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "278E9815-F35E-4EE9-AB0D-CF9CFC300D77";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
@@ -781,8 +781,8 @@
 					"\"$(SRCROOT)/Lazer Maze/TestFlightSDK1\"",
 				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE = "B1F413E3-B11F-492D-9689-F1B2578FEBAC";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "B1F413E3-B11F-492D-9689-F1B2578FEBAC";
+				PROVISIONING_PROFILE = "278E9815-F35E-4EE9-AB0D-CF9CFC300D77";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "278E9815-F35E-4EE9-AB0D-CF9CFC300D77";
 				WRAPPER_EXTENSION = app;
 			};
 			name = Debug;
@@ -805,8 +805,8 @@
 					"\"$(SRCROOT)/Lazer Maze/TestFlightSDK1\"",
 				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE = "B1F413E3-B11F-492D-9689-F1B2578FEBAC";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "B1F413E3-B11F-492D-9689-F1B2578FEBAC";
+				PROVISIONING_PROFILE = "278E9815-F35E-4EE9-AB0D-CF9CFC300D77";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "278E9815-F35E-4EE9-AB0D-CF9CFC300D77";
 				WRAPPER_EXTENSION = app;
 			};
 			name = Release;
