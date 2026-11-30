@@ -67,6 +67,8 @@
 
 @implementation LMViewController
 
+static const CGFloat LMLevelTitleHeight = 40;
+
 @synthesize nameView=_nameView;
 - (void)setNameView:(UIView *)nameView {
     [_nameView removeFromSuperview];
@@ -508,14 +510,12 @@
 }
 
 - (void)fadeName {
-    UIView *nameView = [self nameView];//do this out here because if created in animation block, position will be animated
-    [UIView animateWithDuration:1.5 delay:.5 options:UIViewAnimationOptionCurveEaseInOut animations:^{
+    UIView *nameView = self.nameView;
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 2 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+        [UIView animateWithDuration:1.5 animations:^{
             nameView.alpha=0;
-    } completion:^(BOOL c){
-        if (!c) {
-            [self performSelector:@selector(fadeName) withObject:nil afterDelay:0];
-        }
-    }];
+        }];
+    });
 }
 
 - (void)viewDidAppear:(BOOL)animated {
@@ -550,11 +550,14 @@
 - (UIView *)nameView {
     if (!_nameView) {
         NSString *name = [self.game.level name];
-        UITextView *nameView = [[UITextView alloc] initWithFrame:CGRectMake(0, 0, 300, 40)];
+        UILabel *nameView = [[UILabel alloc] initWithFrame:CGRectMake(0, 0, 300, LMLevelTitleHeight)];
         [self.view addSubview:nameView];
         nameView.text=name;
         nameView.font=[UIFont fontWithName:LAZER_MAZE_FONT size:20];
         nameView.textAlignment=NSTextAlignmentCenter;
+        nameView.textColor=UIColor.blackColor;
+        nameView.backgroundColor=UIColor.whiteColor;
+        nameView.adjustsFontSizeToFitWidth=YES;
         nameView.userInteractionEnabled=NO;
         
         [[nameView layer] setBorderColor:[[UIColor whiteColor] CGColor]];
@@ -571,6 +574,9 @@
     CGRect board = self.gameView.frame;
     CGFloat headerBottom = CGRectGetMaxY(self.menuButton.frame);
     CGFloat gap = CGRectGetMinY(board) - headerBottom;
+    CGRect titleBounds = _nameView.bounds;
+    titleBounds.size.width = MIN(300, CGRectGetWidth(self.view.safeAreaLayoutGuide.layoutFrame));
+    _nameView.bounds = titleBounds;
     _nameView.center = CGPointMake(CGRectGetMidX(board), headerBottom + gap / 2);
     _nameView.hidden = gap < CGRectGetHeight(_nameView.bounds);
     UITextView *instruction = (UITextView *)self.instructionSuperview.subviews.lastObject;
@@ -628,7 +634,7 @@
 
 - (CGRect)gameBoardFrameInRect:(CGRect)safe {
     CGFloat ratio = (CGFloat)[self height] / [self width];
-    CGFloat width = MIN(CGRectGetWidth(safe), MAX(0, CGRectGetHeight(safe) - 55) / ratio);
+    CGFloat width = MIN(CGRectGetWidth(safe), MAX(0, CGRectGetHeight(safe) - 55 - LMLevelTitleHeight) / ratio);
     CGFloat height = width * ratio;
     return CGRectMake(CGRectGetMidX(safe) - width / 2, CGRectGetMaxY(safe) - height, width, height);
 }
