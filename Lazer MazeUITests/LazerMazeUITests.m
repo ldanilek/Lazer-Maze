@@ -31,6 +31,12 @@
 
     XCUIElement *board = [app descendantsMatchingType:XCUIElementTypeAny][@"game-board"];
     XCTAssertTrue([board waitForExistenceWithTimeout:5]);
+    XCUIElement *levelTitle = app.staticTexts[@"My First Lazer"];
+    XCTAssertTrue(levelTitle.exists);
+    XCTAssertFalse(CGRectIsEmpty(levelTitle.frame));
+    XCTAssertTrue(CGRectContainsRect(app.frame, levelTitle.frame));
+    XCTAssertGreaterThanOrEqual(CGRectGetMinY(levelTitle.frame), CGRectGetMaxY(app.buttons[@"Reset"].frame));
+    XCTAssertLessThanOrEqual(CGRectGetMaxY(levelTitle.frame), CGRectGetMinY(board.frame));
     XCTAssertLessThan(CGRectGetMaxY(board.frame), CGRectGetMaxY(app.frame));
     XCTAssertEqualWithAccuracy(CGRectGetHeight(board.frame) / CGRectGetWidth(board.frame), 1.2, 0.01);
     XCTAssertTrue(app.buttons[@"Reset"].hittable);
