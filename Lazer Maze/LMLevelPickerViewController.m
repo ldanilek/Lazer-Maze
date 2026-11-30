@@ -7,19 +7,21 @@
 //
 
 #import "LMLevelPickerViewController.h"
+#import "LMHeaderLayout.h"
 
 #import "LMViewController.h"
 #import "LMLevel.h"
 #import "LMButtonView.h"
 
 @interface LMLevelPickerViewController () <LMButtonDelegate, UIScrollViewDelegate>
-
+@property (weak, nonatomic) LMButtonView *menuButton;
+@property (nonatomic) CGRect pickerLayoutFrame;
 @end
 
 @implementation LMLevelPickerViewController
 
 - (void)scrollViewDidEndDecelerating:(UIScrollView *)scrollView {
-    self.pager.currentPage = scrollView.contentOffset.x/self.view.bounds.size.width;
+    self.pager.currentPage = lround(scrollView.contentOffset.x / CGRectGetWidth(scrollView.bounds));
 }
 
 - (void)buttonPressed:(LMButtonView *)button {
@@ -49,50 +51,51 @@
 #define BUTTON_COUNT_VERT 4
 #define BUTTON_WIDTH 50
 #define BUTTON_HEIGHT 70
-#define TOP_PAD 92
-#define BOTTOM_PAD 30
+#define TOP_PAD 72
+#define BOTTOM_PAD 42
 #define SIDE_PAD 30
 
 #define IPAD_BUTTON_WIDTH 100
 #define IPAD_BUTTON_HEIGHT 120
-#define IPAD_TOP_PAD 92
-#define IPAD_BOTTOM_PAD 60
 #define IPAD_SIDE_PAD 60
 
-#define BUTTONS_PER_PAGE BUTTON_COUNT_HORIZ*BUTTON_COUNT_HORIZ
+#define BUTTONS_PER_PAGE (BUTTON_COUNT_HORIZ * BUTTON_COUNT_VERT)
 
-- (void)createButtons {
-    
+- (void)createButtonsInRect:(CGRect)safe {
+    NSInteger selectedPage = self.pager.currentPage;
+    [self.scrollView removeFromSuperview];
+    [self.pager removeFromSuperview];
     int buttonCountHoriz = BUTTON_COUNT_HORIZ;
     int buttonCountVert = BUTTON_COUNT_VERT;
-    int buttonWidth = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() ? IPAD_BUTTON_WIDTH : BUTTON_WIDTH;
-    int buttonHeight = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() ? IPAD_BUTTON_HEIGHT  : BUTTON_HEIGHT;
-    int topPad = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() ? IPAD_TOP_PAD : TOP_PAD;
-    int bottomPad = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() ? IPAD_BOTTOM_PAD  : BOTTOM_PAD;
-    int sidePad = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() ? IPAD_SIDE_PAD : SIDE_PAD;
+    BOOL ipad = UIDevice.currentDevice.userInterfaceIdiom == UIUserInterfaceIdiomPad;
+    CGFloat sidePad = MIN(ipad ? IPAD_SIDE_PAD : SIDE_PAD, CGRectGetWidth(safe) / 10);
+    CGFloat scrollHeight = MAX(1, CGRectGetHeight(safe) - TOP_PAD - BOTTOM_PAD);
+    CGFloat width = CGRectGetWidth(safe);
+    CGFloat buttonWidth = MIN(ipad ? IPAD_BUTTON_WIDTH : BUTTON_WIDTH, (width - 2 * sidePad) / buttonCountHoriz);
+    CGFloat buttonHeight = MIN(ipad ? IPAD_BUTTON_HEIGHT : BUTTON_HEIGHT, scrollHeight / buttonCountVert);
     
-    int horizSpacing = (self.view.frame.size.width - sidePad*2 - buttonWidth)/(buttonCountHoriz-1) - buttonWidth;
-    int vertSpacing = (self.view.frame.size.height - topPad - bottomPad - buttonHeight)/(buttonCountVert-1) - buttonHeight;
+    CGFloat horizSpacing = (width - sidePad*2 - buttonWidth)/(buttonCountHoriz-1) - buttonWidth;
+    CGFloat vertSpacing = (scrollHeight - buttonHeight)/(buttonCountVert-1) - buttonHeight;
     
-    CGFloat scrollHeight = self.view.bounds.size.height-topPad-bottomPad;
-    UIScrollView *scrollView = [[UIScrollView alloc] initWithFrame:CGRectMake(0, topPad, self.view.bounds.size.width, scrollHeight)];
+    UIScrollView *scrollView = [[UIScrollView alloc] initWithFrame:CGRectMake(CGRectGetMinX(safe), CGRectGetMinY(safe) + TOP_PAD, width, scrollHeight)];
+    scrollView.contentInsetAdjustmentBehavior = UIScrollViewContentInsetAdjustmentNever;
     int totalButtonCount = self.levelType==LMLevelClear?MAX_CLEAR_LEVEL:MAX_LEVEL;
     int buttonsPerPage = BUTTONS_PER_PAGE;
     int buttonPages = totalButtonCount/buttonsPerPage;
-    scrollView.contentSize = CGSizeMake(self.view.bounds.size.width*buttonPages, scrollHeight);
+    scrollView.contentSize = CGSizeMake(width*buttonPages, scrollHeight);
     scrollView.pagingEnabled=YES;
     for (int buttonPage = 0; buttonPage<buttonPages; buttonPage++) {
         for (int buttonHorizIndex = 0; buttonHorizIndex<buttonCountHoriz; buttonHorizIndex++) {
-            CGFloat x = sidePad+buttonHorizIndex*(horizSpacing+buttonWidth) + buttonPage*self.view.bounds.size.width;
+            CGFloat x = sidePad+buttonHorizIndex*(horizSpacing+buttonWidth) + buttonPage*width;
             for (int buttonVertIndex=0; buttonVertIndex<buttonCountVert; buttonVertIndex++) {
                 CGFloat y = buttonVertIndex*(vertSpacing+buttonHeight);
                 LMButtonView *button = [[LMButtonView alloc] initWithFrame:CGRectMake(x, y, buttonWidth, buttonHeight)];
                 button.delegate=self;
                 button.text=[NSString stringWithFormat:@"%d", buttonVertIndex*buttonCountHoriz+buttonHorizIndex+1+buttonsPerPage*buttonPage];
                 button.textColor=[UIColor blackColor];
-                double fontsize =25+15*(UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM());
+                double fontsize =25+15*(UIUserInterfaceIdiomPad==UIDevice.currentDevice.userInterfaceIdiom);
                 button.font=[UIFont fontWithName:LAZER_MAZE_FONT size:fontsize];
-                if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+                if (UIUserInterfaceIdiomPad==UIDevice.currentDevice.userInterfaceIdiom) {
                     button.radius=40;
                 }
                 //1-(buttonVertIndex+buttonHorizIndex)/7.
@@ -107,9 +110,9 @@
         }
     }
     scrollView.showsHorizontalScrollIndicator=NO;
-    UIPageControl *pager = [[UIPageControl alloc] initWithFrame:CGRectMake(0, self.view.bounds.size.height-40, self.view.bounds.size.width, 40)];
+    UIPageControl *pager = [[UIPageControl alloc] initWithFrame:CGRectMake(CGRectGetMinX(safe), CGRectGetMaxY(safe)-BOTTOM_PAD, width, BOTTOM_PAD)];
     pager.numberOfPages=buttonPages;
-    pager.currentPage=0;
+    pager.currentPage=selectedPage;
     [pager addTarget:self action:@selector(changePages) forControlEvents:UIControlEventValueChanged];
     self.pager=pager;
     pager.hidesForSinglePage=YES;
@@ -117,16 +120,22 @@
     [self.view addSubview:scrollView];
     scrollView.delegate=self;
     self.scrollView=scrollView;
+    scrollView.contentOffset = CGPointMake(width * selectedPage, 0);
+    [self updateButtonProgress];
 }
 
 - (void)changePages {
-    [self.scrollView scrollRectToVisible:CGRectMake(self.view.bounds.size.width*self.pager.currentPage, 0, self.view.bounds.size.width, self.view.bounds.size.height) animated:YES];
+    [self.scrollView setContentOffset:CGPointMake(CGRectGetWidth(self.scrollView.bounds) * self.pager.currentPage, 0) animated:YES];
 }
 
 #define ALPHA_UNAVAILABLE .4
 
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
+    [self updateButtonProgress];
+}
+
+- (void)updateButtonProgress {
     for (LMButtonView *button in self.scrollView.subviews) {
         if ([button isKindOfClass:[LMButtonView class]]&&![button.text isEqualToString:@"Menu"]) {
             BOOL available = [LMLevel completedLevel:[[button text] intValue]-1 type:self.levelType];
@@ -135,9 +144,7 @@
             //f(x) = (1-alpha)*x + alpha
             button.alpha=(1-ALPHA_UNAVAILABLE)*available + ALPHA_UNAVAILABLE;
             BOOL challengeComplete = [LMLevel completedChallengeForLevel:[[button text] intValue] type:self.levelType];
-            if (challengeComplete) {
-                button.starColor=[UIColor yellowColor];
-            }
+            button.starColor = challengeComplete ? UIColor.yellowColor : nil;
             [button setNeedsDisplay];
         }
     }
@@ -150,9 +157,24 @@
     menu.font =[UIFont fontWithName:LAZER_MAZE_FONT size:16];
     menu.text=@"Menu";
     menu.delegate=self;
+    self.menuButton = menu;
     [self.view addSubview:menu];
-    [self createButtons];
-	// Do any additional setup after loading the view.
+}
+
+- (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
+    CGRect safe = LMHeaderSafeFrame(self.view);
+    CGFloat leading = LMHeaderLeading(self.view);
+    self.menuButton.frame = CGRectMake(leading, CGRectGetMinY(safe) + 10, 60, 30);
+    for (UIView *view in self.view.subviews) {
+        if ([view isKindOfClass:UILabel.class]) {
+            view.frame = CGRectMake(leading + 70, CGRectGetMinY(safe), MAX(0, CGRectGetMaxX(safe) - leading - 85), 55);
+        }
+    }
+    if (!CGRectEqualToRect(safe, self.pickerLayoutFrame)) {
+        self.pickerLayoutFrame = safe;
+        [self createButtonsInRect:safe];
+    }
 }
 
 - (void)didReceiveMemoryWarning

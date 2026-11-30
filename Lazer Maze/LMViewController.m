@@ -15,6 +15,7 @@
 #import "LMButtonView.h"
 
 #import "LMViewController.h"
+#import "LMHeaderLayout.h"
 #import "LMGame.h"
 #import "LMView.h"
 #import "LMMirror.h"
@@ -31,7 +32,6 @@
 #import "LMDoor.h"
 #import "LMGameOverViewController.h"
 
-#import "UIImage+Crop.h"
 
 
 
@@ -46,6 +46,8 @@
 
 @property (strong, nonatomic) IBOutlet UIView *infoView;
 @property (strong, nonatomic) IBOutlet UILabel *typeLabel;
+@property (weak, nonatomic) LMButtonView *menuButton;
+@property (weak, nonatomic) LMButtonView *resetButton;
 
 @property (nonatomic) BOOL showingInfo;
 @property (nonatomic) BOOL moving;
@@ -64,6 +66,8 @@
 @end
 
 @implementation LMViewController
+
+static const CGFloat LMLevelTitleHeight = 40;
 
 @synthesize nameView=_nameView;
 - (void)setNameView:(UIView *)nameView {
@@ -108,18 +112,7 @@
     }
 }
 
-//takes an event and appends @" level %d", levelIndex
-- (void)checkpoint:(NSString *)event {
-#if BETA
-    NSString *checkpoint = [NSString stringWithFormat:@"%@ level %d", event, self.game.level.levelIndex];
-    [TestFlight passCheckpoint:checkpoint];
-#endif
-}
-
 - (IBAction)goToMenu:(id)sender {
-    if ([sender superview]) { //if pressed by button on screen, not programmatically called
-        [self checkpoint:@"Quit"];
-    }
     [NSObject cancelPreviousPerformRequestsWithTarget:self];
     [[NSNotificationCenter defaultCenter] removeObserver:self.game];
     [[NSNotificationCenter defaultCenter] removeObserver:self];//this is necessary to make sure running games do not trigger dead games' goalActivated:, which can cause a GameOver method to be called on a dead game view controller.
@@ -129,7 +122,6 @@
 }
 
 - (IBAction)reset:(id)sender {
-    [self checkpoint:@"Reset"];
     [self reset];
 }
 
@@ -138,7 +130,6 @@
 - (void)loadLevel:(int)levelNumber type:(LMLevelType)type {
     self.game.level = [[LMLevel alloc] initWithLevel:levelNumber type:type];
     [self.game resetChallenge];
-    [self checkpoint:@"Started"];
     self.view.backgroundColor=[UIColor blackColor];
 }
 
@@ -160,16 +151,12 @@
 - (void)reset {
     self.changingObjects=nil;
     self.selectedObject=nil;
-    for (id object in [self unchangingObjects]) {
-        while ([object respondsToSelector:@selector(isActivated)] && [object isActivated]) {
-            [object setActivations:0];
-        }
-    }
     [self.game resetGame];
     [self.gameView setNeedsDisplay];
     [self.unchangingView setNeedsDisplay];
     [self.instructionSuperview.subviews makeObjectsPerformSelector:@selector(removeFromSuperview)];//remove instructional views
-    [self.instructionSuperview addSubview:[self instructionalView]];//put them back
+    UIView *instruction = [self instructionalView];
+    if (instruction) [self.instructionSuperview addSubview:instruction];
     [self presentName];
     [self fadeName];
     [self.selectedGameView setNeedsDisplay];
@@ -188,20 +175,12 @@
     return 12;
 }
 
-@synthesize unitHeight=_unitHeight, unitWidth=_unitWidth;
-
 - (CGFloat)unitHeight {
-    if (!_unitHeight) {
-        _unitHeight = self.gameView.bounds.size.height/[self height];
-    }
-    return _unitHeight;
+    return self.gameView.bounds.size.height/[self height];
 }
 
 - (CGFloat)unitWidth {
-    if (!_unitWidth) {
-        _unitWidth=self.gameView.bounds.size.width/[self width];
-    }
-    return _unitWidth;
+    return self.gameView.bounds.size.width/[self width];
 }
 
 - (LMLocation)locationOfPoint:(CGPoint)point {
@@ -230,7 +209,7 @@
 
 - (LMObject <LMSelectableObject> *)selectableObjectAtPoint:(CGPoint)point {
     LMObject <LMSelectableObject> *objectTapped;
-    short maxDistance = (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM())?IPAD_MAX_DISTANCE_FROM_TOUCH:MAX_DISTANCE_FROM_TOUCH;
+    short maxDistance = (UIUserInterfaceIdiomPad==UIDevice.currentDevice.userInterfaceIdiom)?IPAD_MAX_DISTANCE_FROM_TOUCH:MAX_DISTANCE_FROM_TOUCH;
     double smallDistance = MAXFLOAT;//find object closest to tap
     
     for (LMObject <LMSelectableObject> *object in [self.game selectableObjects]) {
@@ -508,40 +487,46 @@
 }
 
 - (void)viewDidLayoutSubviews {
-    
     [super viewDidLayoutSubviews];
+    CGRect safe = LMHeaderSafeFrame(self.view);
+    CGFloat top = CGRectGetMinY(safe) + 10;
+    CGFloat left = CGRectGetMinX(safe);
+    CGFloat leading = LMHeaderLeading(self.view);
+    self.menuButton.frame = CGRectMake(leading, top, 80, 35);
+    self.resetButton.frame = CGRectMake(leading + 90, top, 80, 35);
+    self.challengeButton.frame = CGRectMake(leading + 180, top, MAX(0, CGRectGetMaxX(safe) - leading - 190), 35);
+
+    CGRect board = [self gameBoardFrameInRect:safe];
+    if (!CGRectEqualToRect(board, self.gameView.frame)) {
+        for (LMView *layer in @[self.gameView, self.unchangingView, self.highlightGameView, self.selectedGameView]) {
+            layer.frame = board;
+            [layer setNeedsDisplay];
+        }
+        self.changingObjects = nil;
+    }
+    [self layoutLevelOverlays];
+    CGFloat infoHeight = MAX(0, CGRectGetMinY(board) - CGRectGetMinY(safe));
+    self.infoView.frame = CGRectMake(left, CGRectGetMinY(safe) - (self.showingInfo ? 0 : infoHeight), CGRectGetWidth(safe), infoHeight);
 }
 
 - (void)fadeName {
-    UIView *nameView = [self nameView];//do this out here because if created in animation block, position will be animated
-    [UIView animateWithDuration:1.5 delay:.5 options:UIViewAnimationOptionCurveEaseInOut animations:^{
+    UIView *nameView = self.nameView;
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 2 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+        [UIView animateWithDuration:1.5 animations:^{
             nameView.alpha=0;
-    } completion:^(BOOL c){
-        if (!c) {
-            [self performSelector:@selector(fadeName) withObject:nil afterDelay:0];
-        }
-    }];
+        }];
+    });
 }
 
 - (void)viewDidAppear:(BOOL)animated {
     [self hideInfoViewAnimated:NO];//doesn't work in willappear, called too often in didlayoutsubviews
     [self fadeName];
-    [UIApplication sharedApplication].statusBarHidden=YES;
-    if ([self respondsToSelector:@selector(setNeedsStatusBarAppearanceUpdate)]) {
-        // iOS 7
-        [self performSelector:@selector(setNeedsStatusBarAppearanceUpdate)];
-    }
     [self turnThingsOn];
     [super viewDidAppear:animated];
 }
 
 - (BOOL)prefersStatusBarHidden {
     return YES;
-}
-
-- (void)viewDidDisappear:(BOOL)animated {
-    [UIApplication sharedApplication].statusBarHidden=NO;
-    [super viewDidDisappear:animated];
 }
 
 - (void)presentName {
@@ -565,12 +550,14 @@
 - (UIView *)nameView {
     if (!_nameView) {
         NSString *name = [self.game.level name];
-        UITextView *nameView = [[UITextView alloc] initWithFrame:CGRectMake(0, 0, 300, 40)];
-        nameView.center=self.gameView.center;
+        UILabel *nameView = [[UILabel alloc] initWithFrame:CGRectMake(0, 0, 300, LMLevelTitleHeight)];
         [self.view addSubview:nameView];
         nameView.text=name;
         nameView.font=[UIFont fontWithName:LAZER_MAZE_FONT size:20];
         nameView.textAlignment=NSTextAlignmentCenter;
+        nameView.textColor=UIColor.blackColor;
+        nameView.backgroundColor=UIColor.whiteColor;
+        nameView.adjustsFontSizeToFitWidth=YES;
         nameView.userInteractionEnabled=NO;
         
         [[nameView layer] setBorderColor:[[UIColor whiteColor] CGColor]];
@@ -578,15 +565,48 @@
         [[nameView layer] setCornerRadius:15];
         [nameView setClipsToBounds:YES];
         _nameView=nameView;
+        [self layoutLevelOverlays];
     }
     return _nameView;
+}
+
+- (void)layoutLevelOverlays {
+    CGRect board = self.gameView.frame;
+    CGFloat headerBottom = CGRectGetMaxY(self.menuButton.frame);
+    CGFloat gap = CGRectGetMinY(board) - headerBottom;
+    CGRect titleBounds = _nameView.bounds;
+    titleBounds.size.width = MIN(300, CGRectGetWidth(self.view.safeAreaLayoutGuide.layoutFrame));
+    _nameView.bounds = titleBounds;
+    _nameView.center = CGPointMake(CGRectGetMidX(board), headerBottom + gap / 2);
+    _nameView.hidden = gap < CGRectGetHeight(_nameView.bounds);
+    UITextView *instruction = (UITextView *)self.instructionSuperview.subviews.lastObject;
+    if (instruction) [self layoutInstructionalView:instruction];
+}
+
+- (void)layoutInstructionalView:(UITextView *)instruction {
+    CGRect board = self.gameView.bounds;
+    if (CGRectIsEmpty(board)) return;
+
+    CGFloat referenceWidth = UIDevice.currentDevice.userInterfaceIdiom == UIUserInterfaceIdiomPad ? 768 : 320;
+    CGFloat scale = CGRectGetWidth(board) / referenceWidth;
+    CGRect frame = CGRectApplyAffineTransform([self.game.level rectForInstruction], CGAffineTransformMakeScale(scale, scale));
+    CGFloat width = MIN(CGRectGetWidth(frame), CGRectGetWidth(board));
+    CGFloat textHeight = ceil([instruction sizeThatFits:CGSizeMake(width, CGFLOAT_MAX)].height);
+    if (textHeight > CGRectGetHeight(board)) {
+        width = CGRectGetWidth(board);
+        textHeight = ceil([instruction sizeThatFits:CGSizeMake(width, CGFLOAT_MAX)].height);
+    }
+    CGFloat height = MAX(CGRectGetHeight(frame), textHeight);
+    CGFloat x = MIN(CGRectGetMinX(frame), CGRectGetMaxX(board) - width);
+    CGFloat y = MAX(CGRectGetMinY(board), MIN(CGRectGetMinY(frame), CGRectGetMaxY(board) - height));
+    instruction.frame = CGRectMake(x, y, width, height);
 }
 
 - (UIView *)instructionalView {
     UITextView *view;
     NSString * instruction = [self.game.level instruction];
     if (instruction) {
-        view = [[UITextView alloc] initWithFrame:[self.game.level rectForInstruction]];
+        view = [[UITextView alloc] initWithFrame:CGRectZero];
         view.alpha=.7;
         view.text=instruction;
         view.textColor = [UIColor blackColor];
@@ -599,6 +619,7 @@
         [[view layer] setBorderWidth:2.3];
         [[view layer] setCornerRadius:15];
         [view setClipsToBounds:YES];
+        [self layoutInstructionalView:view];
     }
     return view;
 }
@@ -611,16 +632,22 @@
     }
 }
 
+- (CGRect)gameBoardFrameInRect:(CGRect)safe {
+    CGFloat ratio = (CGFloat)[self height] / [self width];
+    CGFloat width = MIN(CGRectGetWidth(safe), MAX(0, CGRectGetHeight(safe) - 55 - LMLevelTitleHeight) / ratio);
+    CGFloat height = width * ratio;
+    return CGRectMake(CGRectGetMidX(safe) - width / 2, CGRectGetMaxY(safe) - height, width, height);
+}
+
 - (void)setUpGameViews {
-    CGFloat totalWidth = self.view.bounds.size.width;
-    CGFloat totalHeight = self.view.bounds.size.height;
-    double ratioHeightToWidth = ((double)[self height])/[self width];//height/width
-    CGFloat gameViewHeight = totalWidth*ratioHeightToWidth;
-    CGRect gameViewFrame = CGRectMake(0, totalHeight-gameViewHeight, totalWidth, gameViewHeight);
+    CGRect gameViewFrame = [self gameBoardFrameInRect:self.view.bounds];
     
     LMView *gameView = [[LMView alloc] initWithFrame:gameViewFrame type:DisplayChanging interpreter:self];
     self.gameView=gameView;
     gameView.backgroundColor=[UIColor clearColor];
+    gameView.isAccessibilityElement = YES;
+    gameView.accessibilityLabel = @"Game board";
+    gameView.accessibilityIdentifier = @"game-board";
     [self.view addSubview:gameView];
     
     UIPanGestureRecognizer *pan = [[UIPanGestureRecognizer alloc] initWithTarget:self action:@selector(panOnGameView:)];
@@ -670,12 +697,14 @@
     LMButtonView *menu = [[LMButtonView alloc] initWithFrame:CGRectMake(10, 10, menuSize.width, menuSize.height)];
     menu.text=@"Menu";
     menu.delegate=self;
+    self.menuButton=menu;
     [self.view insertSubview:menu belowSubview:self.infoView];
     
     CGSize resetSize = menuSize;
     LMButtonView *reset = [[LMButtonView alloc] initWithFrame:CGRectMake(20+resetSize.width, 10, resetSize.width, resetSize.height)];
     reset.text=@"Reset";
     reset.delegate=self;
+    self.resetButton=reset;
     [self.view insertSubview:reset belowSubview:self.infoView];
     
     LMButtonView *challenge = [[LMButtonView alloc] initWithFrame:CGRectMake(30+menuSize.width+resetSize.width, 10, self.view.bounds.size.width-(40+menuSize.width+resetSize.width), menuSize.height)];
@@ -686,17 +715,11 @@
     
     [self setUpGameViews];
     
-    CGFloat totalWidth = self.view.bounds.size.width;
-    CGFloat totalHeight = self.view.bounds.size.height;
-    double ratioHeightToWidth = ((double)[self height])/[self width];//height/width
-    CGFloat gameViewHeight = totalWidth*ratioHeightToWidth;
-    
     self.view.backgroundColor=[UIColor blackColor];
     self.gameView.backgroundColor=[UIColor clearColor];
     
-    [self.instructionSuperview addSubview:[self instructionalView]];
-    
-    self.infoView.frame = CGRectMake(0, 0, totalWidth, totalHeight-gameViewHeight);
+    UIView *instruction = [self instructionalView];
+    if (instruction) [self.instructionSuperview addSubview:instruction];
     
     self.infoView.backgroundColor=[UIColor blackColor];
     self.showingInfo=YES;//will hide
@@ -880,17 +903,10 @@
 #define GAME_OVER_DELAY 0 //even though this is zero, it helps by running on the next run of the run loop
 
 - (void)achievementDone:(NSString *)identifier percent:(double)percent {
+    if (!GKLocalPlayer.localPlayer.isAuthenticated) return;
     GKAchievement *achievement = [[GKAchievement alloc] initWithIdentifier:identifier];
-    if (achievement) {
-        achievement.percentComplete = percent*100;
-        [achievement reportAchievementWithCompletionHandler:^(NSError *error)
-         {
-             if (error)
-             {
-                 
-             }
-         }];
-    }
+    achievement.percentComplete = MIN(100, percent * 100);
+    [GKAchievement reportAchievements:@[achievement] withCompletionHandler:nil];
 }
 
 - (void)gameOver {
@@ -904,15 +920,20 @@
     }
 }
 
-//code from http://stackoverflow.com/questions/13007512/how-to-take-a-round-screen-shot
 - (UIImage *)screenShot
 {
-    UIGraphicsBeginImageContext(CGSizeMake(self.view.bounds.size.width, self.view.bounds.size.height));
-    [self.view.window.layer renderInContext:UIGraphicsGetCurrentContext()];
-    UIImage *viewImage = UIGraphicsGetImageFromCurrentImageContext();
-    UIGraphicsEndImageContext();
-    UIImage *croppedImage = [viewImage crop:self.gameView.frame];
-    return croppedImage;
+    CGRect board = self.gameView.frame;
+    if (CGRectIsEmpty(board)) return nil;
+    UIGraphicsImageRenderer *renderer = [[UIGraphicsImageRenderer alloc] initWithSize:board.size];
+    UIView *instruction = self.instructionSuperview.subviews.lastObject;
+    BOOL wasHidden = instruction.hidden;
+    instruction.hidden = YES;
+    UIImage *image = [renderer imageWithActions:^(UIGraphicsImageRendererContext *context) {
+        CGContextTranslateCTM(context.CGContext, -CGRectGetMinX(board), -CGRectGetMinY(board));
+        [self.view.layer renderInContext:context.CGContext];
+    }];
+    instruction.hidden = wasHidden;
+    return image;
 }
 
 - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
@@ -963,7 +984,7 @@ static CGPoint centerOfRect(CGRect rect) {
 
 - (double)crosshairsRadius {
     if (!_crosshairsRadius||!self.selectedObject) { //if not initialized, at zero, or not on screen, set to default
-        if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+        if (UIUserInterfaceIdiomPad==UIDevice.currentDevice.userInterfaceIdiom) {
             _crosshairsRadius = 40*2;
         } else {
             _crosshairsRadius = 20*2;
