@@ -571,21 +571,34 @@
     CGFloat gap = CGRectGetMinY(board) - headerBottom;
     _nameView.center = CGPointMake(CGRectGetMidX(board), headerBottom + gap / 2);
     _nameView.hidden = gap < CGRectGetHeight(_nameView.bounds);
-    UIView *instruction = self.instructionSuperview.subviews.lastObject;
-    if (instruction) instruction.frame = [self instructionFrame];
+    UITextView *instruction = (UITextView *)self.instructionSuperview.subviews.lastObject;
+    if (instruction) [self layoutInstructionalView:instruction];
 }
 
-- (CGRect)instructionFrame {
+- (void)layoutInstructionalView:(UITextView *)instruction {
+    CGRect board = self.gameView.bounds;
+    if (CGRectIsEmpty(board)) return;
+
     CGFloat referenceWidth = UIDevice.currentDevice.userInterfaceIdiom == UIUserInterfaceIdiomPad ? 768 : 320;
-    CGFloat scale = CGRectGetWidth(self.gameView.bounds) / referenceWidth;
-    return CGRectApplyAffineTransform([self.game.level rectForInstruction], CGAffineTransformMakeScale(scale, scale));
+    CGFloat scale = CGRectGetWidth(board) / referenceWidth;
+    CGRect frame = CGRectApplyAffineTransform([self.game.level rectForInstruction], CGAffineTransformMakeScale(scale, scale));
+    CGFloat width = MIN(CGRectGetWidth(frame), CGRectGetWidth(board));
+    CGFloat textHeight = ceil([instruction sizeThatFits:CGSizeMake(width, CGFLOAT_MAX)].height);
+    if (textHeight > CGRectGetHeight(board)) {
+        width = CGRectGetWidth(board);
+        textHeight = ceil([instruction sizeThatFits:CGSizeMake(width, CGFLOAT_MAX)].height);
+    }
+    CGFloat height = MAX(CGRectGetHeight(frame), textHeight);
+    CGFloat x = MIN(CGRectGetMinX(frame), CGRectGetMaxX(board) - width);
+    CGFloat y = MAX(CGRectGetMinY(board), MIN(CGRectGetMinY(frame), CGRectGetMaxY(board) - height));
+    instruction.frame = CGRectMake(x, y, width, height);
 }
 
 - (UIView *)instructionalView {
     UITextView *view;
     NSString * instruction = [self.game.level instruction];
     if (instruction) {
-        view = [[UITextView alloc] initWithFrame:[self instructionFrame]];
+        view = [[UITextView alloc] initWithFrame:CGRectZero];
         view.alpha=.7;
         view.text=instruction;
         view.textColor = [UIColor blackColor];
@@ -598,6 +611,7 @@
         [[view layer] setBorderWidth:2.3];
         [[view layer] setCornerRadius:15];
         [view setClipsToBounds:YES];
+        [self layoutInstructionalView:view];
     }
     return view;
 }
