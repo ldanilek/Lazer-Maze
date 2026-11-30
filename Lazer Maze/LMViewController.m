@@ -15,6 +15,7 @@
 #import "LMButtonView.h"
 
 #import "LMViewController.h"
+#import "LMHeaderLayout.h"
 #import "LMGame.h"
 #import "LMView.h"
 #import "LMMirror.h"
@@ -485,12 +486,13 @@
 
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
-    CGRect safe = self.view.safeAreaLayoutGuide.layoutFrame;
+    CGRect safe = LMHeaderSafeFrame(self.view);
     CGFloat top = CGRectGetMinY(safe) + 10;
     CGFloat left = CGRectGetMinX(safe);
-    self.menuButton.frame = CGRectMake(left + 10, top, 80, 35);
-    self.resetButton.frame = CGRectMake(left + 100, top, 80, 35);
-    self.challengeButton.frame = CGRectMake(left + 190, top, CGRectGetWidth(safe) - 200, 35);
+    CGFloat leading = LMHeaderLeading(self.view);
+    self.menuButton.frame = CGRectMake(leading, top, 80, 35);
+    self.resetButton.frame = CGRectMake(leading + 90, top, 80, 35);
+    self.challengeButton.frame = CGRectMake(leading + 180, top, MAX(0, CGRectGetMaxX(safe) - leading - 190), 35);
 
     CGRect board = [self gameBoardFrameInRect:safe];
     if (!CGRectEqualToRect(board, self.gameView.frame)) {
