@@ -48,6 +48,10 @@
     [replay tap];
     XCTAssertTrue([board waitForExistenceWithTimeout:5]);
     XCTAssertFalse(replay.exists);
+    [app.buttons[@"Menu"] tap];
+    XCTAssertTrue([firstLevel waitForExistenceWithTimeout:5]);
+    [app.buttons[@"Menu"] tap];
+    XCTAssertTrue([title waitForExistenceWithTimeout:5]);
 }
 
 @end

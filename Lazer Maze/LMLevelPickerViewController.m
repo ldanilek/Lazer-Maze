@@ -7,6 +7,7 @@
 //
 
 #import "LMLevelPickerViewController.h"
+#import "LMHeaderLayout.h"
 
 #import "LMViewController.h"
 #import "LMLevel.h"
@@ -162,11 +163,12 @@
 
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
-    CGRect safe = self.view.safeAreaLayoutGuide.layoutFrame;
-    self.menuButton.frame = CGRectMake(CGRectGetMinX(safe) + 10, CGRectGetMinY(safe) + 10, 60, 30);
+    CGRect safe = LMHeaderSafeFrame(self.view);
+    CGFloat leading = LMHeaderLeading(self.view);
+    self.menuButton.frame = CGRectMake(leading, CGRectGetMinY(safe) + 10, 60, 30);
     for (UIView *view in self.view.subviews) {
         if ([view isKindOfClass:UILabel.class]) {
-            view.frame = CGRectMake(CGRectGetMinX(safe) + 80, CGRectGetMinY(safe), CGRectGetWidth(safe) - 95, 55);
+            view.frame = CGRectMake(leading + 70, CGRectGetMinY(safe), MAX(0, CGRectGetMaxX(safe) - leading - 85), 55);
         }
     }
     if (!CGRectEqualToRect(safe, self.pickerLayoutFrame)) {

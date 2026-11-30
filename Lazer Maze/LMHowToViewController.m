@@ -7,6 +7,7 @@
 //
 
 #import "LMHowToViewController.h"
+#import "LMHeaderLayout.h"
 #import "LMButtonView.h"
 #import "LMOptions.h"
 
@@ -65,9 +66,10 @@
 
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
-    CGRect safe = self.view.safeAreaLayoutGuide.layoutFrame;
-    self.menuButton.frame = CGRectMake(CGRectGetMinX(safe)+10, CGRectGetMinY(safe)+10, 60, 30);
-    self.dontPanic.frame = CGRectMake(CGRectGetMinX(safe)+80, CGRectGetMinY(safe), CGRectGetWidth(safe)-95, 50);
+    CGRect safe = LMHeaderSafeFrame(self.view);
+    CGFloat leading = LMHeaderLeading(self.view);
+    self.menuButton.frame = CGRectMake(leading, CGRectGetMinY(safe)+10, 60, 30);
+    self.dontPanic.frame = CGRectMake(leading+70, CGRectGetMinY(safe), MAX(0, CGRectGetMaxX(safe)-leading-85), 50);
     self.instructions.frame = CGRectMake(CGRectGetMinX(safe), CGRectGetMinY(safe)+50, CGRectGetWidth(safe), MAX(0, CGRectGetHeight(safe)-50));
 }
 
