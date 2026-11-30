@@ -49,7 +49,7 @@
 - (void)viewWillAppear:(BOOL)animated {
     CGRect frame = CGRectMake(0, self.view.bounds.size.height/2, self.view.bounds.size.width, self.view.bounds.size.height/2);
     CGFloat textsize = 15;
-    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+    if (UIUserInterfaceIdiomPad==UIDevice.currentDevice.userInterfaceIdiom) {
         LMButtonView *button = [[LMButtonView alloc] initWithFrame:CGRectMake(10, 10, 100, 50)];
         button.text=@"Menu";
         button.textColor=[UIColor blackColor];

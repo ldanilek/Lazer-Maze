@@ -8,7 +8,7 @@
 
 #import <UIKit/UIKit.h>
 
-@interface LMAppDelegate : UIResponder <UIApplicationDelegate>
+@interface LMAppDelegate : UIResponder <UIApplicationDelegate, UIWindowSceneDelegate>
 
 @property (strong, nonatomic) UIWindow *window;
 

@@ -107,7 +107,12 @@
 }
 
 - (id)copyWithZone:(NSZone *)zone {
-    return [NSKeyedUnarchiver unarchiveObjectWithData:[NSKeyedArchiver archivedDataWithRootObject:self]];
+    NSData *data = [NSKeyedArchiver archivedDataWithRootObject:self requiringSecureCoding:NO error:NULL];
+    NSKeyedUnarchiver *unarchiver = [[NSKeyedUnarchiver alloc] initForReadingFromData:data error:NULL];
+    unarchiver.requiresSecureCoding = NO;
+    LMButton *copy = [unarchiver decodeObjectForKey:NSKeyedArchiveRootObjectKey];
+    [unarchiver finishDecoding];
+    return copy;
 }
 
 - (void)encodeWithCoder:(NSCoder *)aCoder {

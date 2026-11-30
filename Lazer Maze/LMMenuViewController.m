@@ -10,7 +10,6 @@
 #import "LMHowToViewController.h"
 #import "LMButtonView.h"
 #import "LMLevelPickerViewController.h"
-#import <GameKit/GameKit.h>
 
 @interface LMMenuViewController () <LMButtonDelegate>
 
@@ -57,12 +56,12 @@
 {
     randomize();
     CGFloat fullWidth = 260;
-    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+    if (UIUserInterfaceIdiomPad==UIDevice.currentDevice.userInterfaceIdiom) {
         fullWidth = self.view.bounds.size.width-150;
     }
-    UIFont *font = [UIFont fontWithName:LAZER_MAZE_FONT size:20+10*(UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM())];
+    UIFont *font = [UIFont fontWithName:LAZER_MAZE_FONT size:20+10*(UIUserInterfaceIdiomPad==UIDevice.currentDevice.userInterfaceIdiom)];
     CGFloat leftX = self.view.bounds.size.width/2-fullWidth/2;
-    CGFloat buttonHeight = 50+50*(UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM());
+    CGFloat buttonHeight = 50+50*(UIUserInterfaceIdiomPad==UIDevice.currentDevice.userInterfaceIdiom);
     CGFloat doubleButtonY = self.view.bounds.size.height*3/4-buttonHeight/2;//double button is with options and how to play
     CGFloat bottomTitleY = [self titleLabel].bounds.size.height+[self titleLabel].bounds.origin.y;
     //CGFloat averageLevelPickerHeight = (doubleButtonY+bottomTitleY)/2;//from top, this is the middle of the level picker button region
@@ -122,22 +121,16 @@
     [super viewDidLoad];
 	// Do any additional setup after loading the view.
     
-    //[self authenticateLocalPlayer];
 }
 
-- (void) authenticateLocalPlayer {
-    GKLocalPlayer *localPlayer = [GKLocalPlayer localPlayer];
-    __weak GKLocalPlayer *weakLocalPlayer = localPlayer;
-    localPlayer.authenticateHandler = ^(UIViewController *vc, NSError *error) {
-        if (vc) {
-            
-        } else if (weakLocalPlayer.authenticated) {
-            
-            //good. everything is connected
-        } else {
-            //not connected.
-        }
-    };
+- (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
+    UILabel *title = [self titleLabel];
+    CGRect safe = self.view.safeAreaLayoutGuide.layoutFrame;
+    CGFloat height = title.bounds.size.height;
+    title.frame = CGRectMake(CGRectGetMinX(safe) + 20, CGRectGetMinY(safe) + 12,
+                            CGRectGetWidth(safe) - 40, height);
+    title.adjustsFontSizeToFitWidth = YES;
 }
 
 - (void)didReceiveMemoryWarning

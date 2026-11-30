@@ -10,7 +10,8 @@
 #import "LMButtonView.h"
 #import "LMOptions.h"
 
-@interface LMHowToViewController () <LMButtonDelegate, UIAlertViewDelegate>
+@interface LMHowToViewController () <LMButtonDelegate>
+@property (weak, nonatomic) LMButtonView *menuButton;
 @property int easterEggCount;
 @end
 
@@ -43,10 +44,11 @@
     
     LMButtonView *menu = [[LMButtonView alloc] initWithFrame:CGRectMake(10, 30, 60, 30)];
     menu.font=[UIFont fontWithName:LAZER_MAZE_FONT size:16];
-    self.instructions.font = [UIFont fontWithName:LAZER_MAZE_FONT size:UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()? 29:19];
+    self.instructions.font = [UIFont fontWithName:LAZER_MAZE_FONT size:UIUserInterfaceIdiomPad==UIDevice.currentDevice.userInterfaceIdiom? 29:19];
     [self.view addSubview:menu];
     menu.delegate=self;
     menu.text=@"Menu";
+    self.menuButton=menu;
     
     UISwipeGestureRecognizer *swipe = [[UISwipeGestureRecognizer alloc] initWithTarget:self action:@selector(easterEgg:)];
     swipe.numberOfTouchesRequired=1;
@@ -61,19 +63,25 @@
 	// Do any additional setup after loading the view.
 }
 
+- (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
+    CGRect safe = self.view.safeAreaLayoutGuide.layoutFrame;
+    self.menuButton.frame = CGRectMake(CGRectGetMinX(safe)+10, CGRectGetMinY(safe)+10, 60, 30);
+    self.dontPanic.frame = CGRectMake(CGRectGetMinX(safe)+80, CGRectGetMinY(safe), CGRectGetWidth(safe)-95, 50);
+    self.instructions.frame = CGRectMake(CGRectGetMinX(safe), CGRectGetMinY(safe)+50, CGRectGetWidth(safe), MAX(0, CGRectGetHeight(safe)-50));
+}
+
 - (void)easterEgg:(UIGestureRecognizer *)gestureRecognizer {
     if (self.easterEggCount==5) {
-        UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Would you like to unlock all Levels?" message:Nil delegate:self cancelButtonTitle:@"No" otherButtonTitles:@"Yes", nil];
-        [alert show];
+        UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Would you like to unlock all Levels?" message:nil preferredStyle:UIAlertControllerStyleAlert];
+        [alert addAction:[UIAlertAction actionWithTitle:@"No" style:UIAlertActionStyleCancel handler:nil]];
+        [alert addAction:[UIAlertAction actionWithTitle:@"Yes" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+            [LMOptions unlockLevels];
+        }]];
+        [self presentViewController:alert animated:YES completion:nil];
     }
     
     self.easterEggCount++;
-}
-
-- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
-    if (buttonIndex!=[alertView cancelButtonIndex]) {
-        [LMOptions unlockLevels];
-    }
 }
 
 - (void)buttonPressed:(LMButtonView *)button {

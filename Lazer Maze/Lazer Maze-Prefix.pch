@@ -12,14 +12,6 @@
     #import <UIKit/UIKit.h>
     #import <Foundation/Foundation.h>
 
-
-#define BETA 0 //beta testing. Comment this out or set to 0 when release
-
-#if BETA
-#import "TestFlight.h"
-#define NSLog TFLog
-#endif
-
 #endif
 
 //randomizes rand() function
