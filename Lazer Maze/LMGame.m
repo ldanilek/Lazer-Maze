@@ -377,8 +377,8 @@
         self.mirrors=[aDecoder decodeObjectForKey:@"mirrors"];
         self.doors=[aDecoder decodeObjectForKey:@"doors"];
         self.selectedObject=[aDecoder decodeObjectForKey:@"selected"];
-        self.levelIndex=[aDecoder decodeIntegerForKey:@"levelIndex"];
-        self.levelType =[aDecoder decodeIntegerForKey:@"levelType"];
+        self.levelIndex=(int)[aDecoder decodeIntegerForKey:@"levelIndex"];
+        self.levelType=(LMLevelType)[aDecoder decodeIntegerForKey:@"levelType"];
         self.challengeActive = [aDecoder decodeBoolForKey:@"challengeActive"];
     }
     return self;

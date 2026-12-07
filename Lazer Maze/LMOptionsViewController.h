@@ -9,7 +9,7 @@
 #import <UIKit/UIKit.h>
 @class LMButtonView;
 
-@interface LMOptionsViewController : UIViewController <UIAlertViewDelegate>
+@interface LMOptionsViewController : UIViewController
 
 @property (weak, nonatomic) IBOutlet UISwitch *colorBlind;
 - (IBAction)colorBlindChanged:(id)sender;

@@ -88,14 +88,13 @@
         CGPoint centerPt;
         NSString *identifier = [self.interpreter identifierForIndex:n forView:self point:&centerPt];
         if (identifier) {
-            int fontSize = UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad ? 20:10;
+            int fontSize = UIDevice.currentDevice.userInterfaceIdiom==UIUserInterfaceIdiomPad ? 20:10;
             if (path.bounds.origin.x<5000) {//this might be infinite
                 centerPt=path.bounds.origin;
             } else {
                 NSLog(@"huh");
             }
-            [[UIColor whiteColor] set];
-            [identifier drawAtPoint:centerPt withFont:[UIFont systemFontOfSize:fontSize]];
+            [identifier drawAtPoint:centerPt withAttributes:@{NSFontAttributeName:[UIFont systemFontOfSize:fontSize], NSForegroundColorAttributeName:UIColor.whiteColor}];
         }
     }
     

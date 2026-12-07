@@ -25,10 +25,10 @@
                         <color key="backgroundColor" white="0.0" alpha="1" colorSpace="calibratedWhite"/>
                     </view>
                     <connections>
-                        <segue destination="0q4-Ta-5Qz" kind="modal" identifier="Select Level" modalTransitionStyle="crossDissolve" id="1oH-IT-WPT"/>
-                        <segue destination="8Qp-sA-wNv" kind="modal" identifier="Options" modalTransitionStyle="crossDissolve" id="KcW-Q5-9LU"/>
-                        <segue destination="joF-be-byl" kind="modal" identifier="How To Play" modalTransitionStyle="crossDissolve" id="Kn0-01-le0"/>
-                        <segue destination="joF-be-byl" kind="modal" identifier="About the Physics" modalTransitionStyle="crossDissolve" id="wUU-IK-GVN"/>
+                        <segue destination="0q4-Ta-5Qz" kind="modal" modalPresentationStyle="fullScreen" identifier="Select Level" modalTransitionStyle="crossDissolve" id="1oH-IT-WPT"/>
+                        <segue destination="8Qp-sA-wNv" kind="modal" modalPresentationStyle="fullScreen" identifier="Options" modalTransitionStyle="crossDissolve" id="KcW-Q5-9LU"/>
+                        <segue destination="joF-be-byl" kind="modal" modalPresentationStyle="fullScreen" identifier="How To Play" modalTransitionStyle="crossDissolve" id="Kn0-01-le0"/>
+                        <segue destination="joF-be-byl" kind="modal" modalPresentationStyle="fullScreen" identifier="About the Physics" modalTransitionStyle="crossDissolve" id="wUU-IK-GVN"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Dfj-Y3-00c" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -106,7 +106,7 @@
                     <connections>
                         <outlet property="colorBlind" destination="U5T-iL-xug" id="k0z-QE-bPN"/>
                         <outlet property="quickRotation" destination="VfW-Fq-JOL" id="WeT-dG-6Tc"/>
-                        <segue destination="NEW-Fo-khL" kind="modal" identifier="info" modalTransitionStyle="partialCurl" id="hpg-ep-3Rd"/>
+                        <segue destination="NEW-Fo-khL" kind="modal" modalPresentationStyle="fullScreen" identifier="info" modalTransitionStyle="partialCurl" id="hpg-ep-3Rd"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="axj-YK-xfU" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -148,7 +148,7 @@
                     <navigationItem key="navigationItem" id="BPH-r4-FJG"/>
                     <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="black"/>
                     <connections>
-                        <segue destination="2" kind="modal" identifier="level" modalTransitionStyle="flipHorizontal" id="uCo-zK-1aK"/>
+                        <segue destination="2" kind="modal" modalPresentationStyle="fullScreen" identifier="level" modalTransitionStyle="flipHorizontal" id="uCo-zK-1aK"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dRn-Eu-0NX" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -220,7 +220,7 @@
                     <connections>
                         <outlet property="infoView" destination="a5O-50-EWp" id="X35-fG-xPC"/>
                         <outlet property="typeLabel" destination="d6y-i1-mVY" id="OHZ-sz-gba"/>
-                        <segue destination="CRt-U5-ahD" kind="modal" identifier="gameover" modalTransitionStyle="crossDissolve" id="8Qh-N2-vup"/>
+                        <segue destination="CRt-U5-ahD" kind="modal" modalPresentationStyle="fullScreen" identifier="gameover" modalTransitionStyle="crossDissolve" id="8Qh-N2-vup"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="4" sceneMemberID="firstResponder"/>

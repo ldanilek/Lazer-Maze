@@ -108,18 +108,7 @@
     }
 }
 
-//takes an event and appends @" level %d", levelIndex
-- (void)checkpoint:(NSString *)event {
-#if BETA
-    NSString *checkpoint = [NSString stringWithFormat:@"%@ level %d", event, self.game.level.levelIndex];
-    [TestFlight passCheckpoint:checkpoint];
-#endif
-}
-
 - (IBAction)goToMenu:(id)sender {
-    if ([sender superview]) { //if pressed by button on screen, not programmatically called
-        [self checkpoint:@"Quit"];
-    }
     [NSObject cancelPreviousPerformRequestsWithTarget:self];
     [[NSNotificationCenter defaultCenter] removeObserver:self.game];
     [[NSNotificationCenter defaultCenter] removeObserver:self];//this is necessary to make sure running games do not trigger dead games' goalActivated:, which can cause a GameOver method to be called on a dead game view controller.
@@ -129,7 +118,6 @@
 }
 
 - (IBAction)reset:(id)sender {
-    [self checkpoint:@"Reset"];
     [self reset];
 }
 
@@ -138,7 +126,6 @@
 - (void)loadLevel:(int)levelNumber type:(LMLevelType)type {
     self.game.level = [[LMLevel alloc] initWithLevel:levelNumber type:type];
     [self.game resetChallenge];
-    [self checkpoint:@"Started"];
     self.view.backgroundColor=[UIColor blackColor];
 }
 
@@ -230,7 +217,7 @@
 
 - (LMObject <LMSelectableObject> *)selectableObjectAtPoint:(CGPoint)point {
     LMObject <LMSelectableObject> *objectTapped;
-    short maxDistance = (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM())?IPAD_MAX_DISTANCE_FROM_TOUCH:MAX_DISTANCE_FROM_TOUCH;
+    short maxDistance = (UIUserInterfaceIdiomPad==UIDevice.currentDevice.userInterfaceIdiom)?IPAD_MAX_DISTANCE_FROM_TOUCH:MAX_DISTANCE_FROM_TOUCH;
     double smallDistance = MAXFLOAT;//find object closest to tap
     
     for (LMObject <LMSelectableObject> *object in [self.game selectableObjects]) {
@@ -526,22 +513,12 @@
 - (void)viewDidAppear:(BOOL)animated {
     [self hideInfoViewAnimated:NO];//doesn't work in willappear, called too often in didlayoutsubviews
     [self fadeName];
-    [UIApplication sharedApplication].statusBarHidden=YES;
-    if ([self respondsToSelector:@selector(setNeedsStatusBarAppearanceUpdate)]) {
-        // iOS 7
-        [self performSelector:@selector(setNeedsStatusBarAppearanceUpdate)];
-    }
     [self turnThingsOn];
     [super viewDidAppear:animated];
 }
 
 - (BOOL)prefersStatusBarHidden {
     return YES;
-}
-
-- (void)viewDidDisappear:(BOOL)animated {
-    [UIApplication sharedApplication].statusBarHidden=NO;
-    [super viewDidDisappear:animated];
 }
 
 - (void)presentName {
@@ -621,6 +598,9 @@
     LMView *gameView = [[LMView alloc] initWithFrame:gameViewFrame type:DisplayChanging interpreter:self];
     self.gameView=gameView;
     gameView.backgroundColor=[UIColor clearColor];
+    gameView.isAccessibilityElement = YES;
+    gameView.accessibilityLabel = @"Game board";
+    gameView.accessibilityIdentifier = @"game-board";
     [self.view addSubview:gameView];
     
     UIPanGestureRecognizer *pan = [[UIPanGestureRecognizer alloc] initWithTarget:self action:@selector(panOnGameView:)];
@@ -686,17 +666,12 @@
     
     [self setUpGameViews];
     
-    CGFloat totalWidth = self.view.bounds.size.width;
-    CGFloat totalHeight = self.view.bounds.size.height;
-    double ratioHeightToWidth = ((double)[self height])/[self width];//height/width
-    CGFloat gameViewHeight = totalWidth*ratioHeightToWidth;
-    
     self.view.backgroundColor=[UIColor blackColor];
     self.gameView.backgroundColor=[UIColor clearColor];
     
     [self.instructionSuperview addSubview:[self instructionalView]];
     
-    self.infoView.frame = CGRectMake(0, 0, totalWidth, totalHeight-gameViewHeight);
+    self.infoView.frame = CGRectMake(0, 0, CGRectGetWidth(self.view.bounds), CGRectGetMinY(self.gameView.frame));
     
     self.infoView.backgroundColor=[UIColor blackColor];
     self.showingInfo=YES;//will hide
@@ -880,17 +855,10 @@
 #define GAME_OVER_DELAY 0 //even though this is zero, it helps by running on the next run of the run loop
 
 - (void)achievementDone:(NSString *)identifier percent:(double)percent {
+    if (!GKLocalPlayer.localPlayer.isAuthenticated) return;
     GKAchievement *achievement = [[GKAchievement alloc] initWithIdentifier:identifier];
-    if (achievement) {
-        achievement.percentComplete = percent*100;
-        [achievement reportAchievementWithCompletionHandler:^(NSError *error)
-         {
-             if (error)
-             {
-                 
-             }
-         }];
-    }
+    achievement.percentComplete = MIN(100, percent * 100);
+    [GKAchievement reportAchievements:@[achievement] withCompletionHandler:nil];
 }
 
 - (void)gameOver {
@@ -963,7 +931,7 @@ static CGPoint centerOfRect(CGRect rect) {
 
 - (double)crosshairsRadius {
     if (!_crosshairsRadius||!self.selectedObject) { //if not initialized, at zero, or not on screen, set to default
-        if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+        if (UIUserInterfaceIdiomPad==UIDevice.currentDevice.userInterfaceIdiom) {
             _crosshairsRadius = 40*2;
         } else {
             _crosshairsRadius = 20*2;

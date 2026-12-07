@@ -12,36 +12,34 @@
 #import "LMOptionsInfoViewController.h"
 #import <GameKit/GameKit.h>
 
-@interface LMOptionsViewController () <LMButtonDelegate, GKAchievementViewControllerDelegate>
+@interface LMOptionsViewController () <LMButtonDelegate, GKGameCenterControllerDelegate>
 @property LMOptionType optionInfoSelected;
 @end
 
 @implementation LMOptionsViewController
 
-- (void)gameCenterVC:(UIViewController *)vc {
-    [self presentViewController:vc animated:YES completion:^{
-        self.gameCenterButton.text=@"Achievements";
-    }];
-}
-
 - (void)authenticateLocalPlayer {
-    GKLocalPlayer *localPlayer = [GKLocalPlayer localPlayer];
+    GKLocalPlayer *localPlayer = GKLocalPlayer.localPlayer;
     if (localPlayer.isAuthenticated) {
         self.gameCenterButton.text=@"Achievements";
         [self showAchievements];
     } else {
-        __weak GKLocalPlayer *weakLocalPlayer = localPlayer;
+        __weak typeof(self) weakSelf = self;
         localPlayer.authenticateHandler = ^(UIViewController *vc, NSError *error) {
-            if (vc) {
-                [self performSelector:@selector(gameCenterVC:) withObject:vc afterDelay:1];
-            } else if (weakLocalPlayer.authenticated) {
-                self.gameCenterButton.text=@"Achievements";
-                //good. everything is connected
-            } else {
-                UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Game center cannot connect" message:[NSString stringWithFormat:@"Game center has error: %@", error] delegate:self cancelButtonTitle:@"Ok" otherButtonTitles:nil];
-                [alert show];
-                //not connected.
-            }
+            dispatch_async(dispatch_get_main_queue(), ^{
+                LMOptionsViewController *strongSelf = weakSelf;
+                if (GKLocalPlayer.localPlayer.isAuthenticated) {
+                    strongSelf.gameCenterButton.text = @"Achievements";
+                } else if (strongSelf.viewIfLoaded.window && !strongSelf.presentedViewController) {
+                    if (vc) {
+                        [strongSelf presentViewController:vc animated:YES completion:nil];
+                    } else if (error) {
+                        UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Game Center cannot connect" message:error.localizedDescription preferredStyle:UIAlertControllerStyleAlert];
+                        [alert addAction:[UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:nil]];
+                        [strongSelf presentViewController:alert animated:YES completion:nil];
+                    }
+                }
+            });
         };
     }
 }
@@ -51,19 +49,17 @@
 }
 
 - (IBAction)showAchievements {
-    if ([(GKLocalPlayer *)[GKLocalPlayer localPlayer] isAuthenticated]) {
-        GKAchievementViewController *achievements = [[GKAchievementViewController alloc] init];
-        if (achievements) {
-            achievements.achievementDelegate = self;
-            [self presentViewController:achievements animated:YES completion:nil];
-        }
+    if (GKLocalPlayer.localPlayer.isAuthenticated) {
+        GKGameCenterViewController *achievements = [[GKGameCenterViewController alloc] initWithState:GKGameCenterViewControllerStateAchievements];
+        achievements.gameCenterDelegate = self;
+        [self presentViewController:achievements animated:YES completion:nil];
     } else {
         [self authenticateLocalPlayer];
     }
 }
 
-- (void)achievementViewControllerDidFinish:(GKAchievementViewController *)viewController {
-    [self dismissViewControllerAnimated:YES completion:nil];
+- (void)gameCenterViewControllerDidFinish:(GKGameCenterViewController *)viewController {
+    [viewController dismissViewControllerAnimated:YES completion:nil];
 }
 
 
@@ -84,15 +80,8 @@
     }
 }
 
-#define RESET_TITLE @"Reset All Progress?"
-
-- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
-    if ([[alertView title] isEqualToString:RESET_TITLE] && buttonIndex!=alertView.cancelButtonIndex) {
-        [LMOptions resetProgress];
-    }
-}
-
 - (void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated];
     self.colorBlind.on=[LMOptions colorBlind];
     self.quickRotation.on=[LMOptions quickRotate];
 }
@@ -128,17 +117,6 @@
     [self.view addSubview:gameCenterAchievements];
     self.gameCenterButton=gameCenterAchievements;
     
-#if BETA
-    UIButton *unlockButton = [UIButton buttonWithType:UIButtonTypeRoundedRect];
-    CGRect frame = self.resetProgressButton.frame;
-    frame.origin.y-=80;
-    
-    unlockButton.frame = frame;
-    [unlockButton setTitle:@"Unlock Levels" forState:UIControlStateNormal];
-    [unlockButton addTarget:self action:@selector(unlockLevels:) forControlEvents:UIControlEventTouchUpInside];
-    [self.view addSubview:unlockButton];
-#endif
-    
     LMButtonView *menu = [[LMButtonView alloc] initWithFrame:CGRectMake(10, 30, 60, 30)];
     menu.font=[UIFont fontWithName:LAZER_MAZE_FONT size:16];
     [self.view addSubview:menu];
@@ -159,13 +137,13 @@
     }
 }
 
-- (void)unlockLevels:(UIButton *)sender {
-    [LMOptions unlockLevels];
-}
-
 - (IBAction)resetProgress:(id)sender {
-    UIAlertView *confirmation = [[UIAlertView alloc] initWithTitle:RESET_TITLE message:@"You can't undo this action" delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"Reset Progress", nil];
-    [confirmation show];
+    UIAlertController *confirmation = [UIAlertController alertControllerWithTitle:@"Reset All Progress?" message:@"You can't undo this action" preferredStyle:UIAlertControllerStyleAlert];
+    [confirmation addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [confirmation addAction:[UIAlertAction actionWithTitle:@"Reset Progress" style:UIAlertActionStyleDestructive handler:^(UIAlertAction *action) {
+        [LMOptions resetProgress];
+    }]];
+    [self presentViewController:confirmation animated:YES completion:nil];
 }
 
 -(UIStatusBarStyle)preferredStatusBarStyle{

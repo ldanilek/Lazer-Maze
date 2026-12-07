@@ -40,8 +40,23 @@
     if (self=[super initWithFrame:frame]) {
         //UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(tap:)];
         self.backgroundColor=[UIColor clearColor];
+        self.isAccessibilityElement=YES;
     }
     return self;
+}
+
+- (NSString *)accessibilityLabel {
+    return self.text;
+}
+
+- (UIAccessibilityTraits)accessibilityTraits {
+    return UIAccessibilityTraitButton | (self.userInteractionEnabled ? 0 : UIAccessibilityTraitNotEnabled);
+}
+
+- (BOOL)accessibilityActivate {
+    if (!self.userInteractionEnabled) return NO;
+    [self.delegate buttonPressed:self];
+    return YES;
 }
 
 - (void)setDepressed:(BOOL)depressed {
@@ -68,7 +83,7 @@
 #define IPAD_CANCEL_DISTANCE 100
 
 - (void)touchesMoved:(NSSet *)touches withEvent:(UIEvent *)event {
-    int cancel = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() ? IPAD_CANCEL_DISTANCE: CANCEL_DISTANCE;
+    int cancel = UIUserInterfaceIdiomPad==UIDevice.currentDevice.userInterfaceIdiom ? IPAD_CANCEL_DISTANCE: CANCEL_DISTANCE;
     UITouch *touch = [touches anyObject];
     CGPoint touchplace = [touch locationInView:self];
     self.depressed=CGRectContainsPoint(self.bounds, touchplace) || sqrt(pow(touchplace.x-self.bounds.size.width/2, 2)+pow(touchplace.y-self.bounds.size.height/2, 2))<cancel;
@@ -100,14 +115,14 @@
     UIBezierPath *roundedRect = [UIBezierPath bezierPathWithRoundedRect:self.bounds cornerRadius:self.radius];
     [roundedRect fill];
     if (!self.depressed) {
-        [self.textColor set];
-        CGSize size = [self.text sizeWithFont:self.font];
+        NSDictionary *attributes = @{NSFontAttributeName:self.font, NSForegroundColorAttributeName:self.textColor};
+        CGSize size = [self.text sizeWithAttributes:attributes];
         CGPoint topLeft = CGPointMake(self.bounds.size.width/2-size.width/2, self.bounds.size.height/2-size.height/2);
-        [self.text drawAtPoint:topLeft withFont:self.font];
+        [self.text drawAtPoint:topLeft withAttributes:attributes];
     }
     if (self.starColor) {
         UIBezierPath *star = [UIBezierPath bezierPath];
-        double size = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()?STAR_SIZE:SMALL_STAR_SIZE;
+        double size = UIUserInterfaceIdiomPad==UIDevice.currentDevice.userInterfaceIdiom?STAR_SIZE:SMALL_STAR_SIZE;
         CGPoint center = CGPointMake(size,size);
         CGFloat radius1 = size;
         CGFloat radius2 = size/2;
