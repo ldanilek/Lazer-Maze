@@ -496,6 +496,7 @@
             [layer setNeedsDisplay];
         }
         _nameView.center = self.gameView.center;
+        [self layoutInstructionalView:(UITextView *)self.instructionSuperview.subviews.lastObject];
     }
     CGFloat infoHeight = CGRectGetMinY(board) - CGRectGetMinY(bounds);
     self.infoView.frame = CGRectMake(CGRectGetMinX(bounds),
@@ -563,11 +564,30 @@
     return _nameView;
 }
 
+- (void)layoutInstructionalView:(UITextView *)instruction {
+    CGRect board = self.gameView.bounds;
+    if (!instruction || CGRectIsEmpty(board)) return;
+
+    CGRect frame = [self.game.level rectForInstruction];
+    if (!CGRectContainsRect(board, frame)) {
+        frame.size.width = MIN(CGRectGetWidth(frame), CGRectGetWidth(board));
+        CGFloat textHeight = ceil([instruction sizeThatFits:CGSizeMake(CGRectGetWidth(frame), CGFLOAT_MAX)].height);
+        if (textHeight > CGRectGetHeight(board)) {
+            frame.size.width = CGRectGetWidth(board);
+            textHeight = ceil([instruction sizeThatFits:CGSizeMake(CGRectGetWidth(frame), CGFLOAT_MAX)].height);
+        }
+        frame.size.height = MIN(MAX(CGRectGetHeight(frame), textHeight), CGRectGetHeight(board));
+        frame.origin.x = MAX(CGRectGetMinX(board), MIN(CGRectGetMinX(frame), CGRectGetMaxX(board) - CGRectGetWidth(frame)));
+        frame.origin.y = MAX(CGRectGetMinY(board), MIN(CGRectGetMinY(frame), CGRectGetMaxY(board) - CGRectGetHeight(frame)));
+    }
+    instruction.frame = frame;
+}
+
 - (UIView *)instructionalView {
     UITextView *view;
     NSString * instruction = [self.game.level instruction];
     if (instruction) {
-        view = [[UITextView alloc] initWithFrame:[self.game.level rectForInstruction]];
+        view = [[UITextView alloc] initWithFrame:CGRectZero];
         view.alpha=.7;
         view.text=instruction;
         view.textColor = [UIColor blackColor];
@@ -580,6 +600,7 @@
         [[view layer] setBorderWidth:2.3];
         [[view layer] setCornerRadius:15];
         [view setClipsToBounds:YES];
+        [self layoutInstructionalView:view];
     }
     return view;
 }
