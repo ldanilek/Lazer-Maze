@@ -175,20 +175,12 @@
     return 12;
 }
 
-@synthesize unitHeight=_unitHeight, unitWidth=_unitWidth;
-
 - (CGFloat)unitHeight {
-    if (!_unitHeight) {
-        _unitHeight = self.gameView.bounds.size.height/[self height];
-    }
-    return _unitHeight;
+    return CGRectGetHeight(self.gameView.bounds) / [self height];
 }
 
 - (CGFloat)unitWidth {
-    if (!_unitWidth) {
-        _unitWidth=self.gameView.bounds.size.width/[self width];
-    }
-    return _unitWidth;
+    return CGRectGetWidth(self.gameView.bounds) / [self width];
 }
 
 - (LMLocation)locationOfPoint:(CGPoint)point {
@@ -495,8 +487,20 @@
 }
 
 - (void)viewDidLayoutSubviews {
-    
     [super viewDidLayoutSubviews];
+    CGRect bounds = self.view.bounds;
+    CGRect board = [self gameBoardFrameInRect:bounds];
+    if (!CGRectEqualToRect(board, self.gameView.frame)) {
+        for (LMView *layer in @[self.gameView, self.unchangingView, self.highlightGameView, self.selectedGameView]) {
+            layer.frame = board;
+            [layer setNeedsDisplay];
+        }
+        _nameView.center = self.gameView.center;
+    }
+    CGFloat infoHeight = CGRectGetMinY(board) - CGRectGetMinY(bounds);
+    self.infoView.frame = CGRectMake(CGRectGetMinX(bounds),
+                                     CGRectGetMinY(bounds) - (self.showingInfo ? 0 : infoHeight),
+                                     CGRectGetWidth(bounds), infoHeight);
 }
 
 - (void)fadeName {
@@ -588,12 +592,15 @@
     }
 }
 
+- (CGRect)gameBoardFrameInRect:(CGRect)bounds {
+    CGFloat ratio = (CGFloat)[self height] / [self width];
+    CGFloat height = MIN(CGRectGetWidth(bounds) * ratio, MAX(0, CGRectGetHeight(bounds) - 45));
+    CGFloat width = height / ratio;
+    return CGRectMake(CGRectGetMidX(bounds) - width / 2, CGRectGetMaxY(bounds) - height, width, height);
+}
+
 - (void)setUpGameViews {
-    CGFloat totalWidth = self.view.bounds.size.width;
-    CGFloat totalHeight = self.view.bounds.size.height;
-    double ratioHeightToWidth = ((double)[self height])/[self width];//height/width
-    CGFloat gameViewHeight = totalWidth*ratioHeightToWidth;
-    CGRect gameViewFrame = CGRectMake(0, totalHeight-gameViewHeight, totalWidth, gameViewHeight);
+    CGRect gameViewFrame = [self gameBoardFrameInRect:self.view.bounds];
     
     LMView *gameView = [[LMView alloc] initWithFrame:gameViewFrame type:DisplayChanging interpreter:self];
     self.gameView=gameView;
