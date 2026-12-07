@@ -7,6 +7,7 @@
 //
 
 #import "LMOptionsViewController.h"
+#import "LMHeaderLayout.h"
 #import "LMButtonView.h"
 #import "LMOptions.h"
 #import "LMOptionsInfoViewController.h"
@@ -14,6 +15,7 @@
 
 @interface LMOptionsViewController () <LMButtonDelegate, GKGameCenterControllerDelegate>
 @property LMOptionType optionInfoSelected;
+@property (weak, nonatomic) LMButtonView *menuButton;
 @end
 
 @implementation LMOptionsViewController
@@ -122,7 +124,23 @@
     [self.view addSubview:menu];
     menu.delegate=self;
     menu.text=@"Menu";
-    
+    self.menuButton=menu;
+}
+
+- (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
+    CGRect safe = self.view.safeAreaLayoutGuide.layoutFrame;
+    CGFloat headerTop = CGRectGetMinY(LMHeaderSafeFrame(self.view));
+    CGFloat leading = LMHeaderLeading(self.view);
+    self.menuButton.frame = CGRectMake(leading, headerTop+10, 60, 30);
+    CGFloat width = MIN(300, CGRectGetWidth(safe)-20);
+    self.resetProgressButton.frame = CGRectMake(CGRectGetMidX(safe)-width/2, CGRectGetMaxY(safe)-50, width, 40);
+    self.gameCenterButton.frame = CGRectOffset(self.resetProgressButton.frame, 0, -50);
+    for (UIView *view in self.view.subviews) {
+        if ([view isKindOfClass:UILabel.class] && [((UILabel *)view).text isEqualToString:@"Options"]) {
+            view.frame = CGRectMake(leading+70, headerTop, MAX(0, CGRectGetMaxX(safe)-leading-85), 50);
+        }
+    }
 }
 
 - (void)buttonPressed:(LMButtonView *)button {

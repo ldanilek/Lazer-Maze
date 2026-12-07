@@ -405,12 +405,16 @@
     self.challengeActive = ![self.challenge isEqualToString:CHALLENGE_NONE];
 }
 
-- (void)resetGame {//only lazers and mirrors have changed
+- (void)resetGame {
     [self.level resetLevel];
+    self.selectedObject=nil;
+    self.walls=nil;
+    self.goals=nil;
     self.mirrors=nil;
     self.lazers=nil;
     self.buttons=nil;
     self.doors=nil;
+    [NSObject cancelPreviousPerformRequestsWithTarget:self];
     self.goalsActivatedRecently=nil;
 }
 
