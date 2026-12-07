@@ -18,10 +18,11 @@
     app.launchArguments = @[@"-Storage key for quick rotation", @"YES"];
     [app launch];
 
-    XCUIElement *foggy = app.buttons[@"Foggy"];
-    XCTAssertTrue([foggy waitForExistenceWithTimeout:10]);
+    XCUIElement *title = app.staticTexts[@"Lazer Maze"];
+    XCTAssertTrue([title waitForExistenceWithTimeout:10]);
+    XCTAssertGreaterThan(CGRectGetMinY(title.frame), CGRectGetWidth(app.frame) < 500 ? 40 : 20);
     [self attachScreenshotNamed:@"Main menu"];
-    [foggy tap];
+    [app.buttons[@"Foggy"] tap];
 
     XCUIElement *firstLevel = app.buttons[@"1"];
     XCTAssertTrue([firstLevel waitForExistenceWithTimeout:5]);
@@ -30,6 +31,9 @@
 
     XCUIElement *board = [app descendantsMatchingType:XCUIElementTypeAny][@"game-board"];
     XCTAssertTrue([board waitForExistenceWithTimeout:5]);
+    XCTAssertLessThan(CGRectGetMaxY(board.frame), CGRectGetMaxY(app.frame));
+    XCTAssertEqualWithAccuracy(CGRectGetHeight(board.frame) / CGRectGetWidth(board.frame), 1.2, 0.01);
+    XCTAssertTrue(app.buttons[@"Reset"].hittable);
     [self attachScreenshotNamed:@"Foggy level 1"];
 
     XCUICoordinate *laser = [board coordinateWithNormalizedOffset:CGVectorMake(.35, 5.5 / 12)];
@@ -41,6 +45,9 @@
     XCTAssertTrue(app.buttons[@"Next"].hittable);
     XCTAssertTrue(app.buttons[@"Share"].hittable);
     [self attachScreenshotNamed:@"First level completed"];
+    [replay tap];
+    XCTAssertTrue([board waitForExistenceWithTimeout:5]);
+    XCTAssertFalse(replay.exists);
 }
 
 @end

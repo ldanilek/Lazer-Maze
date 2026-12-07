@@ -11,6 +11,7 @@
 #import "LMOptions.h"
 
 @interface LMHowToViewController () <LMButtonDelegate>
+@property (weak, nonatomic) LMButtonView *menuButton;
 @property int easterEggCount;
 @end
 
@@ -47,6 +48,7 @@
     [self.view addSubview:menu];
     menu.delegate=self;
     menu.text=@"Menu";
+    self.menuButton=menu;
     
     UISwipeGestureRecognizer *swipe = [[UISwipeGestureRecognizer alloc] initWithTarget:self action:@selector(easterEgg:)];
     swipe.numberOfTouchesRequired=1;
@@ -59,6 +61,14 @@
     
     [super viewDidLoad];
 	// Do any additional setup after loading the view.
+}
+
+- (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
+    CGRect safe = self.view.safeAreaLayoutGuide.layoutFrame;
+    self.menuButton.frame = CGRectMake(CGRectGetMinX(safe)+10, CGRectGetMinY(safe)+10, 60, 30);
+    self.dontPanic.frame = CGRectMake(CGRectGetMinX(safe)+80, CGRectGetMinY(safe), CGRectGetWidth(safe)-95, 50);
+    self.instructions.frame = CGRectMake(CGRectGetMinX(safe), CGRectGetMinY(safe)+50, CGRectGetWidth(safe), MAX(0, CGRectGetHeight(safe)-50));
 }
 
 - (void)easterEgg:(UIGestureRecognizer *)gestureRecognizer {

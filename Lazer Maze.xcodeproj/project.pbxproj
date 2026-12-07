@@ -46,7 +46,6 @@
 		9B5960191683E49B0005CCBC /* MainStoryboard_iPhone.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9B5960171683E49B0005CCBC /* MainStoryboard_iPhone.storyboard */; };
 		9B59601C1683E49B0005CCBC /* MainStoryboard_iPad.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9B59601A1683E49B0005CCBC /* MainStoryboard_iPad.storyboard */; };
 		9B59601F1683E49B0005CCBC /* LMViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B59601E1683E49B0005CCBC /* LMViewController.m */; };
-		9B3D131E18AC58D200B9FC41 /* UIImage+Crop.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B3D131D18AC58D200B9FC41 /* UIImage+Crop.m */; };
 		9B5960281683E49B0005CCBC /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B595FFF1683E49B0005CCBC /* UIKit.framework */; };
 		9B5960291683E49B0005CCBC /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B5960011683E49B0005CCBC /* Foundation.framework */; };
 		9B5960311683E49B0005CCBC /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 9B59602F1683E49B0005CCBC /* InfoPlist.strings */; };
@@ -148,8 +147,6 @@
 		9B59601B1683E49B0005CCBC /* en */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = en; path = en.lproj/MainStoryboard_iPad.storyboard; sourceTree = "<group>"; };
 		9B59601D1683E49B0005CCBC /* LMViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LMViewController.h; sourceTree = "<group>"; };
 		9B59601E1683E49B0005CCBC /* LMViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LMViewController.m; sourceTree = "<group>"; };
-		9B3D131C18AC58D200B9FC41 /* UIImage+Crop.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "UIImage+Crop.h"; sourceTree = "<group>"; };
-		9B3D131D18AC58D200B9FC41 /* UIImage+Crop.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UIImage+Crop.m"; sourceTree = "<group>"; };
 		9B5960251683E49B0005CCBC /* Lazer MazeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Lazer MazeTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		9B5960301683E49B0005CCBC /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		9B5960331683E49B0005CCBC /* Lazer_MazeTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Lazer_MazeTests.m; sourceTree = "<group>"; };
@@ -365,8 +362,6 @@
 			children = (
 				9B59601D1683E49B0005CCBC /* LMViewController.h */,
 				9B59601E1683E49B0005CCBC /* LMViewController.m */,
-				9B3D131C18AC58D200B9FC41 /* UIImage+Crop.h */,
-				9B3D131D18AC58D200B9FC41 /* UIImage+Crop.m */,
 				9B6E2B7418AADB3F00FF845E /* LMGameOverViewController.h */,
 				9B6E2B7518AADB3F00FF845E /* LMGameOverViewController.m */,
 				9B59604A1683F5140005CCBC /* LMView.h */,
@@ -581,7 +576,6 @@
 				9B59600C1683E49B0005CCBC /* main.m in Sources */,
 				9B5960101683E49B0005CCBC /* LMAppDelegate.m in Sources */,
 				9B59601F1683E49B0005CCBC /* LMViewController.m in Sources */,
-				9B3D131E18AC58D200B9FC41 /* UIImage+Crop.m in Sources */,
 				9B59603F1683E6780005CCBC /* LMObject.m in Sources */,
 				9B5960421683EB6C0005CCBC /* LMWallSegment.m in Sources */,
 				9B5960451683EBCA0005CCBC /* LMLazer.m in Sources */,

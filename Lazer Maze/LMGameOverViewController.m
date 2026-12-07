@@ -10,6 +10,7 @@
 #import "LMButtonView.h"
 
 @interface LMGameOverViewController () <LMButtonDelegate>
+@property (nonatomic) BOOL didShowResults;
 @end
 
 @implementation LMGameOverViewController
@@ -84,8 +85,12 @@
 
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
-    CGFloat width = self.view.bounds.size.width;
-    CGFloat maxY = TOP_PADDING+MESSAGE_HEIGHT+2*BUTTON_HEIGHT+TOP_BETWEEN_BUTTONS;
+    if (self.didShowResults) return;
+    self.didShowResults = YES;
+    CGRect safe = self.view.safeAreaLayoutGuide.layoutFrame;
+    CGFloat width = CGRectGetWidth(safe);
+    CGFloat top = CGRectGetMinY(safe) + TOP_PADDING;
+    CGFloat maxY = top+MESSAGE_HEIGHT+VERT_MESSAGE_TO_BUTTONS+2*BUTTON_HEIGHT+TOP_BETWEEN_BUTTONS;
     NSMutableSet *buttons = [NSMutableSet set];
     for (int i=0; i<4; i++) {
         CGFloat x = SIDE_PADDING;
@@ -94,7 +99,7 @@
         BOOL bigReplayButton = !self.nextLevelExists && i==0;
         if (!self.nextLevelExists && i==1) continue;
         if (bigReplayButton) buttonWidth = width-2*SIDE_PADDING;
-        LMButtonView *button = [[LMButtonView alloc] initWithFrame:CGRectMake(x, TOP_PADDING+MESSAGE_HEIGHT+VERT_MESSAGE_TO_BUTTONS+(BUTTON_HEIGHT+TOP_BETWEEN_BUTTONS)*(i/2), buttonWidth, BUTTON_HEIGHT)];
+        LMButtonView *button = [[LMButtonView alloc] initWithFrame:CGRectMake(CGRectGetMinX(safe)+x, top+MESSAGE_HEIGHT+VERT_MESSAGE_TO_BUTTONS+(BUTTON_HEIGHT+TOP_BETWEEN_BUTTONS)*(i/2), buttonWidth, BUTTON_HEIGHT)];
         button.text=@[PLAY_AGAIN_MESSAGE, NEXT_LEVEL_MESSAGE, SELECT_LEVEL_MESSAGE, SHARE_MESSAGE][i];
         button.delegate=self;
         [buttons addObject:button];
@@ -102,7 +107,7 @@
         [self.view insertSubview:button belowSubview:self.screenshot];
     }
     
-    UITextView *messageLabel = [[UITextView alloc] initWithFrame:CGRectMake(0, TOP_PADDING, width, MESSAGE_HEIGHT)];
+    UITextView *messageLabel = [[UITextView alloc] initWithFrame:CGRectMake(CGRectGetMinX(safe), top, width, MESSAGE_HEIGHT)];
     messageLabel.textAlignment=NSTextAlignmentCenter;
     messageLabel.text=[NSString stringWithFormat:(self.challenge?CHALLENGED_MESSAGE:MESSAGE), self.levelIndex];
     messageLabel.alpha=0;
@@ -113,10 +118,8 @@
     messageLabel.font=[UIFont fontWithName:LAZER_MAZE_FONT size:20];
     [self.view addSubview:messageLabel];
     
-    CGRect frame = self.screenshot.frame;
-    CGFloat freeSpace = self.view.bounds.size.height-maxY;
-    frame.size.height = freeSpace*.8;
-    frame.origin.y=maxY+freeSpace*.1;
+    CGFloat freeSpace = MAX(0, CGRectGetMaxY(safe)-maxY);
+    CGRect frame = CGRectMake(CGRectGetMinX(safe), maxY+freeSpace*.1, width, freeSpace*.8);
     
 #define SCREENSHOT_ANIMATE_DURATION 1.
     [UIView animateWithDuration:SCREENSHOT_ANIMATE_DURATION animations:^{

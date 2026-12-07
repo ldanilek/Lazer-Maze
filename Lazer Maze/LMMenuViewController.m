@@ -123,6 +123,16 @@
     
 }
 
+- (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
+    UILabel *title = [self titleLabel];
+    CGRect safe = self.view.safeAreaLayoutGuide.layoutFrame;
+    CGFloat height = title.bounds.size.height;
+    title.frame = CGRectMake(CGRectGetMinX(safe) + 20, CGRectGetMinY(safe) + 12,
+                            CGRectGetWidth(safe) - 40, height);
+    title.adjustsFontSizeToFitWidth = YES;
+}
+
 - (void)didReceiveMemoryWarning
 {
     [super didReceiveMemoryWarning];

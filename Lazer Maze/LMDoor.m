@@ -260,9 +260,9 @@
     
     //now set max and min angles
     double angle2 = angleFromCornerToCorner(self.hinge, futureSwingingCorner);
-    if (abs(angle1-angle2)>M_PI_2+.01) {
+    if (fabs(angle1-angle2)>M_PI_2+.01) {
         angle1+=M_PI*2;
-        if (abs(angle1-angle2)>M_PI_2+.01) {
+        if (fabs(angle1-angle2)>M_PI_2+.01) {
             angle1-=4*M_PI;
         }
     }
