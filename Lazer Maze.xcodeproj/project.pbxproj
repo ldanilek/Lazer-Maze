@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		000000000000000000000103 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000104 /* LaunchScreen.storyboard */; };
+		000000000000000000000101 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000102 /* Assets.xcassets */; };
 		9B0BC0B21895A401005F5052 /* Level13;0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9B0BC0B11895A401005F5052 /* Level13;0.plist */; };
 		9B0F356918AD504500A12BCC /* Level26;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9B0F356818AD504500A12BCC /* Level26;1.plist */; };
 		9B1266C01742F29C00436EA1 /* Level18;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9B1266BF1742F29C00436EA1 /* Level18;1.plist */; };
@@ -27,14 +29,10 @@
 		9B1A6310188B8FC6007CB813 /* Level32;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9B1A630F188B8FC6007CB813 /* Level32;1.plist */; };
 		9B2389F31693589B00492E2D /* LMButton.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B2389F21693589B00492E2D /* LMButton.m */; };
 		9B358BFE18A44B0D00036899 /* Level16;0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9B358BFD18A44B0D00036899 /* Level16;0.plist */; };
-		9B3D131E18AC58D200B9FC41 /* UIImage+Crop.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B3D131D18AC58D200B9FC41 /* UIImage+Crop.m */; };
-		9B3D13A118AC729300B9FC41 /* Social.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B3D13A018AC729300B9FC41 /* Social.framework */; };
+		000000000000000000000201 /* LazerMazeUITests.m in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000202 /* LazerMazeUITests.m */; };
+		000000000000000000000212 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B5960031683E49B0005CCBC /* CoreGraphics.framework */; };
 		9B3F5E7717AD7D1D0088D697 /* LMButtonView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B3F5E7617AD7D1D0088D697 /* LMButtonView.m */; };
 		9B4A120C177898C9001E03BD /* Level19;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9B4A120B177898C9001E03BD /* Level19;1.plist */; };
-		9B4F9A9916B8CFD2009FA96F /* libTestFlight.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B4F9A9516B8CFD2009FA96F /* libTestFlight.a */; };
-		9B4F9A9A16B8CFD2009FA96F /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 9B4F9A9616B8CFD2009FA96F /* README.md */; };
-		9B4F9A9B16B8CFD2009FA96F /* release_notes.md in Resources */ = {isa = PBXBuildFile; fileRef = 9B4F9A9716B8CFD2009FA96F /* release_notes.md */; };
-		9B4F9A9D16B8D01F009FA96F /* libz.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B4F9A9C16B8D01E009FA96F /* libz.dylib */; };
 		9B4F9AA016B8D731009FA96F /* LMHowToViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B4F9A9F16B8D731009FA96F /* LMHowToViewController.m */; };
 		9B5077C4177B51AE004FB5C2 /* Level3;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9B5077C3177B51AE004FB5C2 /* Level3;1.plist */; };
 		9B5077C7177B5A68004FB5C2 /* LMDoor.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B5077C6177B5A68004FB5C2 /* LMDoor.m */; };
@@ -45,13 +43,10 @@
 		9B59600A1683E49B0005CCBC /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 9B5960081683E49B0005CCBC /* InfoPlist.strings */; };
 		9B59600C1683E49B0005CCBC /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B59600B1683E49B0005CCBC /* main.m */; };
 		9B5960101683E49B0005CCBC /* LMAppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B59600F1683E49B0005CCBC /* LMAppDelegate.m */; };
-		9B5960121683E49B0005CCBC /* Default.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B5960111683E49B0005CCBC /* Default.png */; };
-		9B5960141683E49B0005CCBC /* Default@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B5960131683E49B0005CCBC /* Default@2x.png */; };
-		9B5960161683E49B0005CCBC /* Default-568h@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B5960151683E49B0005CCBC /* Default-568h@2x.png */; };
 		9B5960191683E49B0005CCBC /* MainStoryboard_iPhone.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9B5960171683E49B0005CCBC /* MainStoryboard_iPhone.storyboard */; };
 		9B59601C1683E49B0005CCBC /* MainStoryboard_iPad.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9B59601A1683E49B0005CCBC /* MainStoryboard_iPad.storyboard */; };
 		9B59601F1683E49B0005CCBC /* LMViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B59601E1683E49B0005CCBC /* LMViewController.m */; };
-		9B5960271683E49B0005CCBC /* SenTestingKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B5960261683E49B0005CCBC /* SenTestingKit.framework */; };
+		9B3D131E18AC58D200B9FC41 /* UIImage+Crop.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B3D131D18AC58D200B9FC41 /* UIImage+Crop.m */; };
 		9B5960281683E49B0005CCBC /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B595FFF1683E49B0005CCBC /* UIKit.framework */; };
 		9B5960291683E49B0005CCBC /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B5960011683E49B0005CCBC /* Foundation.framework */; };
 		9B5960311683E49B0005CCBC /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 9B59602F1683E49B0005CCBC /* InfoPlist.strings */; };
@@ -67,20 +62,14 @@
 		9B7E68B4170F77C4006FFCDC /* LMOptionsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7E68B3170F77C4006FFCDC /* LMOptionsViewController.m */; };
 		9B7E68B7170F785C006FFCDC /* LMOptions.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7E68B6170F785C006FFCDC /* LMOptions.m */; };
 		9B8E250D17B0A25C00057E3A /* NSSet+Convenience.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B8E250C17B0A25C00057E3A /* NSSet+Convenience.m */; };
-		9B8E250E17B0A25C00057E3A /* NSSet+Convenience.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B8E250C17B0A25C00057E3A /* NSSet+Convenience.m */; };
 		9B964AD1189A03AC00FDBB42 /* Level30;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9B964AD0189A03AC00FDBB42 /* Level30;1.plist */; };
 		9B964AD3189A13C800FDBB42 /* Level29;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9B964AD2189A13C800FDBB42 /* Level29;1.plist */; };
 		9B964AD5189B0AA700FDBB42 /* Level25;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9B964AD4189B0AA700FDBB42 /* Level25;1.plist */; };
 		9B9CE1E018A6C247008BD2E6 /* LMPortal.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B9CE1DF18A6C247008BD2E6 /* LMPortal.m */; };
-		9BAAF57C18BAE40A0067A455 /* LazerMazeAppIconIPadLowRes.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAAF57B18BAE40A0067A455 /* LazerMazeAppIconIPadLowRes.png */; };
-		9BAAF58018BAE5AE0067A455 /* LazerMazeAppIconIPad.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAAF57F18BAE5AE0067A455 /* LazerMazeAppIconIPad.png */; };
-		9BAAF58218BAE5B60067A455 /* LazerMazeAppIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAAF58118BAE5B60067A455 /* LazerMazeAppIcon.png */; };
-		9BAAF58418BAE6320067A455 /* LazerMazeAppIconLowRes.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAAF58318BAE6320067A455 /* LazerMazeAppIconLowRes.png */; };
 		9BCDB11D16B874DF00C4385F /* LMMenuViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BCDB11C16B874DF00C4385F /* LMMenuViewController.m */; };
 		9BCDB12016B8755000C4385F /* LMLevelPickerViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BCDB11F16B8755000C4385F /* LMLevelPickerViewController.m */; };
 		9BCDB12316B879A900C4385F /* LMLevel.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BCDB12216B879A900C4385F /* LMLevel.m */; };
 		9BD1770818BE95FA00BA48C4 /* LMOptionsInfoViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BD1770718BE95FA00BA48C4 /* LMOptionsInfoViewController.m */; };
-		9BD5C77018C2DD0100778308 /* Default~ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BD5C76F18C2DD0100778308 /* Default~ipad.png */; };
 		9BD9EB47173D9F2F0056A459 /* Level1;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BD9EB46173D9F2F0056A459 /* Level1;1.plist */; };
 		9BDED40B18B5AFC4006D927E /* Level10;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED40A18B5AFC4006D927E /* Level10;1.plist */; };
 		9BDED40D18B7B2D0006D927E /* Level23;1.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED40C18B7B2D0006D927E /* Level23;1.plist */; };
@@ -90,14 +79,16 @@
 		9BDED41718BA7E50006D927E /* Level7;0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED41618BA7E50006D927E /* Level7;0.plist */; };
 		9BDED41918BA7E66006D927E /* Level14;0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED41818BA7E66006D927E /* Level14;0.plist */; };
 		9BDED41B18BA7E73006D927E /* Level15;0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BDED41A18BA7E73006D927E /* Level15;0.plist */; };
-		9BED8B3A18C2E096004EFAEC /* Default-586h@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BED8B3918C2E096004EFAEC /* Default-586h@2x.png */; };
-		9BED8B3E18C2E37C004EFAEC /* LazerMazeAppIcon7.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BED8B3D18C2E37C004EFAEC /* LazerMazeAppIcon7.png */; };
-		9BED8B4418C2E433004EFAEC /* LazerMazeAppIconIPad7.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BED8B4318C2E433004EFAEC /* LazerMazeAppIconIPad7.png */; };
-		9BED8B4618C2E47A004EFAEC /* LazerMazeAppIconIPadLowRes7.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BED8B4518C2E47A004EFAEC /* LazerMazeAppIconIPadLowRes7.png */; };
-		9BED8B4C18C2EE3A004EFAEC /* Default.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BED8B4B18C2EE3A004EFAEC /* Default.png */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		000000000000000000000210 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9B595FF21683E49B0005CCBC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9B595FFA1683E49B0005CCBC;
+			remoteInfo = "Lazer Maze";
+		};
 		9B59602A1683E49B0005CCBC /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 9B595FF21683E49B0005CCBC /* Project object */;
@@ -108,6 +99,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		000000000000000000000104 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		000000000000000000000102 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		9B0BC0B11895A401005F5052 /* Level13;0.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level13;0.plist"; sourceTree = "<group>"; };
 		9B0F356818AD504500A12BCC /* Level26;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level26;1.plist"; sourceTree = "<group>"; };
 		9B1266BF1742F29C00436EA1 /* Level18;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level18;1.plist"; sourceTree = "<group>"; };
@@ -130,17 +123,11 @@
 		9B2389F11693589B00492E2D /* LMButton.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMButton.h; sourceTree = "<group>"; };
 		9B2389F21693589B00492E2D /* LMButton.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMButton.m; sourceTree = "<group>"; };
 		9B358BFD18A44B0D00036899 /* Level16;0.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level16;0.plist"; sourceTree = "<group>"; };
-		9B3D131C18AC58D200B9FC41 /* UIImage+Crop.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIImage+Crop.h"; sourceTree = "<group>"; };
-		9B3D131D18AC58D200B9FC41 /* UIImage+Crop.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIImage+Crop.m"; sourceTree = "<group>"; };
-		9B3D13A018AC729300B9FC41 /* Social.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Social.framework; path = System/Library/Frameworks/Social.framework; sourceTree = SDKROOT; };
+		000000000000000000000202 /* LazerMazeUITests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LazerMazeUITests.m; sourceTree = "<group>"; };
+		000000000000000000000203 /* Lazer MazeUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Lazer MazeUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		9B3F5E7517AD7D1D0088D697 /* LMButtonView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMButtonView.h; sourceTree = "<group>"; };
 		9B3F5E7617AD7D1D0088D697 /* LMButtonView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMButtonView.m; sourceTree = "<group>"; };
 		9B4A120B177898C9001E03BD /* Level19;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level19;1.plist"; sourceTree = "<group>"; };
-		9B4F9A9516B8CFD2009FA96F /* libTestFlight.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libTestFlight.a; sourceTree = "<group>"; };
-		9B4F9A9616B8CFD2009FA96F /* README.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = README.md; sourceTree = "<group>"; };
-		9B4F9A9716B8CFD2009FA96F /* release_notes.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = release_notes.md; sourceTree = "<group>"; };
-		9B4F9A9816B8CFD2009FA96F /* TestFlight.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TestFlight.h; sourceTree = "<group>"; };
-		9B4F9A9C16B8D01E009FA96F /* libz.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libz.dylib; path = usr/lib/libz.dylib; sourceTree = SDKROOT; };
 		9B4F9A9E16B8D730009FA96F /* LMHowToViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMHowToViewController.h; sourceTree = "<group>"; };
 		9B4F9A9F16B8D731009FA96F /* LMHowToViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMHowToViewController.m; sourceTree = "<group>"; };
 		9B5077C3177B51AE004FB5C2 /* Level3;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level3;1.plist"; sourceTree = "<group>"; };
@@ -157,18 +144,14 @@
 		9B59600D1683E49B0005CCBC /* Lazer Maze-Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Lazer Maze-Prefix.pch"; sourceTree = "<group>"; };
 		9B59600E1683E49B0005CCBC /* LMAppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LMAppDelegate.h; sourceTree = "<group>"; };
 		9B59600F1683E49B0005CCBC /* LMAppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LMAppDelegate.m; sourceTree = "<group>"; };
-		9B5960111683E49B0005CCBC /* Default.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Default.png; sourceTree = "<group>"; };
-		9B5960131683E49B0005CCBC /* Default@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default@2x.png"; sourceTree = "<group>"; };
-		9B5960151683E49B0005CCBC /* Default-568h@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-568h@2x.png"; sourceTree = "<group>"; };
 		9B5960181683E49B0005CCBC /* en */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = en; path = en.lproj/MainStoryboard_iPhone.storyboard; sourceTree = "<group>"; };
 		9B59601B1683E49B0005CCBC /* en */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = en; path = en.lproj/MainStoryboard_iPad.storyboard; sourceTree = "<group>"; };
 		9B59601D1683E49B0005CCBC /* LMViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LMViewController.h; sourceTree = "<group>"; };
 		9B59601E1683E49B0005CCBC /* LMViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LMViewController.m; sourceTree = "<group>"; };
-		9B5960251683E49B0005CCBC /* Lazer MazeTests.octest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Lazer MazeTests.octest"; sourceTree = BUILT_PRODUCTS_DIR; };
-		9B5960261683E49B0005CCBC /* SenTestingKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SenTestingKit.framework; path = Library/Frameworks/SenTestingKit.framework; sourceTree = DEVELOPER_DIR; };
-		9B59602E1683E49B0005CCBC /* Lazer MazeTests-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Lazer MazeTests-Info.plist"; sourceTree = "<group>"; };
+		9B3D131C18AC58D200B9FC41 /* UIImage+Crop.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "UIImage+Crop.h"; sourceTree = "<group>"; };
+		9B3D131D18AC58D200B9FC41 /* UIImage+Crop.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UIImage+Crop.m"; sourceTree = "<group>"; };
+		9B5960251683E49B0005CCBC /* Lazer MazeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Lazer MazeTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		9B5960301683E49B0005CCBC /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		9B5960321683E49B0005CCBC /* Lazer_MazeTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Lazer_MazeTests.h; sourceTree = "<group>"; };
 		9B5960331683E49B0005CCBC /* Lazer_MazeTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Lazer_MazeTests.m; sourceTree = "<group>"; };
 		9B59603D1683E6780005CCBC /* LMObject.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMObject.h; sourceTree = "<group>"; };
 		9B59603E1683E6780005CCBC /* LMObject.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMObject.m; sourceTree = "<group>"; };
@@ -197,10 +180,6 @@
 		9B964AD4189B0AA700FDBB42 /* Level25;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level25;1.plist"; sourceTree = "<group>"; };
 		9B9CE1DE18A6C247008BD2E6 /* LMPortal.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMPortal.h; sourceTree = "<group>"; };
 		9B9CE1DF18A6C247008BD2E6 /* LMPortal.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMPortal.m; sourceTree = "<group>"; };
-		9BAAF57B18BAE40A0067A455 /* LazerMazeAppIconIPadLowRes.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LazerMazeAppIconIPadLowRes.png; sourceTree = "<group>"; };
-		9BAAF57F18BAE5AE0067A455 /* LazerMazeAppIconIPad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LazerMazeAppIconIPad.png; sourceTree = "<group>"; };
-		9BAAF58118BAE5B60067A455 /* LazerMazeAppIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LazerMazeAppIcon.png; sourceTree = "<group>"; };
-		9BAAF58318BAE6320067A455 /* LazerMazeAppIconLowRes.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LazerMazeAppIconLowRes.png; sourceTree = "<group>"; };
 		9BCDB11B16B874DF00C4385F /* LMMenuViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMMenuViewController.h; sourceTree = "<group>"; };
 		9BCDB11C16B874DF00C4385F /* LMMenuViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMMenuViewController.m; sourceTree = "<group>"; };
 		9BCDB11E16B8755000C4385F /* LMLevelPickerViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMLevelPickerViewController.h; sourceTree = "<group>"; };
@@ -209,7 +188,6 @@
 		9BCDB12216B879A900C4385F /* LMLevel.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMLevel.m; sourceTree = "<group>"; };
 		9BD1770618BE95FA00BA48C4 /* LMOptionsInfoViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMOptionsInfoViewController.h; sourceTree = "<group>"; };
 		9BD1770718BE95FA00BA48C4 /* LMOptionsInfoViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMOptionsInfoViewController.m; sourceTree = "<group>"; };
-		9BD5C76F18C2DD0100778308 /* Default~ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default~ipad.png"; sourceTree = "<group>"; };
 		9BD9EB46173D9F2F0056A459 /* Level1;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level1;1.plist"; sourceTree = "<group>"; };
 		9BDED40A18B5AFC4006D927E /* Level10;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level10;1.plist"; sourceTree = "<group>"; };
 		9BDED40C18B7B2D0006D927E /* Level23;1.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level23;1.plist"; sourceTree = "<group>"; };
@@ -219,25 +197,25 @@
 		9BDED41618BA7E50006D927E /* Level7;0.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level7;0.plist"; sourceTree = "<group>"; };
 		9BDED41818BA7E66006D927E /* Level14;0.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level14;0.plist"; sourceTree = "<group>"; };
 		9BDED41A18BA7E73006D927E /* Level15;0.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Level15;0.plist"; sourceTree = "<group>"; };
-		9BED8B3918C2E096004EFAEC /* Default-586h@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-586h@2x.png"; sourceTree = "<group>"; };
-		9BED8B3D18C2E37C004EFAEC /* LazerMazeAppIcon7.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LazerMazeAppIcon7.png; sourceTree = "<group>"; };
-		9BED8B4318C2E433004EFAEC /* LazerMazeAppIconIPad7.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LazerMazeAppIconIPad7.png; sourceTree = "<group>"; };
-		9BED8B4518C2E47A004EFAEC /* LazerMazeAppIconIPadLowRes7.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LazerMazeAppIconIPadLowRes7.png; sourceTree = "<group>"; };
-		9BED8B4B18C2EE3A004EFAEC /* Default.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Default.png; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		000000000000000000000213 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000212 /* CoreGraphics.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		9B595FF81683E49B0005CCBC /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				9B5FA31318BEBBD700ED5A97 /* GameKit.framework in Frameworks */,
-				9B3D13A118AC729300B9FC41 /* Social.framework in Frameworks */,
 				9B5960001683E49B0005CCBC /* UIKit.framework in Frameworks */,
 				9B5960021683E49B0005CCBC /* Foundation.framework in Frameworks */,
 				9B5960041683E49B0005CCBC /* CoreGraphics.framework in Frameworks */,
-				9B4F9A9D16B8D01F009FA96F /* libz.dylib in Frameworks */,
-				9B4F9A9916B8CFD2009FA96F /* libTestFlight.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -245,7 +223,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9B5960271683E49B0005CCBC /* SenTestingKit.framework in Frameworks */,
 				9B5960281683E49B0005CCBC /* UIKit.framework in Frameworks */,
 				9B5960291683E49B0005CCBC /* Foundation.framework in Frameworks */,
 			);
@@ -254,33 +231,20 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		9B4F9A9416B8CFD2009FA96F /* TestFlightSDK1 */ = {
+		000000000000000000000204 /* Lazer MazeUITests */ = {
 			isa = PBXGroup;
 			children = (
-				9B4F9A9C16B8D01E009FA96F /* libz.dylib */,
-				9B4F9A9516B8CFD2009FA96F /* libTestFlight.a */,
-				9B4F9A9616B8CFD2009FA96F /* README.md */,
-				9B4F9A9716B8CFD2009FA96F /* release_notes.md */,
-				9B4F9A9816B8CFD2009FA96F /* TestFlight.h */,
+				000000000000000000000202 /* LazerMazeUITests.m */,
 			);
-			path = TestFlightSDK1;
+			path = "Lazer MazeUITests";
 			sourceTree = "<group>";
 		};
 		9B595FF01683E49B0005CCBC = {
 			isa = PBXGroup;
 			children = (
-				9BED8B4B18C2EE3A004EFAEC /* Default.png */,
-				9BED8B3918C2E096004EFAEC /* Default-586h@2x.png */,
-				9BD5C76F18C2DD0100778308 /* Default~ipad.png */,
-				9BAAF57F18BAE5AE0067A455 /* LazerMazeAppIconIPad.png */,
-				9BED8B4318C2E433004EFAEC /* LazerMazeAppIconIPad7.png */,
-				9BED8B4518C2E47A004EFAEC /* LazerMazeAppIconIPadLowRes7.png */,
-				9BAAF57B18BAE40A0067A455 /* LazerMazeAppIconIPadLowRes.png */,
-				9BAAF58318BAE6320067A455 /* LazerMazeAppIconLowRes.png */,
-				9BED8B3D18C2E37C004EFAEC /* LazerMazeAppIcon7.png */,
-				9BAAF58118BAE5B60067A455 /* LazerMazeAppIcon.png */,
 				9B5960051683E49B0005CCBC /* Lazer Maze */,
 				9B59602C1683E49B0005CCBC /* Lazer MazeTests */,
+				000000000000000000000204 /* Lazer MazeUITests */,
 				9B595FFE1683E49B0005CCBC /* Frameworks */,
 				9B595FFC1683E49B0005CCBC /* Products */,
 			);
@@ -290,7 +254,8 @@
 			isa = PBXGroup;
 			children = (
 				9B595FFB1683E49B0005CCBC /* Lazer Maze.app */,
-				9B5960251683E49B0005CCBC /* Lazer MazeTests.octest */,
+				9B5960251683E49B0005CCBC /* Lazer MazeTests.xctest */,
+				000000000000000000000203 /* Lazer MazeUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -299,11 +264,9 @@
 			isa = PBXGroup;
 			children = (
 				9B5FA31218BEBBD700ED5A97 /* GameKit.framework */,
-				9B3D13A018AC729300B9FC41 /* Social.framework */,
 				9B595FFF1683E49B0005CCBC /* UIKit.framework */,
 				9B5960011683E49B0005CCBC /* Foundation.framework */,
 				9B5960031683E49B0005CCBC /* CoreGraphics.framework */,
-				9B5960261683E49B0005CCBC /* SenTestingKit.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -311,6 +274,8 @@
 		9B5960051683E49B0005CCBC /* Lazer Maze */ = {
 			isa = PBXGroup;
 			children = (
+				000000000000000000000104 /* LaunchScreen.storyboard */,
+				000000000000000000000102 /* Assets.xcassets */,
 				9B5FA31418BECFC900ED5A97 /* Lazer Maze.entitlements */,
 				9B59600E1683E49B0005CCBC /* LMAppDelegate.h */,
 				9B59600F1683E49B0005CCBC /* LMAppDelegate.m */,
@@ -332,7 +297,6 @@
 				9B3F5E7617AD7D1D0088D697 /* LMButtonView.m */,
 				9B8E250B17B0A25C00057E3A /* NSSet+Convenience.h */,
 				9B8E250C17B0A25C00057E3A /* NSSet+Convenience.m */,
-				9B4F9A9416B8CFD2009FA96F /* TestFlightSDK1 */,
 				9BCDB11A16B874AC00C4385F /* Game */,
 				9B5960491683F00C0005CCBC /* Model */,
 				9B5960061683E49B0005CCBC /* Supporting Files */,
@@ -347,9 +311,6 @@
 				9B5960081683E49B0005CCBC /* InfoPlist.strings */,
 				9B59600B1683E49B0005CCBC /* main.m */,
 				9B59600D1683E49B0005CCBC /* Lazer Maze-Prefix.pch */,
-				9B5960111683E49B0005CCBC /* Default.png */,
-				9B5960131683E49B0005CCBC /* Default@2x.png */,
-				9B5960151683E49B0005CCBC /* Default-568h@2x.png */,
 			);
 			name = "Supporting Files";
 			sourceTree = "<group>";
@@ -357,7 +318,6 @@
 		9B59602C1683E49B0005CCBC /* Lazer MazeTests */ = {
 			isa = PBXGroup;
 			children = (
-				9B5960321683E49B0005CCBC /* Lazer_MazeTests.h */,
 				9B5960331683E49B0005CCBC /* Lazer_MazeTests.m */,
 				9B59602D1683E49B0005CCBC /* Supporting Files */,
 			);
@@ -367,7 +327,6 @@
 		9B59602D1683E49B0005CCBC /* Supporting Files */ = {
 			isa = PBXGroup;
 			children = (
-				9B59602E1683E49B0005CCBC /* Lazer MazeTests-Info.plist */,
 				9B59602F1683E49B0005CCBC /* InfoPlist.strings */,
 			);
 			name = "Supporting Files";
@@ -406,10 +365,10 @@
 			children = (
 				9B59601D1683E49B0005CCBC /* LMViewController.h */,
 				9B59601E1683E49B0005CCBC /* LMViewController.m */,
-				9B6E2B7418AADB3F00FF845E /* LMGameOverViewController.h */,
-				9B6E2B7518AADB3F00FF845E /* LMGameOverViewController.m */,
 				9B3D131C18AC58D200B9FC41 /* UIImage+Crop.h */,
 				9B3D131D18AC58D200B9FC41 /* UIImage+Crop.m */,
+				9B6E2B7418AADB3F00FF845E /* LMGameOverViewController.h */,
+				9B6E2B7518AADB3F00FF845E /* LMGameOverViewController.m */,
 				9B59604A1683F5140005CCBC /* LMView.h */,
 				9B59604B1683F5140005CCBC /* LMView.m */,
 			);
@@ -459,6 +418,21 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		000000000000000000000205 /* Lazer MazeUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000207 /* Build configuration list for PBXNativeTarget "Lazer MazeUITests" */;
+			buildPhases = (
+				000000000000000000000206 /* Sources */,
+				000000000000000000000213 /* Frameworks */,
+			);
+			dependencies = (
+				000000000000000000000211 /* PBXTargetDependency */,
+			);
+			name = "Lazer MazeUITests";
+			productName = "Lazer MazeUITests";
+			productReference = 000000000000000000000203 /* Lazer MazeUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		9B595FFA1683E49B0005CCBC /* Lazer Maze */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 9B5960371683E49B0005CCBC /* Build configuration list for PBXNativeTarget "Lazer Maze" */;
@@ -483,7 +457,6 @@
 				9B5960201683E49B0005CCBC /* Sources */,
 				9B5960211683E49B0005CCBC /* Frameworks */,
 				9B5960221683E49B0005CCBC /* Resources */,
-				9B5960231683E49B0005CCBC /* ShellScript */,
 			);
 			buildRules = (
 			);
@@ -492,8 +465,8 @@
 			);
 			name = "Lazer MazeTests";
 			productName = "Lazer MazeTests";
-			productReference = 9B5960251683E49B0005CCBC /* Lazer MazeTests.octest */;
-			productType = "com.apple.product-type.bundle";
+			productReference = 9B5960251683E49B0005CCBC /* Lazer MazeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -502,7 +475,7 @@
 			isa = PBXProject;
 			attributes = {
 				CLASSPREFIX = LM;
-				LastUpgradeCheck = 0450;
+				LastUpgradeCheck = 2660;
 				ORGANIZATIONNAME = "Ship Shape";
 				TargetAttributes = {
 					9B595FFA1683E49B0005CCBC = {
@@ -517,7 +490,7 @@
 			};
 			buildConfigurationList = 9B595FF51683E49B0005CCBC /* Build configuration list for PBXProject "Lazer Maze" */;
 			compatibilityVersion = "Xcode 3.2";
-			developmentRegion = English;
+			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
@@ -529,6 +502,7 @@
 			targets = (
 				9B595FFA1683E49B0005CCBC /* Lazer Maze */,
 				9B5960241683E49B0005CCBC /* Lazer MazeTests */,
+				000000000000000000000205 /* Lazer MazeUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -538,38 +512,28 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				000000000000000000000103 /* LaunchScreen.storyboard in Resources */,
+				000000000000000000000101 /* Assets.xcassets in Resources */,
 				9B1A6306188A15BB007CB813 /* Level12;0.plist in Resources */,
 				9B964AD5189B0AA700FDBB42 /* Level25;1.plist in Resources */,
 				9BDED40B18B5AFC4006D927E /* Level10;1.plist in Resources */,
 				9B964AD3189A13C800FDBB42 /* Level29;1.plist in Resources */,
 				9B1A62F81888690D007CB813 /* Level5;0.plist in Resources */,
 				9B1A6300188970AD007CB813 /* Level21;1.plist in Resources */,
-				9BED8B3A18C2E096004EFAEC /* Default-586h@2x.png in Resources */,
-				9BED8B4418C2E433004EFAEC /* LazerMazeAppIconIPad7.png in Resources */,
-				9BED8B4618C2E47A004EFAEC /* LazerMazeAppIconIPadLowRes7.png in Resources */,
-				9BED8B3E18C2E37C004EFAEC /* LazerMazeAppIcon7.png in Resources */,
 				9B59600A1683E49B0005CCBC /* InfoPlist.strings in Resources */,
 				9BDED41B18BA7E73006D927E /* Level15;0.plist in Resources */,
 				9BDED41518BA7E43006D927E /* Level6;0.plist in Resources */,
 				9B0F356918AD504500A12BCC /* Level26;1.plist in Resources */,
 				9B1A63021889E5D1007CB813 /* Level11;0.plist in Resources */,
-				9B5960121683E49B0005CCBC /* Default.png in Resources */,
 				9B1A62FC1888EA0E007CB813 /* Level10;0.plist in Resources */,
 				9B964AD1189A03AC00FDBB42 /* Level30;1.plist in Resources */,
-				9BAAF57C18BAE40A0067A455 /* LazerMazeAppIconIPadLowRes.png in Resources */,
-				9BED8B4C18C2EE3A004EFAEC /* Default.png in Resources */,
-				9BAAF58418BAE6320067A455 /* LazerMazeAppIconLowRes.png in Resources */,
 				9BDED41318B9B417006D927E /* Level9;0.plist in Resources */,
-				9B5960141683E49B0005CCBC /* Default@2x.png in Resources */,
-				9B5960161683E49B0005CCBC /* Default-568h@2x.png in Resources */,
 				9B5960191683E49B0005CCBC /* MainStoryboard_iPhone.storyboard in Resources */,
 				9B1A630C188B7596007CB813 /* Level20;1.plist in Resources */,
 				9B59601C1683E49B0005CCBC /* MainStoryboard_iPad.storyboard in Resources */,
 				9BDED40F18B84F5F006D927E /* Level31;1.plist in Resources */,
-				9B4F9A9A16B8CFD2009FA96F /* README.md in Resources */,
 				9B1A62FE1888F448007CB813 /* Level8;0.plist in Resources */,
 				9B1A630A188B1C4E007CB813 /* Level27;1.plist in Resources */,
-				9B4F9A9B16B8CFD2009FA96F /* release_notes.md in Resources */,
 				9BD9EB47173D9F2F0056A459 /* Level1;1.plist in Resources */,
 				9BDED41918BA7E66006D927E /* Level14;0.plist in Resources */,
 				9B1A6310188B8FC6007CB813 /* Level32;1.plist in Resources */,
@@ -577,11 +541,8 @@
 				9B1266C01742F29C00436EA1 /* Level18;1.plist in Resources */,
 				9B358BFE18A44B0D00036899 /* Level16;0.plist in Resources */,
 				9B1A62F618885F04007CB813 /* Level1;0.plist in Resources */,
-				9BD5C77018C2DD0100778308 /* Default~ipad.png in Resources */,
 				9B0BC0B21895A401005F5052 /* Level13;0.plist in Resources */,
-				9BAAF58018BAE5AE0067A455 /* LazerMazeAppIconIPad.png in Resources */,
 				9BDED40D18B7B2D0006D927E /* Level23;1.plist in Resources */,
-				9BAAF58218BAE5B60067A455 /* LazerMazeAppIcon.png in Resources */,
 				9B4A120C177898C9001E03BD /* Level19;1.plist in Resources */,
 				9B1A6304188A11A6007CB813 /* Level2;0.plist in Resources */,
 				9B5077C4177B51AE004FB5C2 /* Level3;1.plist in Resources */,
@@ -602,23 +563,15 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
-/* Begin PBXShellScriptBuildPhase section */
-		9B5960231683E49B0005CCBC /* ShellScript */ = {
-			isa = PBXShellScriptBuildPhase;
+/* Begin PBXSourcesBuildPhase section */
+		000000000000000000000206 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-			);
-			inputPaths = (
-			);
-			outputPaths = (
+				000000000000000000000201 /* LazerMazeUITests.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "# Run the unit tests in this test bundle.\n\"${SYSTEM_DEVELOPER_DIR}/Tools/RunUnitTests\"\n";
 		};
-/* End PBXShellScriptBuildPhase section */
-
-/* Begin PBXSourcesBuildPhase section */
 		9B595FF71683E49B0005CCBC /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -628,6 +581,7 @@
 				9B59600C1683E49B0005CCBC /* main.m in Sources */,
 				9B5960101683E49B0005CCBC /* LMAppDelegate.m in Sources */,
 				9B59601F1683E49B0005CCBC /* LMViewController.m in Sources */,
+				9B3D131E18AC58D200B9FC41 /* UIImage+Crop.m in Sources */,
 				9B59603F1683E6780005CCBC /* LMObject.m in Sources */,
 				9B5960421683EB6C0005CCBC /* LMWallSegment.m in Sources */,
 				9B5960451683EBCA0005CCBC /* LMLazer.m in Sources */,
@@ -641,7 +595,6 @@
 				9BCDB12016B8755000C4385F /* LMLevelPickerViewController.m in Sources */,
 				9BD1770818BE95FA00BA48C4 /* LMOptionsInfoViewController.m in Sources */,
 				9BCDB12316B879A900C4385F /* LMLevel.m in Sources */,
-				9B3D131E18AC58D200B9FC41 /* UIImage+Crop.m in Sources */,
 				9B4F9AA016B8D731009FA96F /* LMHowToViewController.m in Sources */,
 				9B7E68B4170F77C4006FFCDC /* LMOptionsViewController.m in Sources */,
 				9B7E68B7170F785C006FFCDC /* LMOptions.m in Sources */,
@@ -655,13 +608,17 @@
 			buildActionMask = 2147483647;
 			files = (
 				9B5960341683E49B0005CCBC /* Lazer_MazeTests.m in Sources */,
-				9B8E250E17B0A25C00057E3A /* NSSet+Convenience.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		000000000000000000000211 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9B595FFA1683E49B0005CCBC /* Lazer Maze */;
+			targetProxy = 000000000000000000000210 /* PBXContainerItemProxy */;
+		};
 		9B59602B1683E49B0005CCBC /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 9B595FFA1683E49B0005CCBC /* Lazer Maze */;
@@ -705,6 +662,26 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
+		000000000000000000000208 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = ShipShape.Lazer-Maze.UITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = "Lazer Maze";
+			};
+			name = Debug;
+		};
+		000000000000000000000209 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = ShipShape.Lazer-Maze.UITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = "Lazer Maze";
+			};
+			name = Release;
+		};
 		9B5960351683E49B0005CCBC /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -714,8 +691,6 @@
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_WARN_EMPTY_BODY = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Distribution: Christopher Danilek (DH36U6763S)";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution: Christopher Danilek (DH36U6763S)";
 				COPY_PHASE_STRIP = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
@@ -728,10 +703,8 @@
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				ONLY_ACTIVE_ARCH = YES;
-				PROVISIONING_PROFILE = "278E9815-F35E-4EE9-AB0D-CF9CFC300D77";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "278E9815-F35E-4EE9-AB0D-CF9CFC300D77";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -746,17 +719,13 @@
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_WARN_EMPTY_BODY = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Distribution: Christopher Danilek (DH36U6763S)";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution: Christopher Danilek (DH36U6763S)";
 				COPY_PHASE_STRIP = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				OTHER_CFLAGS = "-DNS_BLOCK_ASSERTIONS=1";
-				PROVISIONING_PROFILE = "278E9815-F35E-4EE9-AB0D-CF9CFC300D77";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "278E9815-F35E-4EE9-AB0D-CF9CFC300D77";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
@@ -766,23 +735,15 @@
 		9B5960381683E49B0005CCBC /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = DH36U6763S;
+				PRODUCT_BUNDLE_IDENTIFIER = ShipShape.Lazer-Maze;
 				CODE_SIGN_ENTITLEMENTS = "Lazer Maze/Lazer Maze.entitlements";
-				CODE_SIGN_IDENTITY = "iPhone Distribution";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
-				FRAMEWORK_SEARCH_PATHS = (
-					"$(inherited)",
-					/Users/Lee/Documents/FacebookSDK,
-				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Lazer Maze/Lazer Maze-Prefix.pch";
 				INFOPLIST_FILE = "Lazer Maze/Lazer Maze-Info.plist";
-				LIBRARY_SEARCH_PATHS = (
-					"$(inherited)",
-					"\"$(SRCROOT)/Lazer Maze/TestFlightSDK1\"",
-				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE = "278E9815-F35E-4EE9-AB0D-CF9CFC300D77";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "278E9815-F35E-4EE9-AB0D-CF9CFC300D77";
 				WRAPPER_EXTENSION = app;
 			};
 			name = Debug;
@@ -790,23 +751,15 @@
 		9B5960391683E49B0005CCBC /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = DH36U6763S;
+				PRODUCT_BUNDLE_IDENTIFIER = ShipShape.Lazer-Maze;
 				CODE_SIGN_ENTITLEMENTS = "Lazer Maze/Lazer Maze.entitlements";
-				CODE_SIGN_IDENTITY = "iPhone Distribution";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
-				FRAMEWORK_SEARCH_PATHS = (
-					"$(inherited)",
-					/Users/Lee/Documents/FacebookSDK,
-				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Lazer Maze/Lazer Maze-Prefix.pch";
 				INFOPLIST_FILE = "Lazer Maze/Lazer Maze-Info.plist";
-				LIBRARY_SEARCH_PATHS = (
-					"$(inherited)",
-					"\"$(SRCROOT)/Lazer Maze/TestFlightSDK1\"",
-				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE = "278E9815-F35E-4EE9-AB0D-CF9CFC300D77";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "278E9815-F35E-4EE9-AB0D-CF9CFC300D77";
 				WRAPPER_EXTENSION = app;
 			};
 			name = Release;
@@ -815,16 +768,12 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/Lazer Maze.app/Lazer Maze";
-				FRAMEWORK_SEARCH_PATHS = (
-					"\"$(SDKROOT)/Developer/Library/Frameworks\"",
-					"\"$(DEVELOPER_LIBRARY_DIR)/Frameworks\"",
-				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Lazer Maze/Lazer Maze-Prefix.pch";
-				INFOPLIST_FILE = "Lazer MazeTests/Lazer MazeTests-Info.plist";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUNDLE_LOADER)";
-				WRAPPER_EXTENSION = octest;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = ShipShape.Lazer-Maze.Tests;
 			};
 			name = Debug;
 		};
@@ -832,22 +781,27 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/Lazer Maze.app/Lazer Maze";
-				FRAMEWORK_SEARCH_PATHS = (
-					"\"$(SDKROOT)/Developer/Library/Frameworks\"",
-					"\"$(DEVELOPER_LIBRARY_DIR)/Frameworks\"",
-				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Lazer Maze/Lazer Maze-Prefix.pch";
-				INFOPLIST_FILE = "Lazer MazeTests/Lazer MazeTests-Info.plist";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUNDLE_LOADER)";
-				WRAPPER_EXTENSION = octest;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = ShipShape.Lazer-Maze.Tests;
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		000000000000000000000207 /* Build configuration list for PBXNativeTarget "Lazer MazeUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000208 /* Debug */,
+				000000000000000000000209 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		9B595FF51683E49B0005CCBC /* Build configuration list for PBXProject "Lazer Maze" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

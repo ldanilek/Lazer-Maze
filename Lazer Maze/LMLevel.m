@@ -1212,7 +1212,7 @@ enum LEVELS {
 
 - (CGRect)rectForInstruction {
     CGRect rect;
-    BOOL ipad = UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad;
+    BOOL ipad = UIDevice.currentDevice.userInterfaceIdiom==UIUserInterfaceIdiomPad;
     
     
     if (self.levelType==LMLevelFoggy) {

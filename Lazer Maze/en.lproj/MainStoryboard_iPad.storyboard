@@ -25,10 +25,10 @@
                         <color key="backgroundColor" white="0.0" alpha="1" colorSpace="calibratedWhite"/>
                     </view>
                     <connections>
-                        <segue destination="HiA-vt-E4f" kind="modal" identifier="About the Physics" modalTransitionStyle="crossDissolve" id="izS-xN-NoJ"/>
-                        <segue destination="HiA-vt-E4f" kind="modal" identifier="How To Play" modalTransitionStyle="crossDissolve" id="lqr-Nh-YLY"/>
-                        <segue destination="Wf8-bv-qqc" kind="modal" identifier="Select Level" modalTransitionStyle="crossDissolve" id="FLS-4n-a0c"/>
-                        <segue destination="kdr-H9-M5w" kind="modal" identifier="Options" modalTransitionStyle="crossDissolve" id="M5E-rH-ZVq"/>
+                        <segue destination="HiA-vt-E4f" kind="modal" modalPresentationStyle="fullScreen" identifier="About the Physics" modalTransitionStyle="crossDissolve" id="izS-xN-NoJ"/>
+                        <segue destination="HiA-vt-E4f" kind="modal" modalPresentationStyle="fullScreen" identifier="How To Play" modalTransitionStyle="crossDissolve" id="lqr-Nh-YLY"/>
+                        <segue destination="Wf8-bv-qqc" kind="modal" modalPresentationStyle="fullScreen" identifier="Select Level" modalTransitionStyle="crossDissolve" id="FLS-4n-a0c"/>
+                        <segue destination="kdr-H9-M5w" kind="modal" modalPresentationStyle="fullScreen" identifier="Options" modalTransitionStyle="crossDissolve" id="M5E-rH-ZVq"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="2rH-bC-Qla" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -146,7 +146,7 @@
                         <color key="backgroundColor" white="0.0" alpha="1" colorSpace="calibratedWhite"/>
                     </view>
                     <connections>
-                        <segue destination="2" kind="modal" identifier="level" modalTransitionStyle="flipHorizontal" id="4hm-Ph-a2N"/>
+                        <segue destination="2" kind="modal" modalPresentationStyle="fullScreen" identifier="level" modalTransitionStyle="flipHorizontal" id="4hm-Ph-a2N"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="EUY-Jq-qhd" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -192,7 +192,7 @@
         <!--View Controller-->
         <scene sceneID="4">
             <objects>
-                <viewController id="2" customClass="LMViewController" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="Game" id="2" customClass="LMViewController" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="7T2-JN-bOb">
                         <rect key="frame" x="0.0" y="20" width="768" height="1004"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
